@@ -6,6 +6,16 @@ def sig = new Properties()
 def fSig = rootProject.file('signature.properties')
 if (fSig.exists()) fSig.withInputStream { sig.load(it) }
 
+// La page de l'appli (assets/index.html) est produite par outils/build_local.py et n'est pas versionnée :
+// sans elle, l'APK serait vide. On arrête la construction avec un message clair.
+def page = file('src/main/assets/index.html')
+tasks.register('verifierPage') {
+    doLast {
+        if (!page.exists()) throw new GradleException("Page de l'appli absente : lancez d'abord « python3 outils/build_local.py » à la racine du dépôt (ou construire-apk.sh / .bat, qui le fait).")
+    }
+}
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'verifierPage' }
+
 android {
     namespace 'io.github.thezuzul.alea'
     compileSdk 34

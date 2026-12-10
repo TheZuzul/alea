@@ -37,15 +37,15 @@ Aléa n'envoie rien sur Internet et ne collecte rien.
 | `vendor/` | Police Archivo et SheetJS, inclus dans les versions hors ligne. |
 
 ## Construire
-Prérequis : Python 3 ; `pip install cairocffi` pour redessiner l'icône (facultatif, les icônes sont déjà dans le dépôt).
+**APK Android** — deux façons, détaillées dans [`distribution/android/LISEZMOI.md`](distribution/android/LISEZMOI.md) :
+- **Sur GitHub, sans rien installer** : onglet *Actions* › *APK* › *Run workflow*. L'APK apparaît dans la release ou dans les *Artifacts* de l'exécution. Chaque étiquette `vX.Y.Z` poussée publie automatiquement une release avec son APK. Signature avec votre clé via deux secrets du dépôt (`ALEA_CLE_B64`, `ALEA_CLE_MDP`).
+- **Sur votre ordinateur** : Android Studio + Python 3, puis `construire-apk.bat` ou `sh construire-apk.sh` dans `distribution/android`.
 
-```sh
-python3 outils/build_local.py        # version ordinateur + assets Android
-```
-- **Ordinateur** : ouvrir `distribution/ordinateur/Tables aleatoires - iteration N.html` dans un navigateur. Aucun serveur nécessaire.
-- **Android, avec Android Studio** : lancer d'abord `build_local.py` (il crée `distribution/android/app/src/main/assets/index.html`, non versionné), puis ouvrir `distribution/android/` et *Build › Generate Signed Bundle / APK*.
-- **Android, en ligne de commande** : voir `distribution/android/LISEZMOI.md`, ou `OUTILS=/chemin/vers/outils sh outils/build_apk.sh`.
-- **Développement** : `cd app && python3 -m http.server`, puis http://localhost:8000.
+**Version ordinateur** (Python 3) : `python3 outils/build_local.py`, puis ouvrir `distribution/ordinateur/Tables aleatoires - iteration N.html` dans un navigateur.
+
+**Développement** : `cd app && python3 -m http.server`, puis http://localhost:8000. Pour redessiner l'icône : `pip install cairocffi` puis `python3 outils/build_icone.py` (les icônes sont déjà dans le dépôt).
+
+La clé de signature n'est jamais versionnée : gardez-la en lieu sûr, elle est nécessaire pour publier les mises à jour.
 
 ## Traduire
 Copier `app/langues/fr.json`, changer `code`, `nom` et `pluriel`, traduire les valeurs de `textes` (jamais les clés, garder les `{variables}`), et ajouter si possible `app/doc/aide.<code>.html`. Les utilisateurs peuvent aussi importer leur fichier depuis l'appli (Paramètres › Langue). Détails : documentation, rubrique « Fichiers de langue ». Les propositions de langues sont bienvenues.

@@ -1,5 +1,10 @@
 # Journal des versions
 
+## Construction de l'APK — 2026-12-10
+- Workflow GitHub Actions `APK` : construction manuelle ou à chaque étiquette `v*`, release avec l'APK, signature par secrets du dépôt (clé de débogage sinon).
+- `construire-apk.sh` / `.bat` génèrent la page de l'appli (Python) avant Gradle ; Gradle s'arrête avec un message si `assets/index.html` manque (l'APK aurait été vide).
+- LISEZMOI Android et README : marche à suivre GitHub / Android Studio.
+
 ## Publication — 2026-12-10
 - Dépôt GitHub `TheZuzul/alea`, licence GPL-3.0. Identifiant Android définitif : `io.github.thezuzul.alea`.
 - Panneau « écrans à tester » du prototype retiré ; fichiers générés (version ordinateur, `assets/index.html`) exclus du dépôt.
