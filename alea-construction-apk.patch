@@ -1,0 +1,298 @@
+From c6b30cddf30e48a8b5cb89fda063c8a28c632c57 Mon Sep 17 00:00:00 2001
+From: TheZuzul <TheZuzul@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 16:08:03 +0100
+Subject: [PATCH] =?UTF-8?q?Construction=20de=20l'APK=20:=20GitHub=20Action?=
+ =?UTF-8?q?s,=20page=20g=C3=A9n=C3=A9r=C3=A9e=20avant=20Gradle?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- workflow APK (manuel ou sur étiquette v*), release avec l'APK, signature par secrets
+- construire-apk.sh/.bat lancent outils/build_local.py ; garde-fou Gradle si la page manque
+- marche à suivre dans LISEZMOI Android et README
+---
+ .github/workflows/apk.yml               | 82 +++++++++++++++++++++++++
+ CHANGELOG.md                            |  5 ++
+ README.md                               | 18 +++---
+ distribution/android/LISEZMOI.md        | 64 +++++++++++--------
+ distribution/android/app/build.gradle   | 10 +++
+ distribution/android/construire-apk.bat |  7 +++
+ distribution/android/construire-apk.sh  |  5 ++
+ 7 files changed, 158 insertions(+), 33 deletions(-)
+ create mode 100644 .github/workflows/apk.yml
+
+diff --git a/.github/workflows/apk.yml b/.github/workflows/apk.yml
+new file mode 100644
+index 0000000..59b986c
+--- /dev/null
++++ b/.github/workflows/apk.yml
+@@ -0,0 +1,82 @@
++# Construit l'APK d'Aléa sur les serveurs de GitHub.
++# - Manuellement : onglet Actions › « APK » › Run workflow (cocher « publier » pour l'attacher à la release vX.Y.Z).
++# - Automatiquement : à chaque étiquette poussée (git tag v0.3.0 && git push --tags), avec création de la release.
++# Signature : secrets du dépôt ALEA_CLE_B64 (keystore alea.jks en base64) et ALEA_CLE_MDP (son mot de passe).
++# Sans ces secrets, l'APK est signé avec une clé de débogage temporaire (voir l'avertissement dans le journal).
++name: APK
++
++on:
++  push:
++    tags: ['v*']
++  workflow_dispatch:
++    inputs:
++      publier:
++        description: "Attacher l'APK à la release v<VERSION> (créée si besoin)"
++        type: boolean
++        default: false
++
++permissions:
++  contents: write
++
++jobs:
++  apk:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v4
++
++      - uses: actions/setup-python@v5
++        with:
++          python-version: '3.12'
++
++      - name: Page de l'appli (hors ligne, tout inclus)
++        run: python3 outils/build_local.py
++
++      - uses: actions/setup-java@v4
++        with:
++          distribution: temurin
++          java-version: '17'
++
++      - name: Clé de signature
++        env:
++          CLE_B64: ${{ secrets.ALEA_CLE_B64 }}
++          CLE_MDP: ${{ secrets.ALEA_CLE_MDP }}
++        working-directory: distribution/android
++        run: |
++          if [ -n "$CLE_B64" ]; then
++            mkdir -p cle
++            printf '%s' "$CLE_B64" | base64 -d > cle/alea.jks
++            printf 'fichier=cle/alea.jks\nalias=alea\nmotDePasse=%s\n' "$CLE_MDP" > signature.properties
++            echo "Clé personnelle chargée depuis les secrets."
++          else
++            echo "::warning::Secrets ALEA_CLE_B64 / ALEA_CLE_MDP absents : APK signé avec une clé de débogage temporaire. Il s'installe, mais une version signée avec ta clé ne pourra pas le remplacer sans désinstallation."
++          fi
++
++      - name: Construire l'APK
++        working-directory: distribution/android
++        run: |
++          chmod +x gradlew
++          ./gradlew --no-daemon assembleRelease
++          V=$(cat ../../VERSION)
++          mkdir -p sortie
++          cp app/build/outputs/apk/release/app-release.apk "sortie/Alea-$V.apk"
++          rm -f signature.properties cle/alea.jks
++          echo "VERSION=$V" >> "$GITHUB_ENV"
++
++      - uses: actions/upload-artifact@v4
++        with:
++          name: Alea-${{ env.VERSION }}-apk
++          path: distribution/android/sortie/*.apk
++
++      - name: Release GitHub
++        if: startsWith(github.ref, 'refs/tags/') || inputs.publier
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          TAG="v$VERSION"
++          APK="distribution/android/sortie/Alea-$VERSION.apk"
++          if gh release view "$TAG" >/dev/null 2>&1; then
++            gh release upload "$TAG" "$APK" --clobber
++          else
++            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "Aléa $VERSION" \
++              --notes "Application Android hors ligne. Installation : télécharger Alea-$VERSION.apk sur le téléphone, l'ouvrir et autoriser l'installation d'applications inconnues pour cette source. Nouveautés : voir CHANGELOG.md."
++          fi
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 74b215b..9eb7e57 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,10 @@
+ # Journal des versions
+ 
++## Construction de l'APK — 2026-12-10
++- Workflow GitHub Actions `APK` : construction manuelle ou à chaque étiquette `v*`, release avec l'APK, signature par secrets du dépôt (clé de débogage sinon).
++- `construire-apk.sh` / `.bat` génèrent la page de l'appli (Python) avant Gradle ; Gradle s'arrête avec un message si `assets/index.html` manque (l'APK aurait été vide).
++- LISEZMOI Android et README : marche à suivre GitHub / Android Studio.
++
+ ## Publication — 2026-12-10
+ - Dépôt GitHub `TheZuzul/alea`, licence GPL-3.0. Identifiant Android définitif : `io.github.thezuzul.alea`.
+ - Panneau « écrans à tester » du prototype retiré ; fichiers générés (version ordinateur, `assets/index.html`) exclus du dépôt.
+diff --git a/README.md b/README.md
+index 50b685b..afbda22 100644
+--- a/README.md
++++ b/README.md
+@@ -37,15 +37,15 @@ Aléa n'envoie rien sur Internet et ne collecte rien.
+ | `vendor/` | Police Archivo et SheetJS, inclus dans les versions hors ligne. |
+ 
+ ## Construire
+-Prérequis : Python 3 ; `pip install cairocffi` pour redessiner l'icône (facultatif, les icônes sont déjà dans le dépôt).
+-
+-```sh
+-python3 outils/build_local.py        # version ordinateur + assets Android
+-```
+-- **Ordinateur** : ouvrir `distribution/ordinateur/Tables aleatoires - iteration N.html` dans un navigateur. Aucun serveur nécessaire.
+-- **Android, avec Android Studio** : lancer d'abord `build_local.py` (il crée `distribution/android/app/src/main/assets/index.html`, non versionné), puis ouvrir `distribution/android/` et *Build › Generate Signed Bundle / APK*.
+-- **Android, en ligne de commande** : voir `distribution/android/LISEZMOI.md`, ou `OUTILS=/chemin/vers/outils sh outils/build_apk.sh`.
+-- **Développement** : `cd app && python3 -m http.server`, puis http://localhost:8000.
++**APK Android** — deux façons, détaillées dans [`distribution/android/LISEZMOI.md`](distribution/android/LISEZMOI.md) :
++- **Sur GitHub, sans rien installer** : onglet *Actions* › *APK* › *Run workflow*. L'APK apparaît dans la release ou dans les *Artifacts* de l'exécution. Chaque étiquette `vX.Y.Z` poussée publie automatiquement une release avec son APK. Signature avec votre clé via deux secrets du dépôt (`ALEA_CLE_B64`, `ALEA_CLE_MDP`).
++- **Sur votre ordinateur** : Android Studio + Python 3, puis `construire-apk.bat` ou `sh construire-apk.sh` dans `distribution/android`.
++
++**Version ordinateur** (Python 3) : `python3 outils/build_local.py`, puis ouvrir `distribution/ordinateur/Tables aleatoires - iteration N.html` dans un navigateur.
++
++**Développement** : `cd app && python3 -m http.server`, puis http://localhost:8000. Pour redessiner l'icône : `pip install cairocffi` puis `python3 outils/build_icone.py` (les icônes sont déjà dans le dépôt).
++
++La clé de signature n'est jamais versionnée : gardez-la en lieu sûr, elle est nécessaire pour publier les mises à jour.
+ 
+ ## Traduire
+ Copier `app/langues/fr.json`, changer `code`, `nom` et `pluriel`, traduire les valeurs de `textes` (jamais les clés, garder les `{variables}`), et ajouter si possible `app/doc/aide.<code>.html`. Les utilisateurs peuvent aussi importer leur fichier depuis l'appli (Paramètres › Langue). Détails : documentation, rubrique « Fichiers de langue ». Les propositions de langues sont bienvenues.
+diff --git a/distribution/android/LISEZMOI.md b/distribution/android/LISEZMOI.md
+index c540fe9..2631e0b 100644
+--- a/distribution/android/LISEZMOI.md
++++ b/distribution/android/LISEZMOI.md
+@@ -9,31 +9,47 @@ L'application **n'a pas la permission Internet** : tout fonctionne hors ligne.
+ - L'import ouvre le sélecteur de fichiers d'Android.
+ - Le bouton Retour du téléphone revient à l'écran précédent.
+ 
+-## Construire l'APK sur votre ordinateur (rien n'est envoyé en ligne)
++## Construire l'APK
+ 
+-Vos tables et ce projet ne quittent pas votre ordinateur. Seuls les outils officiels
+-de Google (Android Studio, SDK, Gradle) sont téléchargés, une seule fois, à l'installation.
++Deux façons. Dans les deux cas, gardez précieusement **votre clé de signature** (`cle/alea.jks` et son mot de passe) :
++Android n'accepte une mise à jour que si elle est signée avec la même clé que la version installée.
+ 
+-1. **Installez Android Studio** (gratuit, Windows / macOS / Linux) depuis le site officiel
+-   developer.android.com/studio, avec les options par défaut.
+-2. **Ouvrez ce dossier** dans Android Studio (*File → Open*). Au premier lancement, il
+-   télécharge le SDK Android 34 et Gradle, puis crée `local.properties` : laissez-le finir
+-   (barre de progression en bas). S'il propose une mise à jour du plugin Gradle, refusez.
+-3. **Créez votre clé personnelle** : dans Android Studio, onglet *Terminal* (en bas), tapez
+-   - Windows : `creer-cle.bat`
+-   - macOS / Linux : `sh creer-cle.sh`
++### A. Sur GitHub, sans rien installer (GitHub Actions)
+ 
+-   Choisissez un mot de passe. La clé est créée dans le dossier `cle/` et
+-   `signature.properties`. **Gardez-en une copie** : il faut la même clé pour installer
+-   une mise à jour par-dessus l'ancienne version.
+-4. **Construisez l'APK** dans le même terminal :
+-   - Windows : `construire-apk.bat`
+-   - macOS / Linux : `sh construire-apk.sh`
++1. Sur le dépôt : onglet **Actions** › workflow **APK** › **Run workflow** (branche `main`).
++   Cochez **publier** pour attacher l'APK à la release `v<VERSION>` (créée si elle n'existe pas).
++2. Au bout de 3 à 5 minutes : l'APK est dans la release (onglet *Releases*) et, dans tous les cas,
++   en bas de la page de l'exécution (*Artifacts*, fichier zip contenant l'APK).
++3. Ensuite, chaque étiquette poussée (`git tag v0.3.0` puis `git push --tags`) construit et publie l'APK automatiquement.
+ 
+-   Résultat : `sortie/Alea.apk`, signé avec votre clé.
++Signature : sans configuration, l'APK est signé avec une clé de débogage **différente à chaque construction**,
++donc chaque nouvelle version oblige à désinstaller l'ancienne (et à perdre ses données, sauf export).
++Pour signer avec votre clé, une seule fois :
++1. Créez la clé sur votre ordinateur (`creer-cle.bat` ou `sh creer-cle.sh`, voir B.3).
++2. Convertissez-la en texte :
++   - Windows (PowerShell, dans `distribution/android`) : `[Convert]::ToBase64String([IO.File]::ReadAllBytes("cle\alea.jks")) | Set-Clipboard`
++   - macOS : `base64 -i cle/alea.jks | pbcopy` — Linux : `base64 -w0 cle/alea.jks`
++3. Sur GitHub : **Settings › Secrets and variables › Actions › New repository secret** :
++   `ALEA_CLE_B64` = le texte copié ; `ALEA_CLE_MDP` = le mot de passe de la clé.
+ 
+-(Alternative sans terminal : menu *Build → Generate Signed App Bundle / APK → APK*,
+-puis choisir la clé `cle/alea.jks`.)
++Les secrets sont chiffrés par GitHub et ne sont visibles par personne, pas même dans le journal de construction.
++Si vous préférez que la clé ne quitte jamais votre ordinateur, utilisez la méthode B.
++
++### B. Sur votre ordinateur (Android Studio)
++
++1. **Installez Android Studio** (gratuit, Windows / macOS / Linux) depuis developer.android.com/studio,
++   et **Python 3** depuis python.org (sous Windows, cochez « Add python.exe to PATH »).
++2. **Récupérez le dépôt** (bouton *Code › Download ZIP* sur GitHub, ou `git clone`), puis ouvrez le dossier
++   `distribution/android` dans Android Studio (*File → Open*). Au premier lancement, il télécharge le SDK Android 34
++   et Gradle : laissez-le finir. S'il propose une mise à jour du plugin Gradle, refusez.
++3. **Créez votre clé personnelle**, une seule fois : onglet *Terminal* d'Android Studio,
++   `creer-cle.bat` (Windows) ou `sh creer-cle.sh` (macOS / Linux). La clé va dans `cle/` et `signature.properties`
++   (jamais envoyés dans Git).
++4. **Construisez** dans le même terminal : `construire-apk.bat` ou `sh construire-apk.sh`.
++   Le script génère la page de l'appli avec Python, puis l'APK : `sortie/Alea.apk`.
++
++Sans Python, lancez d'abord `outils/build_local.py` autrement : sinon la construction s'arrête avec un message,
++car l'APK serait vide.
+ 
+ ## Installer sur le téléphone
+ 
+@@ -43,8 +59,8 @@ l'application Fichiers et autorisez « installer des applications inconnues » p
+ La clé est personnelle et sans lien avec le Play Store : c'est le fonctionnement normal pour
+ une application installée à la main.
+ 
+-## Mettre à jour les données
++## Publier une nouvelle version
+ 
+-Dans le projet principal : `python3 outils/build_local.py`,
+-qui régénère `app/src/main/assets/index.html`. Augmentez ensuite `versionCode` et
+-`versionName` dans `app/build.gradle`, puis relancez `construire-apk`.
++Augmentez `versionCode` (nombre entier, toujours croissant) et `versionName` dans `app/build.gradle`,
++ainsi que le fichier `VERSION` à la racine, puis reconstruisez (A ou B). `construire-apk` régénère la page
++lui-même ; sinon `python3 outils/build_local.py`.
+diff --git a/distribution/android/app/build.gradle b/distribution/android/app/build.gradle
+index c9bdaf9..fb36353 100644
+--- a/distribution/android/app/build.gradle
++++ b/distribution/android/app/build.gradle
+@@ -6,6 +6,16 @@ def sig = new Properties()
+ def fSig = rootProject.file('signature.properties')
+ if (fSig.exists()) fSig.withInputStream { sig.load(it) }
+ 
++// La page de l'appli (assets/index.html) est produite par outils/build_local.py et n'est pas versionnée :
++// sans elle, l'APK serait vide. On arrête la construction avec un message clair.
++def page = file('src/main/assets/index.html')
++tasks.register('verifierPage') {
++    doLast {
++        if (!page.exists()) throw new GradleException("Page de l'appli absente : lancez d'abord « python3 outils/build_local.py » à la racine du dépôt (ou construire-apk.sh / .bat, qui le fait).")
++    }
++}
++tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'verifierPage' }
++
+ android {
+     namespace 'io.github.thezuzul.alea'
+     compileSdk 34
+diff --git a/distribution/android/construire-apk.bat b/distribution/android/construire-apk.bat
+index 0fa0598..55cc456 100644
+--- a/distribution/android/construire-apk.bat
++++ b/distribution/android/construire-apk.bat
+@@ -1,6 +1,13 @@
+ @echo off
+ rem Construit l'APK signé, entièrement sur cet ordinateur.
+ cd /d "%~dp0"
++rem 1. Page de l'appli (langues, documentation, exemples inclus) a partir de app\
++set PY=
++where py >nul 2>nul && set PY=py -3
++if not defined PY ( where python >nul 2>nul && set PY=python )
++if defined PY ( %PY% ..\..\outils\build_local.py ) else ( if not exist app\src\main\assets\index.html ( echo Python 3 est necessaire ^(python.org^) pour generer la page de l'appli. & pause & exit /b ) )
++if errorlevel 1 ( echo La generation de la page a echoue. & pause & exit /b )
++rem 2. Cle personnelle, puis APK
+ if not exist signature.properties call creer-cle.bat
+ call gradlew.bat --no-daemon assembleRelease
+ if errorlevel 1 ( echo La construction a echoue. & pause & exit /b )
+diff --git a/distribution/android/construire-apk.sh b/distribution/android/construire-apk.sh
+index 79a6803..b1c8dcf 100755
+--- a/distribution/android/construire-apk.sh
++++ b/distribution/android/construire-apk.sh
+@@ -2,6 +2,11 @@
+ # Construit l'APK signé, entièrement sur cet ordinateur.
+ set -e
+ cd "$(dirname "$0")"
++# 1. Page de l'appli (langues, documentation, exemples inclus) à partir de app/
++PY=$(command -v python3 || command -v python || true)
++if [ -n "$PY" ]; then "$PY" ../../outils/build_local.py
++elif [ ! -f app/src/main/assets/index.html ]; then echo "Python 3 est nécessaire (python.org) pour générer la page de l'appli."; exit 1; fi
++# 2. Clé personnelle, puis APK
+ [ -f signature.properties ] || sh ./creer-cle.sh
+ chmod +x gradlew
+ ./gradlew --no-daemon assembleRelease
+-- 
+2.43.0
+
