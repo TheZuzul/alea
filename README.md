@@ -47,8 +47,6 @@ python3 outils/build_local.py        # version ordinateur + assets Android
 - **Android, en ligne de commande** : voir `distribution/android/LISEZMOI.md`, ou `OUTILS=/chemin/vers/outils sh outils/build_apk.sh`.
 - **Développement** : `cd app && python3 -m http.server`, puis http://localhost:8000.
 
-La clé de signature (`distribution/cle/`) n'est jamais versionnée : gardez-la en lieu sûr, elle est nécessaire pour publier les mises à jour.
-
 ## Traduire
 Copier `app/langues/fr.json`, changer `code`, `nom` et `pluriel`, traduire les valeurs de `textes` (jamais les clés, garder les `{variables}`), et ajouter si possible `app/doc/aide.<code>.html`. Les utilisateurs peuvent aussi importer leur fichier depuis l'appli (Paramètres › Langue). Détails : documentation, rubrique « Fichiers de langue ». Les propositions de langues sont bienvenues.
 
