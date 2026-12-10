@@ -1,0 +1,492 @@
+{
+ "format": "tables-aleatoires",
+ "schema": 2,
+ "version": "0.1.0",
+ "source": {
+  "titre": "Listes d'exemple",
+  "langue": "fr"
+ },
+ "dossiers": [
+  {
+   "id": "exemples",
+   "nom": "Exemples",
+   "numero": 1,
+   "couleur": "#2E6B5E",
+   "nomOriginal": null,
+   "pages": "",
+   "sousDossiers": [
+    {
+     "id": "exemples-voyage",
+     "nom": "Voyage",
+     "numero": 1,
+     "couleur": null,
+     "nomOriginal": null,
+     "pages": "",
+     "tables": [
+      {
+       "id": "exemples-voyage-meteo",
+       "titre": "Météo du jour",
+       "des": 1,
+       "mode": "ligne",
+       "colonnes": [
+        "Météo"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 1,
+         "valeurs": [
+          "Grand soleil."
+         ]
+        },
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "Ciel voilé."
+         ]
+        },
+        {
+         "min": 3,
+         "max": 3,
+         "valeurs": [
+          "Vent fort."
+         ]
+        },
+        {
+         "min": 4,
+         "max": 4,
+         "valeurs": [
+          "Averses."
+         ]
+        },
+        {
+         "min": 5,
+         "max": 5,
+         "valeurs": [
+          "Brouillard épais."
+         ]
+        },
+        {
+         "min": 6,
+         "max": 6,
+         "valeurs": [
+          "Orage violent."
+         ]
+        }
+       ]
+      },
+      {
+       "id": "exemples-voyage-auberge",
+       "titre": "Accueil à l'auberge",
+       "des": 2,
+       "mode": "ligne",
+       "colonnes": [
+        "Accueil"
+       ],
+       "entrees": [
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "Porte close : « Complet, passez votre chemin. »"
+         ]
+        },
+        {
+         "min": 3,
+         "max": 5,
+         "valeurs": [
+          "Accueil glacial, chambre hors de prix."
+         ]
+        },
+        {
+         "min": 6,
+         "max": 8,
+         "valeurs": [
+          "Accueil poli, sans plus."
+         ]
+        },
+        {
+         "min": 9,
+         "max": 11,
+         "valeurs": [
+          "Accueil chaleureux, soupe offerte."
+         ]
+        },
+        {
+         "min": 12,
+         "max": 12,
+         "valeurs": [
+          "On vous prend pour des héros attendus : **tournée générale** !"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "exemples-voyage-evenement",
+       "titre": "Événement en chemin",
+       "des": 1,
+       "mode": "ligne",
+       "colonnes": [
+        "Événement"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 8,
+         "valeurs": [
+          "Rien de notable."
+         ]
+        },
+        {
+         "min": 9,
+         "max": 12,
+         "valeurs": [
+          "Un marchand ambulant propose ses articles."
+         ]
+        },
+        {
+         "min": 13,
+         "max": 15,
+         "valeurs": [
+          "Le chemin est coupé : détour d'une demi-journée."
+         ]
+        },
+        {
+         "min": 16,
+         "max": 18,
+         "valeurs": [
+          "Un voyageur demande de l'aide. Voir [[Générateur de personnages|qui c'est]]."
+         ]
+        },
+        {
+         "min": 19,
+         "max": 20,
+         "valeurs": [
+          "Une découverte : lancez sur [[Trésor]]."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "exemples-personnages",
+     "nom": "Personnages",
+     "numero": 2,
+     "couleur": null,
+     "nomOriginal": null,
+     "pages": "",
+     "fiche": [
+      {
+       "libelle": "Usage",
+       "texte": "Exemple de fiche : des notes dépliables en tête du sous-dossier."
+      },
+      {
+       "libelle": "Astuce",
+       "texte": "En mode « Par colonne », chaque colonne est tirée séparément."
+      }
+     ],
+     "tables": [
+      {
+       "id": "exemples-personnages-pnj",
+       "titre": "Générateur de personnages",
+       "des": 1,
+       "mode": "colonnes",
+       "colonnes": [
+        "Prénom",
+        "Métier",
+        "Trait"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 1,
+         "valeurs": [
+          "Aldric",
+          "Forgeron",
+          "Parle trop fort."
+         ]
+        },
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "Brune",
+          "Batelière",
+          "Compte tout ce qu'elle voit."
+         ]
+        },
+        {
+         "min": 3,
+         "max": 3,
+         "valeurs": [
+          "Corentin",
+          "Copiste",
+          "Toujours enrhumé."
+         ]
+        },
+        {
+         "min": 4,
+         "max": 4,
+         "valeurs": [
+          "Daphné",
+          "Herboriste",
+          "Ne finit jamais ses phrases."
+         ]
+        },
+        {
+         "min": 5,
+         "max": 5,
+         "valeurs": [
+          "Elouan",
+          "Garde",
+          "*Très* superstitieux."
+         ]
+        },
+        {
+         "min": 6,
+         "max": 6,
+         "valeurs": [
+          "Fanny",
+          "Cuisinière",
+          "Rit à contretemps."
+         ]
+        },
+        {
+         "min": 7,
+         "max": 7,
+         "valeurs": [
+          "Gaspard",
+          "Colporteur",
+          "Ment pour le plaisir."
+         ]
+        },
+        {
+         "min": 8,
+         "max": 8,
+         "valeurs": [
+          "Hélène",
+          "Cartographe",
+          "Se perd tout le temps."
+         ]
+        }
+       ]
+      },
+      {
+       "id": "exemples-personnages-rumeurs",
+       "titre": "Rumeurs",
+       "des": 1,
+       "mode": "ligne",
+       "colonnes": [
+        "Rumeur"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 1,
+         "valeurs": [
+          "Le puits du village est hanté."
+         ]
+        },
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "Le meunier cache de l'or sous sa meule."
+         ]
+        },
+        {
+         "min": 3,
+         "max": 3,
+         "valeurs": [
+          "Un loup parle, dans la forêt du nord."
+         ]
+        },
+        {
+         "min": 4,
+         "max": 4,
+         "valeurs": [
+          "La comtesse n'a pas d'ombre."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "utilitaires",
+   "nom": "Utilitaires",
+   "numero": 2,
+   "couleur": "#3E6FA8",
+   "nomOriginal": null,
+   "pages": "",
+   "sousDossiers": [
+    {
+     "id": "utilitaires-hasard",
+     "nom": "Hasard",
+     "numero": 1,
+     "couleur": null,
+     "nomOriginal": null,
+     "pages": "",
+     "tables": [
+      {
+       "id": "utilitaires-hasard-oui-non",
+       "titre": "Oui ou non ?",
+       "des": 1,
+       "mode": "ligne",
+       "colonnes": [
+        "Réponse"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 1,
+         "valeurs": [
+          "Non, et ça empire."
+         ]
+        },
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "Non."
+         ]
+        },
+        {
+         "min": 3,
+         "max": 3,
+         "valeurs": [
+          "Non, mais…"
+         ]
+        },
+        {
+         "min": 4,
+         "max": 4,
+         "valeurs": [
+          "Oui, mais…"
+         ]
+        },
+        {
+         "min": 5,
+         "max": 5,
+         "valeurs": [
+          "Oui."
+         ]
+        },
+        {
+         "min": 6,
+         "max": 6,
+         "valeurs": [
+          "Oui, et en plus…"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "utilitaires-hasard-tresor",
+       "titre": "Trésor",
+       "des": 1,
+       "desAlt": 2,
+       "mode": "ligne",
+       "colonnes": [
+        "Trouvaille"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 1,
+         "valeurs": [
+          "Quelques pièces de cuivre."
+         ],
+         "alt": "2-4"
+        },
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "Une bourse d'argent."
+         ],
+         "alt": "5-7"
+        },
+        {
+         "min": 3,
+         "max": 3,
+         "valeurs": [
+          "Une gemme mal taillée."
+         ],
+         "alt": "8-9"
+        },
+        {
+         "min": 4,
+         "max": 4,
+         "valeurs": [
+          "Un bijou ancien."
+         ],
+         "alt": "10"
+        },
+        {
+         "min": 5,
+         "max": 5,
+         "valeurs": [
+          "Un objet *étrange* qui bourdonne."
+         ],
+         "alt": "11"
+        },
+        {
+         "min": 6,
+         "max": 6,
+         "valeurs": [
+          "Un coffre plein d'or."
+         ],
+         "alt": "12"
+        }
+       ]
+      },
+      {
+       "id": "utilitaires-hasard-pourcentage",
+       "titre": "Chances de succès",
+       "des": 1,
+       "mode": "ligne",
+       "colonnes": [
+        "Résultat"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 5,
+         "valeurs": [
+          "Échec critique."
+         ]
+        },
+        {
+         "min": 6,
+         "max": 45,
+         "valeurs": [
+          "Échec."
+         ]
+        },
+        {
+         "min": 46,
+         "max": 90,
+         "valeurs": [
+          "Réussite."
+         ]
+        },
+        {
+         "min": 91,
+         "max": 100,
+         "valeurs": [
+          "Réussite éclatante."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

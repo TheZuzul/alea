@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+
+// Clé de signature personnelle, créée sur votre ordinateur par creer-cle.(bat|sh).
+// Le fichier signature.properties et la clé restent en local (jamais envoyés nulle part).
+def sig = new Properties()
+def fSig = rootProject.file('signature.properties')
+if (fSig.exists()) fSig.withInputStream { sig.load(it) }
+
+android {
+    namespace 'io.github.thezuzul.alea'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.thezuzul.alea'
+        minSdk 26
+        targetSdk 34
+        versionCode 200
+        versionName '0.2.0'
+    }
+
+    signingConfigs {
+        personnelle {
+            if (fSig.exists()) {
+                storeFile rootProject.file(sig['fichier'])
+                storePassword sig['motDePasse']
+                keyAlias sig['alias']
+                keyPassword sig['motDePasse']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Clé personnelle si elle existe, sinon clé de débogage d'Android Studio.
+            signingConfig fSig.exists() ? signingConfigs.personnelle : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

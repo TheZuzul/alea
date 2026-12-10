@@ -1,0 +1,24 @@
+# Journal des versions
+
+## Publication — 2026-12-10
+- Dépôt GitHub `TheZuzul/alea`, licence GPL-3.0. Identifiant Android définitif : `io.github.thezuzul.alea`.
+- Panneau « écrans à tester » du prototype retiré ; fichiers générés (version ordinateur, `assets/index.html`) exclus du dépôt.
+
+## 0.2.0 — itération 2 — 2026-12-10
+- **Nom sous l'icône Android** : « Aléa » (toutes langues).
+- **Mode de tirage** : « Une ligne » devient « Jet global » (EN : « Global roll »).
+- **Vrais dés** : la répartition en cloche n'utilise plus que des dés de 2, 4, 6, 8, 10, 12, 20 ou 100 faces, sur une plage n à n × faces (2-12 = 2d6). Le tirage uniforme reste libre (toute plage, pondération par les plages des lignes). Option **Plages décalées** (Paramètres › Création) : 0-10 = 2d6 − 2. La répartition s'affiche en notation « 2d6 ».
+- **Couleur du bandeau** dans Paramètres (nuancier, couleur libre, retour au défaut) ; texte noir automatique sur fond clair ; barres système Android assorties.
+- **Déplacer** un dossier (position) ou un sous-dossier (dossier et position) ; numéros recalculés. **Déplacer ou lier une liste** (Modifier la liste › Emplacement) : une liste liée s'affiche dans plusieurs sous-dossiers, compte dans leurs jets globaux, se délie sans être supprimée. Champ JSON `liens`, colonne Excel « Listes liées ».
+- **CSV** en export et en import (un seul fichier, séparateur ; ou , détecté, guillemets gérés).
+- **Confidentialité** : sauvegarde Android dans le cloud désactivée, Safe Browsing et statistiques de la WebView désactivés, repli CDN retiré de la version hors ligne ; contrôle automatique au build.
+
+## 0.1.0 — itération 1 — 2026-12-10
+Première version publique, dérivée d'une application personnelle de tables aléatoires (v0.4.6).
+- **Données** : toutes les données de l'application d'origine sont retirées, remplacées par 8 listes d'exemple originales (FR et EN, mêmes identifiants), dans `app/donnees/`.
+- **Icône** : dé ivoire sur sa face 6, incliné, sur fond vert « tapis de jeu » ; dessinée en vectoriel par `outils/build_icone.py` (adaptative + monochrome Android 13 + héritées + favicon). Couleur principale de l'appli : vert #2E6B5E.
+- **Plages « min-max »** : le type de dé (« 2d6 ») est remplacé partout par la plage de la liste (« 2-12 »), calculée à partir des lignes. Nouveau champ `des` (nombre de dés additionnés, 1 = uniforme) et `desAlt` pour le tirage alternatif ; schéma JSON 2, import du schéma 1 conservé. En mode Création : répartition affichée et pourcentage de chance sous chaque numéro.
+- **Langues** : tous les textes de l'interface passent dans `app/langues/fr.json` et `en.json` (240 textes, pluriels, variables). Choix de la langue dans Paramètres (langue du téléphone par défaut) ; modèle de fichier de langue à télécharger ; import de fichiers de langue personnels (repli sur le français pour les textes manquants). Les mots-clés Excel sont acceptés dans toutes les langues chargées.
+- **Création** : « + Nouvelle liste » (titre, colonnes, une ligne de texte par résultat, premier numéro, dés) ; « + Ajouter une ligne » avec poids ; modifier ou supprimer une ligne (les numéros suivants sont décalés) ; « Modifier la liste » (titre, colonnes, ajout de colonne, premier numéro, répartition). Plage et répartition recalculées à chaque changement, avec message si la répartition doit repasser en uniforme.
+- **Documentation** : `app/doc/aide.fr.html` et `aide.en.html`, accessibles par le bouton « Documentation d'utilisation » sous l'interrupteur Création (Paramètres). L'ancienne aide intégrée du modèle Excel est remplacée.
+- Android : paquet provisoire `io.github.tablesaleatoires`, nom « Tables aléatoires » / « Random Tables », messages système FR/EN. Clés de stockage `ta-…-v1`.

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables aléatoires — documentation d'utilisation</title>
+<style>
+/* Styles limités à .aide : la page s'affiche seule (navigateur, GitHub Pages) ou dans l'application. */
+body.aide{margin:0 auto;max-width:760px;padding:24px 18px 48px;background:#fff;color:#151515;font:16px/1.55 Archivo,system-ui,sans-serif}
+.aide{--a:var(--acc2,#245448);--z:var(--zebra,#eef0ee);--m:var(--mut,#5d5f60)}
+.aide h1{font-weight:900;font-size:calc(28px*var(--fz,1));line-height:1.1;margin:0 0 6px}
+.aide h2{font-weight:900;font-size:calc(20px*var(--fz,1));margin:28px 0 6px;padding-top:10px;border-top:4px solid currentColor;scroll-margin-top:8px}
+.aide h3{font-size:calc(16px*var(--fz,1));margin:18px 0 4px;scroll-margin-top:8px}
+.aide p,.aide li{font-size:calc(15px*var(--fz,1));line-height:1.5;margin:6px 0}
+.aide ul,.aide ol{padding-left:20px}
+.aide .chapo{color:var(--m)}
+.aide a{color:var(--a);font-weight:700}
+.aide code,.aide kbd{background:var(--z);padding:0 4px;border-radius:3px;font:0.92em ui-monospace,monospace;overflow-wrap:anywhere}
+.aide pre{background:var(--z);padding:10px 12px;border-radius:8px;overflow-x:auto;font:calc(13px*var(--fz,1))/1.45 ui-monospace,monospace}
+.aide table{border-collapse:collapse;width:100%;margin:8px 0;font-size:calc(14px*var(--fz,1))}
+.aide th,.aide td{border:1px solid #8886;padding:5px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.aide th{background:var(--z)}
+.aide td:first-child{min-width:5.5em}
+.aide .note{border-left:4px solid var(--a);background:var(--z);padding:8px 12px;border-radius:0 8px 8px 0}
+.aide nav ol{columns:2;column-gap:24px}
+@media(max-width:480px){.aide nav ol{columns:1}}
+@media(prefers-color-scheme:dark){body.aide{background:#141516;color:#ecebe8}body.aide.aide{--a:#7cc4ae;--z:#2a2c2d;--m:#a3a4a3}}
+</style>
+</head>
+<body class="aide">
+<h1>Tables aléatoires — documentation d'utilisation</h1>
+<p class="chapo">Application de tables aléatoires pour le jeu de rôle (ou tout autre usage) : vous rangez vos listes dans des dossiers, vous lancez, l'application tire un résultat. Tout fonctionne hors ligne ; vos données restent sur l'appareil.</p>
+
+<nav><ol>
+ <li><a href="#a-principes">Principes</a></li>
+ <li><a href="#a-naviguer">Naviguer et chercher</a></li>
+ <li><a href="#a-lancer">Lancer : plages et répartition</a></li>
+ <li><a href="#a-colonnes">Listes à plusieurs colonnes</a></li>
+ <li><a href="#a-liens">Liens et mise en forme</a></li>
+ <li><a href="#a-reglages">Réglages</a></li>
+ <li><a href="#a-creation">Mode Création</a></li>
+ <li><a href="#a-excel">Excel : modèle, export, import</a></li>
+ <li><a href="#a-json">Format JSON</a></li>
+ <li><a href="#a-langues">Fichiers de langue</a></li>
+ <li><a href="#a-sauvegarde">Sauvegarde et réinitialisation</a></li>
+</ol></nav>
+
+<h2 id="a-principes">1. Principes</h2>
+<ul>
+ <li><b>Dossier</b> : un thème (une campagne, un univers…). Il contient des sous-dossiers.</li>
+ <li><b>Sous-dossier</b> : un regroupement de listes (Voyage, Personnages…). Il peut avoir une <b>fiche</b> : des notes dépliables en tête.</li>
+ <li><b>Liste</b> (table aléatoire) : des lignes numérotées. Chaque ligne couvre un numéro (<code>4</code>) ou une plage de numéros (<code>6-8</code>).</li>
+</ul>
+<p>Au premier lancement, l'application contient quelques listes d'exemple, dans la langue choisie. Vous pouvez les modifier, les supprimer ou repartir d'eux.</p>
+
+<h2 id="a-naviguer">2. Naviguer et chercher</h2>
+<ul>
+ <li>L'accueil liste les dossiers ; la barre de recherche trouve aussi les sous-dossiers.</li>
+ <li>Dans un sous-dossier, chaque liste a son bouton <b>Lancer</b>. Touchez le titre d'une liste pour l'ouvrir en grand, avec toutes ses lignes.</li>
+ <li><b>Jet global</b> (en haut à droite d'un sous-dossier) lance toutes ses listes d'un coup ; touchez une liste dans le résultat pour la relancer seule.</li>
+ <li>Les flèches <b>Liste précédente / suivante</b> passent d'une liste à l'autre du même sous-dossier.</li>
+ <li>Le bouton <b>⋮</b> d'un dossier ou d'un sous-dossier permet de le renommer et de changer sa couleur.</li>
+</ul>
+
+<h2 id="a-lancer">3. Lancer : plages et répartition</h2>
+<h3>La plage « min-max »</h3>
+<p>L'application n'affiche pas de type de dé (« 2d6 », « 1d20 »…) mais la <b>plage</b> de la liste : du plus petit au plus grand numéro de ses lignes. Exemple : une liste dont les lignes vont de 2 à 12 affiche <b>2-12</b> et son bouton <b>Lancer 2-12</b>.</p>
+<p>La plage est <b>recalculée automatiquement</b> dès que vous ajoutez, supprimez ou modifiez une ligne : ajoutez une 7<sup>e</sup> ligne à une liste 1-6, elle devient 1-7.</p>
+<h3>La répartition</h3>
+<p>Chaque liste a une répartition, réglable en mode Création (<b>Modifier la liste</b>) :</p>
+<ul>
+ <li><b>Uniforme</b> (par défaut) : chaque valeur de la plage a la même chance de sortir.</li>
+ <li><b>En cloche</b> : l'application additionne plusieurs dés identiques ; les valeurs du milieu sortent plus souvent. Exemple : sur la plage 2-12, « 2d6 » (2 dés de 6 faces) donne 7 six fois plus souvent que 2.</li>
+</ul>
+<p>La répartition en cloche simule de <b>vrais dés</b> : 2, 4, 6, 8, 10, 12, 20 ou 100 faces. Avec <i>n</i> dés de <i>f</i> faces, la plage doit aller exactement de <i>n</i> à <i>n</i> × <i>f</i> :</p>
+<table>
+ <tr><th>Plage</th><th>Répartitions en cloche possibles</th></tr>
+ <tr><td>2-12</td><td>2d6</td></tr>
+ <tr><td>3-18</td><td>3d6</td></tr>
+ <tr><td>2-20</td><td>2d10</td></tr>
+ <tr><td>2-40</td><td>2d20</td></tr>
+ <tr><td>4-24</td><td>4d6 (et 2d12 + 2 avec les plages décalées)</td></tr>
+ <tr><td>1-7, 2-14</td><td>aucune : uniforme seulement</td></tr>
+</table>
+<p>Le tirage <b>uniforme</b> reste libre : toute plage est permise (1-7, 1-37…), et le poids de chaque ligne vient de sa plage de numéros. Avec l'option <b>Plages décalées</b> (Paramètres › Création), une répartition en cloche peut aussi s'appliquer à une plage décalée : 0-10 = 2d6 − 2, 5-15 = 2d6 + 3. Le menu ne propose que les choix possibles. Si une modification rend la répartition impossible (par exemple une ligne ajoutée à une liste 2-12 en cloche), elle repasse en uniforme et un message vous le signale.</p>
+<h3>Le poids d'une ligne</h3>
+<p>Une ligne qui couvre plusieurs numéros (<code>3-5</code>) a plus de chances de sortir. C'est ainsi que vous réglez la probabilité de chaque résultat. En mode Création, le pourcentage affiché sous chaque numéro donne sa chance exacte, compte tenu de la répartition.</p>
+<h3>Le tirage alternatif</h3>
+<p>Une liste peut avoir une seconde façon de tirer, avec ses propres valeurs par ligne (bouton <b>Alt.</b>). Exemple fourni : « Trésor », 1-6 en uniforme, ou 2-12 en cloche avec le tirage alternatif, où les trouvailles rares sont plus rares. Le réglage « Afficher le tirage alternatif » le masque si vous ne vous en servez pas.</p>
+
+<h2 id="a-colonnes">4. Listes à plusieurs colonnes</h2>
+<p>Une liste peut avoir plusieurs colonnes (Prénom, Métier, Trait…). Sur la page de la liste, deux modes :</p>
+<ul>
+ <li><b>Par colonne</b> : un tirage indépendant pour chaque colonne (idéal pour les générateurs).</li>
+ <li><b>Jet global</b> : un seul tirage donne la ligne entière (quand les colonnes vont ensemble). À ne pas confondre avec le bouton « Jet global » du bandeau, qui lance toutes les listes d'un sous-dossier.</li>
+</ul>
+
+<h2 id="a-liens">5. Liens et mise en forme</h2>
+<p>Dans le texte d'une ligne ou d'une fiche :</p>
+<table>
+ <tr><th>Écrire</th><th>Résultat</th></tr>
+ <tr><td><code>**texte**</code></td><td><b>gras</b></td></tr>
+ <tr><td><code>*texte*</code></td><td><i>italique</i></td></tr>
+ <tr><td><code>***texte***</code></td><td><b><i>les deux</i></b></td></tr>
+ <tr><td><code>\*</code></td><td>un astérisque seul</td></tr>
+ <tr><td><code>[[Trésor]]</code></td><td>lien vers le dossier, sous-dossier ou la liste de ce nom (majuscules et accents indifférents)</td></tr>
+ <tr><td><code>[[Exemples &gt; Voyage]]</code></td><td>lien par chemin Dossier &gt; Sous-dossier (&gt; Liste), utile quand un nom existe plusieurs fois</td></tr>
+ <tr><td><code>[[exemples-voyage-meteo]]</code></td><td>lien par identifiant</td></tr>
+ <tr><td><code>[[Trésor|un butin]]</code></td><td>affiche « un butin », mène à « Trésor »</td></tr>
+</table>
+<p>Après un lien, le bouton noir <b>Retour</b> en bas de l'écran ramène au point de départ. Un lien qui ne mène nulle part est souligné et marqué ⚠ ; <b>Paramètres › Création › Vérifier les liens</b> les liste tous.</p>
+
+<h2 id="a-reglages">6. Réglages</h2>
+<ul>
+ <li><b>Langue</b> : langue de l'interface (voir <a href="#a-langues">Fichiers de langue</a>).</li>
+ <li><b>Afficher le tirage alternatif</b>, <b>Afficher les fiches</b>.</li>
+ <li><b>Mode sombre</b>.</li>
+ <li><b>Couleur du bandeau</b> : fond de la barre du haut (nuancier ou couleur libre). Sur une couleur claire, le texte passe en noir. Sur Android, les barres du système prennent une teinte assortie.</li>
+ <li><b>Taille du texte</b> : de 80 % à 150 %.</li>
+ <li><b>Création</b> : active les outils de création ; juste en dessous, le bouton d'accès à cette documentation. En mode Création, l'option <b>Plages décalées</b> apparaît (voir <a href="#a-lancer">Lancer</a>).</li>
+</ul>
+
+<h2 id="a-creation">7. Mode Création</h2>
+<p>Activez l'interrupteur <b>Création</b> dans Paramètres. Les boutons suivants apparaissent alors.</p>
+<h3>Nouveau dossier, nouveau sous-dossier</h3>
+<p><b>+ Nouveau dossier</b> en bas de l'accueil ; <b>+ Nouveau sous-dossier</b> en bas d'un dossier. Nom, numéro (ordre d'affichage) et couleur. Les éléments créés dans l'application peuvent être supprimés (bouton ⋮ ou bas du sous-dossier).</p>
+<h3>Nouvelle liste</h3>
+<p>Dans un sous-dossier, <b>+ Nouvelle liste</b> :</p>
+<ol>
+ <li><b>Titre</b> de la liste.</li>
+ <li><b>Colonnes</b> : en général une seule (« Résultat »). Pour plusieurs, séparez les noms par des virgules : <code>Prénom, Métier, Trait</code>.</li>
+ <li><b>Lignes</b> : une ligne de texte par résultat. Avec plusieurs colonnes, séparez les cellules par une barre verticale : <code>Aldric | Forgeron | Parle fort</code>.</li>
+ <li><b>Premier numéro</b> (1 par défaut) et <b>dés additionnés</b> (1 = uniforme).</li>
+</ol>
+<p>L'aperçu en bas du formulaire indique la plage et la répartition obtenues. Les lignes sont numérotées à la suite (poids 1 chacune) ; réglez ensuite le poids de chaque ligne avec le crayon.</p>
+<h3>Ajouter une ligne</h3>
+<p>Sur la page d'une liste, <b>+ Ajouter une ligne</b> en bas des lignes. Saisissez le texte de chaque colonne et le <b>nombre de valeurs couvertes</b> (poids). La ligne prend le numéro qui suit la plage : la plage et la répartition sont recalculées, l'aperçu l'annonce avant d'ajouter. Si la liste a un tirage alternatif, indiquez aussi sa valeur (proposée automatiquement).</p>
+<h3>Modifier ou supprimer une ligne</h3>
+<p>Le crayon à droite d'une ligne ouvre son texte, son poids et sa valeur alternative. Changer le poids ou supprimer la ligne décale les numéros des lignes suivantes : la plage reste continue, sans trou.</p>
+<h3>Modifier la liste</h3>
+<p>Bouton <b>✎ Modifier la liste</b> : titre, noms des colonnes (et ajout d'une colonne), premier numéro (décale toute la liste), répartition du tirage et du tirage alternatif. <b>Supprimer la liste</b> se trouve aussi dans ce formulaire et sous chaque liste du sous-dossier.</p>
+
+<h3>Déplacer un dossier ou un sous-dossier</h3>
+<p>Bouton <b>⋮</b> du dossier ou du sous-dossier, rubrique <b>Déplacer</b> : choisissez sa position (« Avant … » ou « À la fin ») et, pour un sous-dossier, le dossier de destination. Les numéros affichés sont recalculés dans l'ordre.</p>
+<h3>Déplacer ou lier une liste</h3>
+<p>Dans <b>✎ Modifier la liste</b>, rubrique <b>Emplacement</b> :</p>
+<ul>
+ <li><b>Rangée dans le sous-dossier</b> : déplace la liste vers un autre sous-dossier.</li>
+ <li><b>Aussi affichée dans</b> : lie la liste à d'autres sous-dossiers. C'est la <b>même</b> liste, visible à plusieurs endroits : la modifier la change partout, et elle compte dans le jet global de chaque sous-dossier où elle apparaît. Elle y porte la mention « liée · rangée dans … ».</li>
+</ul>
+<p>Le bouton <b>Délier</b> (sous la liste, dans le sous-dossier lié) la retire de cet endroit sans rien supprimer. Supprimer la liste la retire de partout.</p>
+
+<h2 id="a-excel">8. Excel et CSV : modèle, export, import</h2>
+<h3>Exporter</h3>
+<p><b>Paramètres › Exporter des tables</b> : tout, un dossier ou un sous-dossier ; Excel (par défaut), CSV ou JSON. Le fichier va dans les Téléchargements.</p>
+<h3>Le modèle d'ajout</h3>
+<p>En mode Création, <b>Télécharger le modèle Excel</b> (dans un sous-dossier ou dans Paramètres) donne un classeur prérempli pour ce sous-dossier, avec une liste d'exemple à remplacer.</p>
+<h3>Structure du classeur</h3>
+<table>
+ <tr><th>Onglet</th><th>Contenu</th></tr>
+ <tr><td>Mode d'emploi</td><td>Résumé du format. Ignoré à l'import.</td></tr>
+ <tr><td>Dossiers</td><td>Une ligne par dossier ou sous-dossier : Type (Dossier / Sous-dossier), Id, Id parent, N°, Nom, Nom d'origine, Pages, Couleur (#RRGGBB), Feuille (nom exact de l'onglet de ses listes), Listes liées (identifiants des listes rangées ailleurs et affichées ici, séparés par des virgules). La ligne d'un dossier précède celles de ses sous-dossiers.</td></tr>
+ <tr><td>Un onglet par sous-dossier</td><td>Ses listes, dans l'ordre décrit ci-dessous.</td></tr>
+</table>
+<p>Dans l'onglet d'un sous-dossier, colonne A :</p>
+<table>
+ <tr><th>Ligne</th><th>Colonnes</th></tr>
+ <tr><td><code>NOTE</code></td><td>Commentaire ignoré, seulement avant la première ligne TABLE.</td></tr>
+ <tr><td><code>FICHE</code></td><td>B : libellé · C : texte. Remplace toute la fiche du sous-dossier s'il y en a au moins une.</td></tr>
+ <tr><td><code>TABLE</code></td><td>B : titre · C : dés additionnés (1 = uniforme ; sinon vrais dés, voir <a href="#a-lancer">Lancer</a> ; l'ancienne notation « 2d6 » est acceptée) · D : dés du tirage alternatif (vide = pas de tirage alternatif) · E : <code>ligne</code> ou <code>colonnes</code> · F : page (facultatif) · G : identifiant (vide pour une nouvelle liste).</td></tr>
+ <tr><td><code>N°</code></td><td>En-têtes : le nom de chaque colonne. Avec un tirage alternatif : B = « N° alt. », colonnes à partir de C.</td></tr>
+ <tr><td>un numéro</td><td><code>7</code> ou <code>6-8</code>, puis une cellule par colonne (après la valeur alternative s'il y en a une).</td></tr>
+</table>
+<p class="note">La plage de chaque liste se déduit de ses numéros : du plus petit au plus grand, <b>sans trou</b>. Un trou fait refuser l'import, avec le nom de la liste et la valeur manquante. Les mots-clés (TABLE, FICHE, N°, Dossiers…) sont acceptés en français et en anglais.</p>
+<h3>CSV</h3>
+<p>Le CSV contient la même chose que l'Excel, dans un seul fichier texte : chaque ligne <code>Dossier</code> ou <code>Sous-dossier</code> (mêmes colonnes que l'onglet Dossiers) est suivie des lignes FICHE / TABLE / N° / numéros de ce sous-dossier, comme dans son onglet. Séparateur : point-virgule en français, virgule en anglais ; les deux (et la tabulation) sont reconnus à l'import. Encodage UTF-8.</p>
+<pre>Dossier;exemples;;1;Exemples;;;#2E6B5E
+Sous-dossier;exemples-voyage;exemples;1;Voyage;;;;;
+TABLE;Météo du jour;1;;ligne;;exemples-voyage-meteo
+N°;Météo
+1;Grand soleil.
+2;Ciel voilé.</pre>
+<h3>Importer</h3>
+<p><b>Paramètres › Importer des tables</b>, fichier Excel, CSV ou JSON :</p>
+<ul>
+ <li><b>Fusionner</b> : les listes de même identifiant sont remplacées, les nouvelles ajoutées, noms et couleurs mis à jour.</li>
+ <li><b>Tout remplacer</b> : les données importées remplacent tout.</li>
+</ul>
+<p>Pour corriger des listes existantes, exportez-les (l'export contient les identifiants), modifiez, réimportez en Fusionner. Un modèle rempli plusieurs fois crée des listes en double, car ses listes n'ont pas d'identifiant.</p>
+
+<h2 id="a-json">9. Format JSON</h2>
+<pre>{ "format": "tables-aleatoires", "schema": 2, "version": "0.1.0",
+  "dossiers": [ { "id", "nom", "numero", "couleur", "nomOriginal"?, "pages"?,
+    "sousDossiers": [ { "id", "nom", "numero", "couleur" (null = hérite),
+      "fiche"?: [ { "libelle", "texte" } ], "liens"?: [ "id de liste", … ],
+      "tables": [ { "id", "titre", "des": 1, "desAlt"?: 2,
+        "mode": "ligne" | "colonnes", "colonnes": [ … ],
+        "entrees": [ { "min", "max", "valeurs": [ … ], "alt"?: "6-8" } ] } ] } ] } ] }</pre>
+<p><code>liens</code> : listes rangées ailleurs et affichées aussi dans ce sous-dossier. <code>des</code> : nombre de dés additionnés (1 = uniforme). La plage n'est pas stockée : elle se calcule à partir de <code>min</code> et <code>max</code>. Les fichiers de l'ancien schéma 1 (<code>"de": "2d6"</code>, <code>"deAlt"</code>) sont acceptés et convertis à l'import.</p>
+
+<h2 id="a-langues">10. Fichiers de langue</h2>
+<p>L'interface est traduite par des fichiers de langue. Français et anglais sont fournis ; vous pouvez créer les vôtres.</p>
+<ol>
+ <li><b>Paramètres › Langue › Fichiers de langue › Télécharger le modèle de langue</b> : un fichier JSON avec tous les textes de la langue affichée.</li>
+ <li>Ouvrez-le dans un éditeur de texte. Changez <code>"code"</code> (ex. <code>"de"</code>, <code>"es"</code>, <code>"pt-br"</code>) et <code>"nom"</code> (nom affiché dans le menu, ex. <code>"Deutsch"</code>).</li>
+ <li>Traduisez les <b>valeurs</b> de <code>"textes"</code>, jamais les clés (à gauche des deux-points).</li>
+ <li><b>Importer un fichier de langue</b> : la langue est ajoutée au menu et choisie. Un texte absent du fichier s'affiche en français.</li>
+</ol>
+<pre>{ "format": "tables-aleatoires-langue", "code": "de", "nom": "Deutsch",
+  "pluriel": "n!=1",
+  "textes": { "nav.param": "Einstellungen", "lancer": "Würfeln {p}", … } }</pre>
+<ul>
+ <li>Gardez les <b>variables</b> entre accolades telles quelles : <code>{p}</code>, <code>{n}</code>, <code>{t}</code>… Leur position dans la phrase est libre.</li>
+ <li>Clés en <code>.1</code> / <code>.n</code> : formes au singulier et au pluriel. <code>"pluriel"</code> choisit la règle : <code>"n&gt;1"</code> (pluriel à partir de 2, comme en français), <code>"n!=1"</code> (tout sauf 1, comme en anglais) ou <code>"jamais"</code>.</li>
+ <li>Gardez <code>**gras**</code> et les balises <code>&lt;b&gt;</code> là où elles sont.</li>
+ <li>Les valeurs entre crochets <code>[ … ]</code> (en-têtes et aide Excel) sont des listes : traduisez chaque texte sans changer la structure.</li>
+ <li>Facultatif : <code>"documentation"</code>, une page HTML complète, remplace cette documentation pour votre langue. Sans elle, la documentation anglaise est affichée.</li>
+ <li>Un fichier importé avec le code d'une langue fournie la remplace ; <b>Retirer la langue</b> revient à la version d'origine.</li>
+</ul>
+<p>Pour partager une langue avec tout le monde, proposez le fichier au projet (dossier <code>app/langues/</code>).</p>
+
+<h2 id="a-sauvegarde">11. Sauvegarde et réinitialisation</h2>
+<ul>
+ <li>Vos modifications sont enregistrées automatiquement sur l'appareil (dans l'application, ou dans le navigateur pour la version ordinateur).</li>
+ <li>Désinstaller l'application ou effacer les données du navigateur les supprime : <b>exportez régulièrement</b> (JSON pour une sauvegarde complète).</li>
+ <li><b>Paramètres › Réinitialiser les données</b> revient aux listes d'exemple et efface tout le reste. Les préférences (langue, taille, thème) et les langues importées sont conservées.</li>
+</ul>
+</body>
+</html>

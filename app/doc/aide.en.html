@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Tables — user guide</title>
+<style>
+/* Styles scoped to .aide: the page works on its own (browser, GitHub Pages) or inside the app. */
+body.aide{margin:0 auto;max-width:760px;padding:24px 18px 48px;background:#fff;color:#151515;font:16px/1.55 Archivo,system-ui,sans-serif}
+.aide{--a:var(--acc2,#245448);--z:var(--zebra,#eef0ee);--m:var(--mut,#5d5f60)}
+.aide h1{font-weight:900;font-size:calc(28px*var(--fz,1));line-height:1.1;margin:0 0 6px}
+.aide h2{font-weight:900;font-size:calc(20px*var(--fz,1));margin:28px 0 6px;padding-top:10px;border-top:4px solid currentColor;scroll-margin-top:8px}
+.aide h3{font-size:calc(16px*var(--fz,1));margin:18px 0 4px;scroll-margin-top:8px}
+.aide p,.aide li{font-size:calc(15px*var(--fz,1));line-height:1.5;margin:6px 0}
+.aide ul,.aide ol{padding-left:20px}
+.aide .chapo{color:var(--m)}
+.aide a{color:var(--a);font-weight:700}
+.aide code,.aide kbd{background:var(--z);padding:0 4px;border-radius:3px;font:0.92em ui-monospace,monospace;overflow-wrap:anywhere}
+.aide pre{background:var(--z);padding:10px 12px;border-radius:8px;overflow-x:auto;font:calc(13px*var(--fz,1))/1.45 ui-monospace,monospace}
+.aide table{border-collapse:collapse;width:100%;margin:8px 0;font-size:calc(14px*var(--fz,1))}
+.aide th,.aide td{border:1px solid #8886;padding:5px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.aide th{background:var(--z)}
+.aide td:first-child{min-width:5.5em}
+.aide .note{border-left:4px solid var(--a);background:var(--z);padding:8px 12px;border-radius:0 8px 8px 0}
+.aide nav ol{columns:2;column-gap:24px}
+@media(max-width:480px){.aide nav ol{columns:1}}
+@media(prefers-color-scheme:dark){body.aide{background:#141516;color:#ecebe8}body.aide.aide{--a:#7cc4ae;--z:#2a2c2d;--m:#a3a4a3}}
+</style>
+</head>
+<body class="aide">
+<h1>Random Tables — user guide</h1>
+<p class="chapo">A random-table app for role-playing games (or anything else): you file your lists in folders, you roll, the app picks a result. Everything works offline; your data stays on the device.</p>
+
+<nav><ol>
+ <li><a href="#a-principes">Basics</a></li>
+ <li><a href="#a-naviguer">Browsing and searching</a></li>
+ <li><a href="#a-lancer">Rolling: ranges and distribution</a></li>
+ <li><a href="#a-colonnes">Lists with several columns</a></li>
+ <li><a href="#a-liens">Links and formatting</a></li>
+ <li><a href="#a-reglages">Settings</a></li>
+ <li><a href="#a-creation">Create mode</a></li>
+ <li><a href="#a-excel">Excel: template, export, import</a></li>
+ <li><a href="#a-json">JSON format</a></li>
+ <li><a href="#a-langues">Language files</a></li>
+ <li><a href="#a-sauvegarde">Backup and reset</a></li>
+</ol></nav>
+
+<h2 id="a-principes">1. Basics</h2>
+<ul>
+ <li><b>Folder</b>: a theme (a campaign, a setting…). It holds subfolders.</li>
+ <li><b>Subfolder</b>: a group of lists (Travel, Characters…). It can have <b>notes</b>: an expandable block at the top.</li>
+ <li><b>List</b> (random table): numbered lines. Each line covers one number (<code>4</code>) or a range of numbers (<code>6-8</code>).</li>
+</ul>
+<p>On first launch, the app holds a few example lists, in the chosen language. You can edit them, delete them or build from them.</p>
+
+<h2 id="a-naviguer">2. Browsing and searching</h2>
+<ul>
+ <li>The home screen lists the folders; the search bar also finds subfolders.</li>
+ <li>In a subfolder, each list has its own <b>Roll</b> button. Tap a list's title to open it full screen, with all its lines.</li>
+ <li><b>Roll all</b> (top right of a subfolder) rolls every list at once; tap a list in the result to reroll it alone.</li>
+ <li>The <b>Previous / Next list</b> arrows move between the lists of the same subfolder.</li>
+ <li>The <b>⋮</b> button of a folder or subfolder lets you rename it and change its colour.</li>
+</ul>
+
+<h2 id="a-lancer">3. Rolling: ranges and distribution</h2>
+<h3>The “min-max” range</h3>
+<p>The app does not show a die type (“2d6”, “1d20”…) but the list's <b>range</b>: from the lowest to the highest number of its lines. Example: a list whose lines go from 2 to 12 shows <b>2-12</b> and its button reads <b>Roll 2-12</b>.</p>
+<p>The range is <b>recalculated automatically</b> whenever you add, delete or edit a line: add a 7th line to a 1-6 list and it becomes 1-7.</p>
+<h3>Distribution</h3>
+<p>Each list has a distribution, set in Create mode (<b>Edit list</b>):</p>
+<ul>
+ <li><b>Flat</b> (default): every value in the range is equally likely.</li>
+ <li><b>Bell curve</b>: the app adds up several identical dice; middle values come up more often. Example: on the range 2-12, “2d6” (2 dice with 6 sides) gives 7 six times as often as 2.</li>
+</ul>
+<p>The bell curve simulates <b>real dice</b>: 2, 4, 6, 8, 10, 12, 20 or 100 sides. With <i>n</i> dice of <i>f</i> sides, the range must go exactly from <i>n</i> to <i>n</i> × <i>f</i>:</p>
+<table>
+ <tr><th>Range</th><th>Possible bell curves</th></tr>
+ <tr><td>2-12</td><td>2d6</td></tr>
+ <tr><td>3-18</td><td>3d6</td></tr>
+ <tr><td>2-20</td><td>2d10</td></tr>
+ <tr><td>2-40</td><td>2d20</td></tr>
+ <tr><td>4-24</td><td>4d6 (and 2d12 + 2 with shifted ranges)</td></tr>
+ <tr><td>1-7, 2-14</td><td>none: flat only</td></tr>
+</table>
+<p>The <b>flat</b> roll stays free: any range is allowed (1-7, 1-37…), and each line's weight comes from its range of numbers. With the <b>Shifted ranges</b> option (Settings › Create mode), a bell curve can also apply to a shifted range: 0-10 = 2d6 − 2, 5-15 = 2d6 + 3. The menu only offers possible choices. If an edit makes the distribution impossible (for example a line added to a 2-12 bell-curve list), it goes back to flat and a message tells you so.</p>
+<h3>A line's weight</h3>
+<p>A line that covers several numbers (<code>3-5</code>) is more likely to come up. This is how you set the probability of each result. In Create mode, the percentage under each number gives its exact chance, taking the distribution into account.</p>
+<h3>The alternative roll</h3>
+<p>A list can have a second way to roll, with its own values per line (<b>Alt.</b> button). Example provided: “Treasure”, 1-6 flat, or 2-12 bell curve with the alternative roll, where rare finds are rarer. The “Show the alternative roll” setting hides it if you don't use it.</p>
+
+<h2 id="a-colonnes">4. Lists with several columns</h2>
+<p>A list can have several columns (Name, Trade, Quirk…). On the list's page, two modes:</p>
+<ul>
+ <li><b>Per column</b>: one independent roll for each column (ideal for generators).</li>
+ <li><b>Global roll</b>: a single roll gives the whole line (when the columns belong together).</li>
+</ul>
+
+<h2 id="a-liens">5. Links and formatting</h2>
+<p>In the text of a line or of notes:</p>
+<table>
+ <tr><th>Type</th><th>Result</th></tr>
+ <tr><td><code>**text**</code></td><td><b>bold</b></td></tr>
+ <tr><td><code>*text*</code></td><td><i>italic</i></td></tr>
+ <tr><td><code>***text***</code></td><td><b><i>both</i></b></td></tr>
+ <tr><td><code>\*</code></td><td>a plain asterisk</td></tr>
+ <tr><td><code>[[Treasure]]</code></td><td>link to the folder, subfolder or list with that name (case and accents ignored)</td></tr>
+ <tr><td><code>[[Examples &gt; Travel]]</code></td><td>link by path Folder &gt; Subfolder (&gt; List), useful when a name exists more than once</td></tr>
+ <tr><td><code>[[exemples-voyage-meteo]]</code></td><td>link by identifier</td></tr>
+ <tr><td><code>[[Treasure|some loot]]</code></td><td>shows “some loot”, leads to “Treasure”</td></tr>
+</table>
+<p>After following a link, the black <b>Back to</b> button at the bottom of the screen takes you back where you were. A link that leads nowhere is underlined and marked ⚠; <b>Settings › Create mode › Check links</b> lists them all.</p>
+
+<h2 id="a-reglages">6. Settings</h2>
+<ul>
+ <li><b>Language</b>: interface language (see <a href="#a-langues">Language files</a>).</li>
+ <li><b>Show the alternative roll</b>, <b>Show notes</b>.</li>
+ <li><b>Dark mode</b>.</li>
+ <li><b>Header colour</b>: background of the top bar (swatches or a custom colour). On a light colour, text turns black. On Android, the system bars get a matching shade.</li>
+ <li><b>Text size</b>: from 80 % to 150 %.</li>
+ <li><b>Create mode</b>: turns on the creation tools; right below it is the button that opens this guide. In Create mode, the <b>Shifted ranges</b> option appears (see <a href="#a-lancer">Rolling</a>).</li>
+</ul>
+
+<h2 id="a-creation">7. Create mode</h2>
+<p>Turn on the <b>Create mode</b> switch in Settings. The following buttons then appear.</p>
+<h3>New folder, new subfolder</h3>
+<p><b>+ New folder</b> at the bottom of the home screen; <b>+ New subfolder</b> at the bottom of a folder. Name, number (display order) and colour. Items created in the app can be deleted (⋮ button, or bottom of the subfolder).</p>
+<h3>New list</h3>
+<p>In a subfolder, <b>+ New list</b>:</p>
+<ol>
+ <li>The list's <b>title</b>.</li>
+ <li><b>Columns</b>: usually just one (“Result”). For several, separate the names with commas: <code>Name, Trade, Quirk</code>.</li>
+ <li><b>Lines</b>: one line of text per result. With several columns, separate the cells with a vertical bar: <code>Aldric | Blacksmith | Talks loudly</code>.</li>
+ <li><b>First number</b> (1 by default) and <b>dice added</b> (1 = flat).</li>
+</ol>
+<p>The preview at the bottom of the form shows the resulting range and distribution. Lines are numbered in order (weight 1 each); then set each line's weight with the pencil.</p>
+<h3>Add a line</h3>
+<p>On a list's page, <b>+ Add a line</b> below the lines. Type the text of each column and the <b>values covered</b> (weight). The line takes the number right after the range: the range and distribution are recalculated, and the preview tells you before you add it. If the list has an alternative roll, give its value too (suggested automatically).</p>
+<h3>Edit or delete a line</h3>
+<p>The pencil to the right of a line opens its text, weight and alternative value. Changing the weight or deleting the line shifts the numbers of the following lines: the range stays continuous, with no gaps.</p>
+<h3>Edit the list</h3>
+<p><b>✎ Edit list</b> button: title, column names (and adding a column), first number (shifts the whole list), distribution of the roll and of the alternative roll. <b>Delete list</b> is also in this form, and below each list in the subfolder.</p>
+
+<h3>Move a folder or subfolder</h3>
+<p><b>⋮</b> button of the folder or subfolder, <b>Move</b> section: pick its position (“Before …” or “At the end”) and, for a subfolder, the destination folder. Displayed numbers are recalculated in order.</p>
+<h3>Move or link a list</h3>
+<p>In <b>✎ Edit list</b>, <b>Location</b> section:</p>
+<ul>
+ <li><b>Stored in subfolder</b>: moves the list to another subfolder.</li>
+ <li><b>Also shown in</b>: links the list to other subfolders. It is the <b>same</b> list, visible in several places: editing it changes it everywhere, and it counts in the Roll all of every subfolder where it appears. It is marked “linked · stored in …” there.</li>
+</ul>
+<p>The <b>Unlink</b> button (below the list, in the linked subfolder) removes it from that place without deleting anything. Deleting the list removes it everywhere.</p>
+
+<h2 id="a-excel">8. Excel and CSV: template, export, import</h2>
+<h3>Export</h3>
+<p><b>Settings › Export tables</b>: everything, a folder or a subfolder; Excel (default), CSV or JSON. The file goes to Downloads.</p>
+<h3>The template for adding lists</h3>
+<p>In Create mode, <b>Download the Excel template</b> (in a subfolder or in Settings) gives a workbook pre-filled for that subfolder, with an example list to replace.</p>
+<h3>Workbook layout</h3>
+<table>
+ <tr><th>Tab</th><th>Content</th></tr>
+ <tr><td>How to</td><td>Format summary. Ignored on import.</td></tr>
+ <tr><td>Folders</td><td>One row per folder or subfolder: Type (Folder / Subfolder), Id, Parent id, No., Name, Original name, Pages, Colour (#RRGGBB), Sheet (exact name of the tab holding its lists), Linked lists (identifiers of lists stored elsewhere and shown here, separated by commas). A folder's row comes before its subfolders' rows.</td></tr>
+ <tr><td>One tab per subfolder</td><td>Its lists, in the order described below.</td></tr>
+</table>
+<p>In a subfolder's tab, column A:</p>
+<table>
+ <tr><th>Row</th><th>Columns</th></tr>
+ <tr><td><code>COMMENT</code></td><td>Ignored comment, only before the first TABLE row.</td></tr>
+ <tr><td><code>NOTES</code></td><td>B: label · C: text. Replaces all of the subfolder's notes if there is at least one.</td></tr>
+ <tr><td><code>TABLE</code></td><td>B: title · C: dice added (1 = flat; otherwise real dice, see <a href="#a-lancer">Rolling</a>; the old “2d6” notation is accepted) · D: alternative roll dice (empty = no alternative roll) · E: <code>line</code> or <code>columns</code> · F: page (optional) · G: identifier (empty for a new list).</td></tr>
+ <tr><td><code>No.</code></td><td>Headers: the name of each column. With an alternative roll: B = “No. alt.”, columns from C.</td></tr>
+ <tr><td>a number</td><td><code>7</code> or <code>6-8</code>, then one cell per column (after the alternative value, if any).</td></tr>
+</table>
+<p class="note">Each list's range comes from its numbers: from lowest to highest, <b>with no gaps</b>. A gap makes the import fail, naming the list and the missing value. Keywords (TABLE, NOTES, No., Folders…) are accepted in English and in French.</p>
+<h3>CSV</h3>
+<p>The CSV holds the same thing as the Excel file, in a single text file: each <code>Folder</code> or <code>Subfolder</code> row (same columns as the Folders tab) is followed by that subfolder's NOTES / TABLE / No. / number rows, as in its tab. Separator: comma in English, semicolon in French; both (and tab) are recognised on import. UTF-8 encoding.</p>
+<pre>Folder,exemples,,1,Examples,,,#2E6B5E
+Subfolder,exemples-voyage,exemples,1,Travel,,,,,
+TABLE,Today's weather,1,,line,,exemples-voyage-meteo
+No.,Weather
+1,Bright sun.
+2,Hazy sky.</pre>
+<h3>Import</h3>
+<p><b>Settings › Import tables</b>, Excel, CSV or JSON file:</p>
+<ul>
+ <li><b>Merge</b>: lists with the same identifier are replaced, new ones added, names and colours updated.</li>
+ <li><b>Replace everything</b>: the imported data replaces everything.</li>
+</ul>
+<p>To fix existing lists, export them (the export holds the identifiers), edit, and import again with Merge. A template imported several times creates duplicate lists, because its lists have no identifier.</p>
+
+<h2 id="a-json">9. JSON format</h2>
+<pre>{ "format": "tables-aleatoires", "schema": 2, "version": "0.1.0",
+  "dossiers": [ { "id", "nom", "numero", "couleur", "nomOriginal"?, "pages"?,
+    "sousDossiers": [ { "id", "nom", "numero", "couleur" (null = inherit),
+      "fiche"?: [ { "libelle", "texte" } ], "liens"?: [ "list id", … ],
+      "tables": [ { "id", "titre", "des": 1, "desAlt"?: 2,
+        "mode": "ligne" | "colonnes", "colonnes": [ … ],
+        "entrees": [ { "min", "max", "valeurs": [ … ], "alt"?: "6-8" } ] } ] } ] } ] }</pre>
+<p>Field names are in French (the format is shared by every language): <code>dossiers</code> = folders, <code>sousDossiers</code> = subfolders, <code>tables</code> = lists, <code>entrees</code> = lines, <code>valeurs</code> = cells, <code>fiche</code> = notes. <code>liens</code> (links): lists stored elsewhere and also shown in this subfolder. <code>des</code>: number of dice added (1 = flat). The range is not stored: it is computed from <code>min</code> and <code>max</code>. Files in the old schema 1 (<code>"de": "2d6"</code>, <code>"deAlt"</code>) are accepted and converted on import.</p>
+
+<h2 id="a-langues">10. Language files</h2>
+<p>The interface is translated through language files. French and English are provided; you can make your own.</p>
+<ol>
+ <li><b>Settings › Language › Language files › Download the language template</b>: a JSON file with every text of the language on screen.</li>
+ <li>Open it in a text editor. Change <code>"code"</code> (e.g. <code>"de"</code>, <code>"es"</code>, <code>"pt-br"</code>) and <code>"nom"</code> (the name shown in the menu, e.g. <code>"Deutsch"</code>).</li>
+ <li>Translate the <b>values</b> in <code>"textes"</code>, never the keys (left of the colon).</li>
+ <li><b>Import a language file</b>: the language is added to the menu and selected. Any text missing from the file is shown in French.</li>
+</ol>
+<pre>{ "format": "tables-aleatoires-langue", "code": "de", "nom": "Deutsch",
+  "pluriel": "n!=1",
+  "textes": { "nav.param": "Einstellungen", "lancer": "Würfeln {p}", … } }</pre>
+<ul>
+ <li>Keep the <b>variables</b> in braces exactly as they are: <code>{p}</code>, <code>{n}</code>, <code>{t}</code>… You may move them within the sentence.</li>
+ <li>Keys ending in <code>.1</code> / <code>.n</code> are singular and plural forms. <code>"pluriel"</code> picks the rule: <code>"n&gt;1"</code> (plural from 2, as in French), <code>"n!=1"</code> (everything but 1, as in English) or <code>"jamais"</code> (never).</li>
+ <li>Keep <code>**bold**</code> markers and <code>&lt;b&gt;</code> tags where they are.</li>
+ <li>Values in brackets <code>[ … ]</code> (Excel headers and help) are lists: translate each text without changing the structure.</li>
+ <li>Optional: <code>"documentation"</code>, a complete HTML page, replaces this guide for your language. Without it, the English guide is shown.</li>
+ <li>A file imported with the code of a provided language replaces it; <b>Remove the language</b> goes back to the original.</li>
+</ul>
+<p>To share a language with everyone, offer the file to the project (<code>app/langues/</code> folder).</p>
+
+<h2 id="a-sauvegarde">11. Backup and reset</h2>
+<ul>
+ <li>Your changes are saved automatically on the device (in the app, or in the browser for the desktop version).</li>
+ <li>Uninstalling the app or clearing browser data deletes them: <b>export regularly</b> (JSON for a full backup).</li>
+ <li><b>Settings › Reset data</b> goes back to the example lists and erases everything else. Preferences (language, size, theme) and imported languages are kept.</li>
+</ul>
+</body>
+</html>

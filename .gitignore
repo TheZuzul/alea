@@ -1,0 +1,23 @@
+# Clés de signature et mots de passe : JAMAIS dans Git
+distribution/cle/
+*.jks
+*.keystore
+*.mdp
+signature.properties
+
+# Fichiers générés par outils/build_local.py et build_icone.py
+distribution/ordinateur/
+distribution/android/app/src/main/assets/index.html
+livrables/icone/favicon-64.png
+
+# Constructions Android
+distribution/android/build-cli/
+distribution/android/sortie/
+*.apk
+*.aab
+*.idsig
+
+# Divers
+__pycache__/
+.DS_Store
+Thumbs.db

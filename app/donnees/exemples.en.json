@@ -1,0 +1,492 @@
+{
+ "format": "tables-aleatoires",
+ "schema": 2,
+ "version": "0.1.0",
+ "source": {
+  "titre": "Example lists",
+  "langue": "en"
+ },
+ "dossiers": [
+  {
+   "id": "exemples",
+   "nom": "Examples",
+   "numero": 1,
+   "couleur": "#2E6B5E",
+   "nomOriginal": null,
+   "pages": "",
+   "sousDossiers": [
+    {
+     "id": "exemples-voyage",
+     "nom": "Travel",
+     "numero": 1,
+     "couleur": null,
+     "nomOriginal": null,
+     "pages": "",
+     "tables": [
+      {
+       "id": "exemples-voyage-meteo",
+       "titre": "Today's weather",
+       "des": 1,
+       "mode": "ligne",
+       "colonnes": [
+        "Weather"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 1,
+         "valeurs": [
+          "Bright sun."
+         ]
+        },
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "Hazy sky."
+         ]
+        },
+        {
+         "min": 3,
+         "max": 3,
+         "valeurs": [
+          "Strong wind."
+         ]
+        },
+        {
+         "min": 4,
+         "max": 4,
+         "valeurs": [
+          "Showers."
+         ]
+        },
+        {
+         "min": 5,
+         "max": 5,
+         "valeurs": [
+          "Thick fog."
+         ]
+        },
+        {
+         "min": 6,
+         "max": 6,
+         "valeurs": [
+          "Violent thunderstorm."
+         ]
+        }
+       ]
+      },
+      {
+       "id": "exemples-voyage-auberge",
+       "titre": "Welcome at the inn",
+       "des": 2,
+       "mode": "ligne",
+       "colonnes": [
+        "Welcome"
+       ],
+       "entrees": [
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "Door shut: “Full, move along.”"
+         ]
+        },
+        {
+         "min": 3,
+         "max": 5,
+         "valeurs": [
+          "Frosty welcome, overpriced room."
+         ]
+        },
+        {
+         "min": 6,
+         "max": 8,
+         "valeurs": [
+          "Polite welcome, nothing more."
+         ]
+        },
+        {
+         "min": 9,
+         "max": 11,
+         "valeurs": [
+          "Warm welcome, free soup."
+         ]
+        },
+        {
+         "min": 12,
+         "max": 12,
+         "valeurs": [
+          "You are mistaken for long-awaited heroes: **drinks on the house**!"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "exemples-voyage-evenement",
+       "titre": "Event on the road",
+       "des": 1,
+       "mode": "ligne",
+       "colonnes": [
+        "Event"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 8,
+         "valeurs": [
+          "Nothing worth noting."
+         ]
+        },
+        {
+         "min": 9,
+         "max": 12,
+         "valeurs": [
+          "A pedlar offers their wares."
+         ]
+        },
+        {
+         "min": 13,
+         "max": 15,
+         "valeurs": [
+          "The road is blocked: half a day's detour."
+         ]
+        },
+        {
+         "min": 16,
+         "max": 18,
+         "valeurs": [
+          "A traveller asks for help. See [[Character generator|who it is]]."
+         ]
+        },
+        {
+         "min": 19,
+         "max": 20,
+         "valeurs": [
+          "A find: roll on [[Treasure]]."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "exemples-personnages",
+     "nom": "Characters",
+     "numero": 2,
+     "couleur": null,
+     "nomOriginal": null,
+     "pages": "",
+     "fiche": [
+      {
+       "libelle": "Use",
+       "texte": "Example notes: an expandable block at the top of the subfolder."
+      },
+      {
+       "libelle": "Tip",
+       "texte": "In “Per column” mode, each column is rolled on its own."
+      }
+     ],
+     "tables": [
+      {
+       "id": "exemples-personnages-pnj",
+       "titre": "Character generator",
+       "des": 1,
+       "mode": "colonnes",
+       "colonnes": [
+        "Name",
+        "Trade",
+        "Quirk"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 1,
+         "valeurs": [
+          "Aldric",
+          "Blacksmith",
+          "Talks too loudly."
+         ]
+        },
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "Brune",
+          "Boatwoman",
+          "Counts everything she sees."
+         ]
+        },
+        {
+         "min": 3,
+         "max": 3,
+         "valeurs": [
+          "Corentin",
+          "Scribe",
+          "Always has a cold."
+         ]
+        },
+        {
+         "min": 4,
+         "max": 4,
+         "valeurs": [
+          "Daphné",
+          "Herbalist",
+          "Never finishes her sentences."
+         ]
+        },
+        {
+         "min": 5,
+         "max": 5,
+         "valeurs": [
+          "Elouan",
+          "Guard",
+          "*Very* superstitious."
+         ]
+        },
+        {
+         "min": 6,
+         "max": 6,
+         "valeurs": [
+          "Fanny",
+          "Cook",
+          "Laughs at the wrong moment."
+         ]
+        },
+        {
+         "min": 7,
+         "max": 7,
+         "valeurs": [
+          "Gaspard",
+          "Pedlar",
+          "Lies for fun."
+         ]
+        },
+        {
+         "min": 8,
+         "max": 8,
+         "valeurs": [
+          "Hélène",
+          "Map-maker",
+          "Gets lost all the time."
+         ]
+        }
+       ]
+      },
+      {
+       "id": "exemples-personnages-rumeurs",
+       "titre": "Rumours",
+       "des": 1,
+       "mode": "ligne",
+       "colonnes": [
+        "Rumour"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 1,
+         "valeurs": [
+          "The village well is haunted."
+         ]
+        },
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "The miller hides gold under his millstone."
+         ]
+        },
+        {
+         "min": 3,
+         "max": 3,
+         "valeurs": [
+          "A wolf talks, in the northern forest."
+         ]
+        },
+        {
+         "min": 4,
+         "max": 4,
+         "valeurs": [
+          "The countess has no shadow."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "utilitaires",
+   "nom": "Utilities",
+   "numero": 2,
+   "couleur": "#3E6FA8",
+   "nomOriginal": null,
+   "pages": "",
+   "sousDossiers": [
+    {
+     "id": "utilitaires-hasard",
+     "nom": "Chance",
+     "numero": 1,
+     "couleur": null,
+     "nomOriginal": null,
+     "pages": "",
+     "tables": [
+      {
+       "id": "utilitaires-hasard-oui-non",
+       "titre": "Yes or no?",
+       "des": 1,
+       "mode": "ligne",
+       "colonnes": [
+        "Answer"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 1,
+         "valeurs": [
+          "No, and it gets worse."
+         ]
+        },
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "No."
+         ]
+        },
+        {
+         "min": 3,
+         "max": 3,
+         "valeurs": [
+          "No, but…"
+         ]
+        },
+        {
+         "min": 4,
+         "max": 4,
+         "valeurs": [
+          "Yes, but…"
+         ]
+        },
+        {
+         "min": 5,
+         "max": 5,
+         "valeurs": [
+          "Yes."
+         ]
+        },
+        {
+         "min": 6,
+         "max": 6,
+         "valeurs": [
+          "Yes, and what's more…"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "utilitaires-hasard-tresor",
+       "titre": "Treasure",
+       "des": 1,
+       "desAlt": 2,
+       "mode": "ligne",
+       "colonnes": [
+        "Find"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 1,
+         "valeurs": [
+          "A few copper coins."
+         ],
+         "alt": "2-4"
+        },
+        {
+         "min": 2,
+         "max": 2,
+         "valeurs": [
+          "A purse of silver."
+         ],
+         "alt": "5-7"
+        },
+        {
+         "min": 3,
+         "max": 3,
+         "valeurs": [
+          "A badly cut gem."
+         ],
+         "alt": "8-9"
+        },
+        {
+         "min": 4,
+         "max": 4,
+         "valeurs": [
+          "An old piece of jewellery."
+         ],
+         "alt": "10"
+        },
+        {
+         "min": 5,
+         "max": 5,
+         "valeurs": [
+          "A *strange* humming object."
+         ],
+         "alt": "11"
+        },
+        {
+         "min": 6,
+         "max": 6,
+         "valeurs": [
+          "A chest full of gold."
+         ],
+         "alt": "12"
+        }
+       ]
+      },
+      {
+       "id": "utilitaires-hasard-pourcentage",
+       "titre": "Odds of success",
+       "des": 1,
+       "mode": "ligne",
+       "colonnes": [
+        "Outcome"
+       ],
+       "entrees": [
+        {
+         "min": 1,
+         "max": 5,
+         "valeurs": [
+          "Critical failure."
+         ]
+        },
+        {
+         "min": 6,
+         "max": 45,
+         "valeurs": [
+          "Failure."
+         ]
+        },
+        {
+         "min": 46,
+         "max": 90,
+         "valeurs": [
+          "Success."
+         ]
+        },
+        {
+         "min": 91,
+         "max": 100,
+         "valeurs": [
+          "Brilliant success."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

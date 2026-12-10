@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables aléatoires</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: outil de MJ, net et rapide, à utiliser en pleine partie.
+   IDEA: la table de jeu : tapis vert, dés ivoire, listes zébrées.
+   COLOUR and TYPE: vert tapis, gris pierre, encre noire ; Archivo 900 pour les titres.
+   LAYOUT: téléphone à gauche, notes de test à droite ; plein écran sous 600px. */
+:root{--fz:1;--bar:var(--acc);--barTxt:#fff;color-scheme:light;--bg:#d9dbda;--ink:#151515;--mut:#5d5f60;--card:#fff;--zebra:#e6e7e6;--line:#151515;--acc:#2E6B5E;--acc2:#245448;--accl:#2E6B5E2e;--fonce:#111;--clair:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141516;--ink:#ecebe8;--mut:#a3a4a3;--card:#202223;--zebra:#2a2c2d;--line:#ecebe8;--acc2:#7cc4ae;--accl:#7cc4ae33;--fonce:#ecebe8;--clair:#111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--fz))/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{display:grid;grid-template-columns:auto minmax(0,440px);gap:clamp(24px,4vw,64px);justify-content:center;align-items:start;padding:clamp(16px,3vw,40px) max(4vw,16px)}
+.phone{width:400px;height:min(860px,calc(100dvh - 48px));border:12px solid #111;border-radius:42px;background:var(--card);position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -20px #0007}
+.sb{display:flex;justify-content:space-between;padding:6px 22px 2px;font-size:calc(13px*var(--fz));font-weight:700;background:var(--bar);color:var(--barTxt)}
+.bar{background:var(--bar);color:var(--barTxt);display:flex;align-items:center;gap:6px;padding:6px 8px 10px;min-height:60px}
+.bar h1{font-weight:900;font-size:calc(19px*var(--fz));line-height:1.15;margin:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bar small{display:block;font-size:calc(13px*var(--fz));opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t{flex:1}
+.ib{width:44px;height:44px;border:0;border-radius:22px;background:none;display:grid;place-items:center;cursor:pointer;flex:none}
+.ib[hidden]{display:none}.ib:hover{background:#0001}.bar .ib:hover{background:#fff2}
+.gl{border:2px solid var(--barTxt);background:var(--barTxt);color:var(--bar);border-radius:22px;height:44px;padding:0 14px 0 10px;display:flex;align-items:center;gap:6px;font-weight:900;cursor:pointer;flex:none}
+.gl[hidden]{display:none}
+#screen{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.nav{display:flex;border-top:2px solid var(--line);background:var(--card)}
+.nav button{flex:1;border:0;background:none;padding:8px 0 10px;display:grid;justify-items:center;font-size:calc(13px*var(--fz));font-weight:700;cursor:pointer;min-height:56px}
+.nav button[aria-current=true]{color:var(--acc2)}
+.retw{position:absolute;left:12px;right:12px;bottom:68px;display:flex;justify-content:center;pointer-events:none;z-index:4}
+.ret{pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:100%;min-height:44px;border:0;border-radius:22px;background:#111;color:#fff;padding:0 6px 0 14px;font-size:calc(14px*var(--fz));cursor:pointer;box-shadow:0 6px 16px #0005}
+.ret[hidden]{display:none}.ret span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ret .rx{width:32px;height:32px;display:grid;place-items:center;border-radius:16px;background:#fff2;flex:none}
+a.ref{color:var(--acc2);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+#screen{padding-bottom:56px}
+</style>
+<main class="wrap">
+<div class="phone" id="phone">
+ <div class="sb"><span>9:41</span><span>▮▮▮ 87 %</span></div>
+ <header class="bar">
+  <button class="ib" id="back" data-ta="nav.retour" aria-label="Retour" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="t"><h1 id="title">Tables aléatoires</h1><small id="sub">…</small></div>
+  <button class="gl" id="global" hidden><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><g style="fill:var(--barTxt)"><circle cx="8" cy="7.5" r="1.7"/><circle cx="16" cy="7.5" r="1.7"/><circle cx="8" cy="12" r="1.7"/><circle cx="16" cy="12" r="1.7"/><circle cx="8" cy="16.5" r="1.7"/><circle cx="16" cy="16.5" r="1.7"/></g></svg><span data-t="global.bouton">Jet global</span></button>
+ </header>
+ <div id="screen"></div>
+ <nav class="nav">
+  <button id="nHome"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/></svg><span data-t="nav.tables">Tables aléatoires</span></button>
+  <button id="nParam"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-t="nav.param">Paramètres</span></button>
+ </nav>
+ <div class="retw"><button id="ret" class="ret" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg><span><span data-t="retour.lib">Retour :</span> <b id="retl"></b></span><span id="retx" class="rx" role="button" data-ta="retour.oublier" aria-label="Oublier les retours">✕</span></button></div>
+ <div id="ov"></div>
+</div>
+
+<style>
+.notes h2{font-weight:900;font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.notes .v{display:inline-block;background:var(--fonce);color:var(--clair);font-weight:700;padding:2px 10px;border-radius:4px;font-size:14px}
+.notes p{color:var(--mut);margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:6px solid var(--line);border-bottom:2px solid var(--line);margin:18px 0}
+.stats div{padding:10px 0}.stats b{display:block;font-size:28px;font-weight:900;line-height:1.1}.stats span{font-size:14px;color:var(--mut)}
+.tests{list-style:none;padding:0;margin:0;counter-reset:t}
+.tests li{border-bottom:1px solid #8884;padding:10px 0;display:flex;gap:12px;align-items:baseline;counter-increment:t}
+.tests li::before{content:counter(t);font-weight:900;color:var(--acc2);width:1.4em;flex:none}
+.tests a{color:var(--ink);font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+.tests small{display:block;color:var(--mut);font-size:14px}
+.wrap:not(:has(.notes)){grid-template-columns:auto}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.phone{margin-inline:auto}}
+@media(max-width:600px){.wrap{padding:0}.phone{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}.sb{display:none}.notes{padding:24px 16px}}
+</style>
+</main>
+
+<style>
+.pad{padding:14px 16px 24px}
+.search{width:100%;height:48px;border:2px solid var(--line);border-radius:8px;padding:0 14px;background:var(--card);font-size:calc(16px*var(--fz));margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 4px 10px 0;border-bottom:1px solid #8885;cursor:pointer;min-height:64px}
+.row:hover{background:var(--zebra)}
+.dot{width:40px;height:40px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:calc(15px*var(--fz))}
+.row .tx{flex:1}.row b{display:block;font-weight:700;line-height:1.25}.row small{color:var(--mut);font-size:calc(13px*var(--fz))}
+.tc{border:2px solid var(--line);border-radius:10px;margin:0 0 12px;overflow:hidden;background:var(--card)}
+.tc .hd{display:flex;align-items:center;gap:8px;padding:10px 6px 10px 12px;cursor:pointer;border-bottom:1px solid #8885}
+.tc .hd b{flex:1;line-height:1.25}
+.die{font-weight:900;font-size:calc(13px*var(--fz));background:var(--fonce);color:var(--clair);border-radius:4px;padding:2px 7px;white-space:nowrap}
+.res{padding:10px 12px;font-size:calc(15px*var(--fz));min-height:44px}
+.res .n{font-weight:900;color:var(--acc2);margin-right:6px}
+.res .k{display:block;font-size:calc(12px*var(--fz));color:var(--mut);margin-top:6px}
+.res .k:first-child{margin-top:0}
+.res.empty{color:var(--mut)}
+.btn{min-height:44px;border-radius:22px;border:0;background:var(--acc);color:#fff;font-weight:700;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn.sm{min-height:40px;padding:0 14px}
+.btn.alt{background:none;color:var(--ink);border:2px solid var(--line)}
+.flash{animation:fl .5s ease-out}@keyframes fl{from{background:var(--accl)}to{background:transparent}}
+.big{margin:0 0 14px;border:3px solid var(--line);border-radius:12px;padding:14px;min-height:96px}
+.big .n{font-size:calc(34px*var(--fz));font-weight:900;color:var(--acc2);line-height:1}
+.big .v{font-size:calc(17px*var(--fz));margin-top:6px}
+.big .cp{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid #8884}.big .cp:last-child{border:0}.big .cp .n{font-size:calc(22px*var(--fz));grid-row:span 2}.big .cp .legend{margin:0}.big .cp .v{margin:0;font-size:calc(16px*var(--fz))}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:flex;border:2px solid var(--line);border-radius:22px;overflow:hidden}
+.seg button{border:0;background:none;padding:4px 12px;min-height:40px;font-size:calc(14px*var(--fz));font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--fonce);color:var(--clair)}
+.ent{display:flex;gap:10px;padding:8px 4px 8px 8px;align-items:flex-start;font-size:calc(15px*var(--fz))}
+.ent:nth-child(odd){background:var(--zebra)}
+.ent .n{font-weight:900;width:3.2em;flex:none;text-align:right}
+.ent .n small{display:block;font-weight:500;font-size:calc(11px*var(--fz));color:var(--mut);line-height:1.2}
+.ent .x{flex:1}.ent .x i{font-style:normal;color:var(--mut)}
+.ent.hit{outline:3px solid var(--acc);outline-offset:-3px;background:var(--accl)}
+.ent .ib{width:36px;height:36px}
+.legend{font-size:calc(13px*var(--fz));color:var(--mut);margin:0 0 6px}
+.pn{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.fiche{border:2px solid var(--line);border-left:8px solid var(--line);border-radius:10px;margin:0 0 14px;background:var(--card)}
+.fiche summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;min-height:56px}.fiche summary::-webkit-details-marker{display:none}
+.fiche summary span{flex:1}.fiche summary b{display:block}.fiche summary small{color:var(--mut);font-size:calc(13px*var(--fz))}
+.fiche[open] summary svg{transform:rotate(180deg)}.fiche[open] summary{border-bottom:1px solid #8886}
+.fiche dl{margin:0;padding:8px 12px 12px;display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:6px 10px;font-size:calc(15px*var(--fz))}
+.fiche dt{font-weight:700}.fiche dd{margin:0;white-space:pre-line}
+@media(max-width:380px){.fiche dl{grid-template-columns:minmax(0,1fr)}.fiche dd{margin-bottom:6px}}
+.empty-box{border:2px dashed #8888;border-radius:12px;padding:24px 18px;text-align:center;color:var(--mut);margin-top:8px}
+.empty-box b{display:block;color:var(--ink);font-size:calc(18px*var(--fz));margin-bottom:4px}
+.tc .hd small.lie{display:block;font-weight:500;font-size:calc(12px*var(--fz));color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips span{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:18px;padding:2px 4px 2px 10px;font-size:calc(14px*var(--fz))}.chips button{border:0;background:none;width:32px;height:32px;border-radius:16px;cursor:pointer}
+.rep{font-size:calc(13px*var(--fz));color:var(--mut);margin:-6px 0 12px;padding:8px 10px;border-left:4px solid var(--acc);background:var(--zebra);border-radius:0 6px 6px 0}
+</style>
+
+<style>
+#ov:empty{display:none}
+#ov{position:absolute;inset:0;background:#0008;display:flex;align-items:flex-end;z-index:5}
+.sheet{background:var(--card);width:100%;max-height:88%;border-radius:20px 20px 0 0;display:flex;flex-direction:column;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .sh{display:flex;align-items:center;gap:8px;padding:14px 10px 10px 16px;border-bottom:4px solid var(--line)}
+.sheet .sh b{flex:1;font-weight:900;font-size:calc(19px*var(--fz));line-height:1.2}
+.sheet .sb2{overflow-y:auto;padding:12px 16px 18px}
+.sheet .ft{display:flex;gap:8px;padding:10px 16px 16px;border-top:1px solid #8886;flex-wrap:wrap}
+.gr{padding:10px 0;border-bottom:1px solid #8885;cursor:pointer}
+.gr h4{margin:0 0 2px;font-size:calc(14px*var(--fz));display:flex;gap:8px;align-items:center}
+label.f{display:block;font-weight:700;font-size:calc(14px*var(--fz));margin:12px 0 4px}
+.inp{width:100%;min-height:44px;border:2px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:calc(16px*var(--fz))}
+textarea.inp{min-height:120px;font:13px/1.4 ui-monospace,monospace}
+textarea.inp.txt{font:inherit;font-size:calc(15px*var(--fz));line-height:1.4;min-height:70px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:40px;height:40px;border-radius:8px;border:3px solid transparent;cursor:pointer}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--card)}
+.msg{font-size:calc(14px*var(--fz));padding:8px 10px;border-radius:8px;background:var(--zebra);margin-top:8px}
+.msg.ko{border-left:4px solid #b3402a}
+.radio{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:calc(15px*var(--fz))}
+.radio input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc)}
+label.opt{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #8886;cursor:pointer;min-height:64px}
+label.opt span{flex:1}label.opt b{display:block;font-size:calc(16px*var(--fz))}label.opt small{display:block;color:var(--mut);font-size:calc(14px*var(--fz));line-height:1.35;margin-top:2px}
+.sw3{appearance:none;-webkit-appearance:none;flex:none;width:56px;height:32px;border-radius:16px;background:#8a8c8c;position:relative;cursor:pointer;margin:0;transition:background .2s}
+.sw3::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0006;transition:transform .2s}
+.sw3:checked{background:var(--acc)}.sw3:checked::after{transform:translateX(24px)}
+h3.p{font-weight:900;font-size:calc(18px*var(--fz));margin:18px 0 4px;border-top:4px solid var(--line);padding-top:10px}
+.notes{--fz:1;font-size:16px}
+.creer{width:100%;justify-content:center;margin:6px 0 12px;border:2px dashed var(--line);background:none;color:var(--ink)}
+.tc .del,.del{color:#b3402a}
+:root[data-theme=dark] .del{color:#ee8a73}
+.fz{display:flex;align-items:center;gap:10px;margin:4px 0 0}.fz input{flex:1;accent-color:var(--acc)}.fz output{min-width:3.6em;text-align:right;font-weight:700}
+.fzx{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:var(--zebra)}
+.ref-ko{text-decoration:underline wavy #b3402a;text-underline-offset:3px;cursor:help}.ref-ko::after{content:' ⚠';font-size:.85em}
+.apercu{font-size:calc(14px*var(--fz));margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--zebra)}
+.doclien{width:100%;justify-content:center;margin:2px 0 6px}
+</style>
+
+<script>
+{
+const KEY='ta-donnees-v1',PKEY='ta-prefs-v1',LKEY='ta-langues-perso-v1',APP='0.2.0',ITER=2,SCHEMA=2;
+const SW=['#2E6B5E','#2F6B45','#6E8B3D','#2E8C8A','#3E6FA8','#5A5FA8','#7A5C99','#A23B3B','#B5563E','#C4622D','#C08A2E','#D1A93A','#3F3A4A','#5B6470','#7D6A5A'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let base=null,D=null,idx={},cur='',last={},pile=[],refs=[],noms=new Map();const ouvertes=new Set();
+let P={alt:true,fiche:true,sombre:false,taille:100,creation:false,langue:null,barre:null,decale:false};try{Object.assign(P,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}
+// Couleur du bandeau (Paramètres) : texte noir ou blanc selon la clarté du fond ; barres système Android assorties.
+const clair=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return false;const [r,g,b]=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b>.36};
+const theme=()=>{const d=document.documentElement;d.dataset.theme=P.sombre?'dark':'light';d.style.setProperty('--fz',(P.taille||100)/100);
+ if(P.barre){d.style.setProperty('--bar',P.barre);d.style.setProperty('--barTxt',clair(P.barre)?'#151515':'#fff')}else{d.style.removeProperty('--bar');d.style.removeProperty('--barTxt')}
+ try{window.AndroidFichiers&&window.AndroidFichiers.couleurBarre&&window.AndroidFichiers.couleurBarre(P.barre||'#2E6B5E')}catch(e){}};theme();
+const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
+const store={get(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}},set(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}};
+
+/* ===== Langues : fichiers langues/<code>.json ; les textes absents retombent sur le français ===== */
+let LANGS={},L=null,FR=null,DOCS={},EX={};
+function T(k,v){const s=(L&&L.textes&&L.textes[k])??(FR&&FR.textes[k])??k;if(typeof s!=='string')return s;return v?s.replace(/\{(\w+)\}/g,(m,x)=>v[x]??m):s}
+function TP(k,n,v){const r=(L&&L.pluriel)||'n>1';const pl=r==='n!=1'?n!==1:r==='jamais'?false:n>1;return T(k+(pl?'.n':'.1'),{n:nb(n),...v})}
+const nb=n=>typeof n==='number'?n.toLocaleString((L&&L.code)||'fr'):n;
+function persos(){try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return[]}}
+async function lire(url,type){const r=await fetch(url);if(!r.ok)throw r.status;return type==='json'?r.json():r.text()}
+async function chargerRessources(){
+ if(window.__LANGUES__)for(const l of window.__LANGUES__)LANGS[l.code]=l;else for(const c of['fr','en'])try{LANGS[c]=await lire(`langues/${c}.json`,'json')}catch(e){}
+ FR=LANGS.fr;for(const l of persos())LANGS[l.code]={...l,perso:true};
+ if(window.__DOCS__)DOCS=window.__DOCS__;if(window.__EXEMPLES__)EX=window.__EXEMPLES__}
+async function doc(code){if(DOCS[code]==null&&!window.__DOCS__)try{DOCS[code]=await lire(`doc/aide.${code}.html`)}catch(e){DOCS[code]=''}return DOCS[code]||''}
+async function exemples(code){if(EX[code]===undefined&&!window.__EXEMPLES__)try{EX[code]=await lire(`donnees/exemples.${code}.json`,'json')}catch(e){EX[code]=null}return EX[code]||(code!=='fr'?exemples('fr'):null)}
+function choisirLangue(){const n=(navigator.language||'fr').toLowerCase();L=LANGS[P.langue]||LANGS[n]||LANGS[n.slice(0,2)]||LANGS.en||FR;document.documentElement.lang=L.code;document.title=T('app.nom');
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.ta)))}
+async function changerLangue(code){P.langue=code;saveP();choisirLangue();if(!store.get()){base=await exemples(L.code);D=structuredClone(base);last={};pile=[];index()}render()}
+
+function index(){idx={};refs=[];noms=new Map();const nom=(x,id)=>{const k=sans(String(x||'')).trim();if(k&&!noms.has(k))noms.set(k,id)};
+ for(const c of D.dossiers)for(const s of c.sousDossiers)nom(s.nom,s.id);
+ for(const c of D.dossiers){nom(c.nom,c.id);for(const s of c.sousDossiers)s.tables.forEach(t=>nom(t.titre,t.id))}
+ for(const c of D.dossiers){idx[c.id]={k:'c',o:c};const fin=+String(c.pages||'').split('-')[1]||9999;
+  const ss=c.sousDossiers.map(s=>{const [a,b]=String(s.pages||'').split('-').map(Number);return{s,a,b}}).filter(x=>x.a);
+  ss.forEach(x=>{const nx=ss.map(y=>y.a).filter(a=>a>x.a).sort((p,q)=>p-q)[0];x.b=x.b||(nx?nx-1:fin);refs.push({id:x.s.id,a:x.a,b:x.b,nom:x.s.nom})});
+  for(const s of c.sousDossiers){idx[s.id]={k:'s',o:s,p:c};s.tables.forEach((t,i)=>{idx[t.id]={k:'t',o:t,p:s,c,i};if(t.page)refs.push({id:t.id,a:t.page,b:t.page,nom:t.titre,table:1})})}}
+ for(const c of D.dossiers)for(const s of c.sousDossiers)if(s.liens){s.liens=[...new Set(s.liens)].filter(id=>idx[id]&&idx[id].k==='t'&&idx[id].p!==s);if(!s.liens.length)delete s.liens}}
+const sans=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function cible(page,label){const c=refs.filter(r=>page>=r.a&&page<=r.b);if(!c.length)return null;
+ const mots=sans(label).split(/[^a-z]+/).filter(w=>w.length>3).map(w=>w.slice(0,4));
+ const sc=r=>sans(r.nom).split(/[^a-z]+/).filter(w=>w.length>3&&mots.includes(w.slice(0,4))).length;
+ const tb=c.filter(r=>r.table),pool=tb.length?tb:c;return pool.reduce((best,r)=>sc(r)>sc(best)?r:best,pool[0]).id}
+// Mise en forme : **gras**, *italique*, ***les deux*** ; \* pour un astérisque.
+function md(x){let h=esc(x).replace(/\\\*/g,'\u0001');
+ h=h.replace(/\*\*\*(?!\s)(.+?)(?<!\s)\*\*\*/g,'<strong><em>$1</em></strong>').replace(/\*\*(?!\s)(.+?)(?<!\s)\*\*/g,'<strong>$1</strong>').replace(/\*(?!\s)(.+?)(?<!\s)\*/g,'<em>$1</em>');
+ return h.replace(/\u0001/g,'*')}
+const plain=x=>String(x??'').replace(/\[\[([^\[\]]+?)\]\]/g,(m,a)=>a.includes('|')?a.split('|').slice(1).join('|'):a).replace(/\\\*/g,'\u0001').replace(/\*+/g,'').replace(/\u0001/g,'*');
+// Liens : [[cible]] ou [[cible|texte affiché]]. Cible = « p. 44 » (page de la source), identifiant, nom, ou chemin « Dossier > Sous-dossier [> Liste] ».
+function resoudre(ci,lab){ci=ci.trim();const pg=/(?:^|[\s(])p(?:age|\.)?\s*(\d+)/i.exec(ci)||/^(\d+)$/.exec(ci);
+ if(pg)return cible(+pg[1],lab);if(idx[ci])return ci;
+ if(/[>›]/.test(ci)){const parts=ci.split(/\s*[>›]\s*/).map(x=>sans(x));let pool=D.dossiers,o=null;
+  for(const k of parts){const l=pool||[];o=l.find(x=>sans(x.nom||x.titre||'')===k);if(!o)return null;pool=o.sousDossiers||o.tables}return o.id}
+ return noms.get(sans(ci))||null}
+function liens(txt){const out=[];String(txt??'').replace(/\[\[([^\[\]]+?)\]\]/g,(m,a)=>{const [ci,te]=a.includes('|')?[a.slice(0,a.indexOf('|')),a.slice(a.indexOf('|')+1)]:[a,a];out.push({ci,te,id:resoudre(ci,te)})});return out}
+function linkify(txt){const s=String(txt??'');let out='',pos=0,m;const re=/\[\[([^\[\]]+?)\]\]/g;
+ while((m=re.exec(s))){const a=m[1],k=a.indexOf('|'),ci=k<0?a:a.slice(0,k),te=k<0?a.split(/\s*[>›]\s*/).pop():a.slice(k+1);const id=resoudre(ci,te);
+  out+=md(s.slice(pos,m.index))+(id?`<a class="ref" href="#${esc(id)}" data-ref="${esc(id)}">${md(te)}</a>`:`<span class="ref-ko" role="button" tabindex="0" data-ko="${esc(ci)}" title="${esc(T('lien.introuvable'))}">${md(te)}</span>`);pos=re.lastIndex}
+ return out+md(s.slice(pos))}
+function liensCasses(ds){const ko=[];for(const c of ds||D.dossiers)for(const s of c.sousDossiers){
+  for(const f of s.fiche||[])liens(f.texte).filter(l=>!l.id).forEach(l=>ko.push({l,ou:`${c.nom} › ${s.nom} › ${T('fiche.titre')}`,id:s.id}));
+  for(const t of s.tables)for(const e of t.entrees)for(const v of e.valeurs)liens(v).filter(l=>!l.id).forEach(l=>ko.push({l,ou:`${c.nom} › ${s.nom} › ${t.titre} n° ${numE(e)}`,id:t.id}))}
+ return ko}
+function info(titre,html){$('#ov').innerHTML=`<div class="sheet" role="dialog" aria-label="${esc(titre)}"><div class="sh"><b>${esc(titre)}</b><button class="ib" id="x" aria-label="${esc(T('fermer'))}">✕</button></div><div class="sb2">${html}</div><div class="ft"><button class="btn" id="ok">OK</button></div></div>`;$('#x').onclick=$('#ok').onclick=close}
+const col=(o,p)=>o.couleur||(p&&p.couleur)||'#5B6470';
+const nT=c=>c.sousDossiers.reduce((a,s)=>a+s.tables.length,0);
+// Listes liées : un sous-dossier peut afficher des listes rangées ailleurs (même liste, modifiée à un seul endroit).
+const listes=s=>[...s.tables,...(s.liens||[]).map(id=>idx[id]).filter(n=>n&&n.k==='t').map(n=>n.o)];
+const liesA=tid=>D.dossiers.flatMap(c=>c.sousDossiers).filter(s=>(s.liens||[]).includes(tid));
+function renum(arr){const ns=arr.map(x=>+x.numero).filter(n=>isFinite(n));const b=ns.length?Math.min(...ns):1;arr.forEach((x,i)=>x.numero=b+i)}
+const numE=e=>e.min===e.max?e.min:e.min+'-'+e.max;
+
+/* ===== Tirage : la plage vient des lignes (plus petite – plus grande valeur) ; « des » = nombre de dés additionnés (1 = uniforme) ===== */
+function rng(a){const [x,y]=String(a).split('-').map(s=>+s.trim());return [x,isNaN(y)?x:y]}
+const aAlt=t=>t.entrees.some(e=>e.alt!=null&&String(e.alt).trim()!=='');
+const altOn=t=>P.alt&&aAlt(t);
+const plg=(e,alt)=>alt?(e.alt!=null&&String(e.alt).trim()!==''?rng(e.alt):null):[e.min,e.max];
+function bornes(t,alt){let a=Infinity,b=-Infinity;for(const e of t.entrees){const p=plg(e,alt);if(!p)continue;a=Math.min(a,p[0]);b=Math.max(b,p[1])}return [a,b]}
+function libPlage(t,alt){const [a,b]=bornes(t,alt);return isFinite(a)?(a===b?String(a):a+'-'+b):'–'}
+// Répartition en cloche = somme de n dés réels (2, 4, 6, 8, 10, 12, 20 ou 100 faces). La plage doit valoir n à n×faces,
+// sauf si « plages décalées » est activé (ex. 0-10 = 2d6 − 2). Le tirage uniforme (n = 1) reste libre : toute plage.
+const FACES=[2,4,6,8,10,12,20,100];
+const desOk=(n,a,b)=>n>1&&b>a&&(b-a)%n===0&&FACES.includes((b-a)/n+1)&&(P.decale||a===n);
+function desLib(n,a,b){const f=(b-a)/n+1,k=a-n;return T('rep.des',{n,f,d:k?(k>0?' + '+k:' − '+(-k)):''})}
+function nbDes(t,alt){const n=+(alt?t.desAlt:t.des)||1,[a,b]=bornes(t,alt);return desOk(n,a,b)?n:1}
+function jet(t,alt){const [a,b]=bornes(t,alt),n=nbDes(t,alt);if(n===1)return a+Math.floor(Math.random()*(b-a+1));
+ const F=(b-a)/n+1;let s=0;for(let i=0;i<n;i++)s+=1+Math.floor(Math.random()*F);return a-n+s}
+function distribution(t,alt){const [a,b]=bornes(t,alt),n=nbDes(t,alt);if(n===1)return Array(b-a+1).fill(1/(b-a+1));
+ const F=(b-a)/n+1;let d=[1];for(let i=0;i<n;i++){const x=Array(d.length+F-1).fill(0);d.forEach((p,k)=>{for(let j=0;j<F;j++)x[k+j]+=p/F});d=x}return d}
+function chance(t,e,alt){const p=plg(e,alt);if(!p)return null;const [a]=bornes(t,alt),d=distribution(t,alt);let s=0;for(let r=p[0];r<=p[1];r++)s+=d[r-a]||0;return s}
+const pct=x=>{const v=(x||0)*100;return (v===0?0:v>=1?+v.toFixed(1):+v.toFixed(2)).toLocaleString((L&&L.code)||'fr')};
+function repTxt(t,alt){const n=+(alt?t.desAlt:t.des)||1,[a,b]=bornes(t,alt),k=nbDes(t,alt);
+ if(n>1&&k===1)return T('rep.impossible',{n,p:libPlage(t,alt)});return k===1?T('rep.uniforme'):desLib(k,a,b)}
+function desPossibles(t,alt){const [a,b]=bornes(t,alt),o=[1];for(let n=2;n<=Math.min(20,b-a);n++)if(desOk(n,a,b))o.push(n);return o}
+const find=(t,r)=>t.entrees.find(e=>r>=e.min&&r<=e.max);
+function tirer(t,alt){
+ if(alt&&aAlt(t)){const r=jet(t,true);const e=t.entrees.find(e=>{const p=plg(e,true);return p&&r>=p[0]&&r<=p[1]});return{parts:[{r,lab:null,v:e?e.valeurs.join(' — '):'?'}],alt:true,pl:libPlage(t,true)}}
+ if(t.mode==='colonnes'&&t.colonnes.length>1)return{parts:t.colonnes.map((c,i)=>{const r=jet(t);return{r,lab:c,v:((find(t,r)||{}).valeurs||[])[i]??''}}),pl:libPlage(t)};
+ const r=jet(t),e=find(t,r)||{valeurs:['?']};return{parts:[{r,lab:null,v:e.valeurs.map((v,i)=>t.colonnes.length>1?`${t.colonnes[i]} : ${v}`:v)}],pl:libPlage(t)}}
+function resHTML(res){if(!res)return`<div class="res empty">${esc(T('res.vide'))}</div>`;
+ return '<div class="res flash">'+res.parts.map(p=>p.lab?`<span class="k">${esc(p.lab)}</span><span class="n">${p.r}</span>${linkify(p.v)}`:`<span class="n">${p.r}</span>${Array.isArray(p.v)?p.v.map(linkify).join('<br>'):linkify(p.v)}`).join('')+'</div>'}
+
+function go(id){if(location.hash.slice(1)===id)render();else location.hash=id}
+function bar(title,sub,backTo,subId){$('#title').textContent=title;$('#sub').textContent=sub;const b=$('#back');b.hidden=backTo===undefined;b.onclick=()=>go(backTo);const g=$('#global');const s=subId&&idx[subId].o;g.hidden=!s;g.disabled=!(s&&listes(s).length);g.style.opacity=g.disabled?.5:1;g.onclick=()=>globalRoll(subId)}
+function nav(which){$('#nHome').setAttribute('aria-current',which==='h');$('#nParam').setAttribute('aria-current',which==='p')}
+
+function chip(){const b=$('#ret');const r=pile[pile.length-1];b.hidden=!r;if(r)$('#retl').textContent=r.lab}
+function render(){if(!D)return;
+ cur=location.hash.slice(1);$('#ov').innerHTML='';const sc=$('#screen');sc.scrollTop=0;chip();
+ if(cur==='parametres')return vParam(sc);
+ if(cur==='aide')return vAide(sc);
+ const n=idx[cur];
+ if(!n)return vHome(sc);
+ if(n.k==='c')return vChap(sc,n.o);
+ if(n.k==='s')return vSous(sc,n.o,n.p);
+ return vTable(sc,n)}
+
+function vHome(sc){nav('h');bar(T('app.nom'),T('accueil.sous',{n:TP('n.dossiers',D.dossiers.length),v:APP}));
+ sc.innerHTML=`<div class="pad"><input class="search" id="q" type="search" placeholder="${esc(T('accueil.chercher'))}" aria-label="${esc(T('accueil.chercher'))}"><div id="lst"></div></div>`;
+ const draw=q=>{q=sans(q.trim());let h='';
+  D.dossiers.forEach((c,i)=>{const hits=q?c.sousDossiers.filter(s=>sans(s.nom).includes(q)):[];if(q&&!sans(c.nom).includes(q)&&!hits.length)return;
+   h+=row(c.id,c.nom,`${TP('n.sous',c.sousDossiers.length)} · ${nT(c)?TP('n.listes',nT(c)):T('liste.aucune')}`,col(c),c.numero??i+1);
+   hits.forEach(s=>h+=row(s.id,s.nom,`${c.nom} · n° ${s.numero??''}`,col(s,c),s.numero??''))});
+  $('#lst').innerHTML=(h||`<div class="empty-box"><b>${esc(T('accueil.aucun'))}</b>${esc(T('accueil.aucunTxt'))}</div>`)+(!D.dossiers.length&&!q&&!P.creation?`<div class="empty-box"><b>${esc(T('accueil.videTitre'))}</b>${esc(T('accueil.videTxt'))}</div>`:'')+(P.creation&&!q?`<button class="btn creer" data-creer="c">+ ${esc(T('crea.nouveauDossier'))}</button>`:'')};
+ $('#q').oninput=e=>draw(e.target.value);draw('')}
+function row(id,nom,info,coul,num){return `<div class="row" data-open="${esc(id)}"><span class="dot" style="background:${esc(coul)}">${esc(num)}</span><span class="tx"><b>${esc(nom)}</b><small>${esc(info)}</small></span><button class="ib" data-edit="${esc(id)}" aria-label="${esc(T('perso.aria',{nom}))}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>`}
+const refTxt=o=>[o.nomOriginal,o.pages&&T('ref.page',{p:o.pages})].filter(Boolean).join(' · ');
+
+function vChap(sc,c){nav('h');bar(c.nom,refTxt(c)||TP('n.sous',c.sousDossiers.length),'');
+ sc.innerHTML=`<div class="pad">${c.sousDossiers.map(s=>row(s.id,s.nom,[listes(s).length?TP('n.listes',listes(s).length):T('liste.aucune'),s.pages&&T('ref.page',{p:s.pages})].filter(Boolean).join(' · '),col(s,c),s.numero??'')).join('')}${c.sousDossiers.length?'':`<div class="empty-box"><b>${esc(T('dossier.vide'))}</b>${esc(T(P.creation?'dossier.videTxt':'dossier.videTxtOff'))}</div>`}${P.creation?`<button class="btn creer" data-creer="s" data-dans="${esc(c.id)}">+ ${esc(T('crea.nouveauSous'))}</button>`:''}</div>`}
+
+function ficheHTML(s){const f=s.fiche||[];if(!P.fiche||!f.length)return'';
+ const res=f.slice(0,3).map(x=>x.libelle).join(' · ')+(f.length>3?' …':'');
+ return `<details class="fiche" ${ouvertes.has(s.id)?'open':''} data-fiche="${esc(s.id)}"><summary><span><b>${esc(T('fiche.titre'))}</b><small>${esc(res)}</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></summary><dl>${f.map(x=>`<dt>${esc(x.libelle)}</dt><dd>${linkify(x.texte)}</dd>`).join('')}</dl></details>`}
+function vSous(sc,s,c){nav('h');bar(s.nom,[c.nom,s.pages&&T('ref.page',{p:s.pages})].filter(Boolean).join(' · '),c.id,s.id);const ls=listes(s);
+ if(!ls.length){sc.innerHTML=`<div class="pad">${ficheHTML(s)}${P.creation?`<div class="empty-box"><b>${esc(T('sous.vide'))}</b>${esc(T('sous.videCrea'))}</div>`:((s.fiche||[]).length?'':`<div class="empty-box"><b>${esc(T('sous.vide'))}</b>${esc(T('sous.videOff'))}</div>`)}${outilsCreation(s)}</div>`;return}
+ sc.innerHTML=`<div class="pad">${ficheHTML(s)}${ls.map(t=>{const lie=idx[t.id].p!==s;return `<div class="tc"><div class="hd" data-open="${esc(t.id)}"><b>${esc(t.titre)}${lie?`<small class="lie">${esc(T('liste.liee',{s:idx[t.id].p.nom}))}</small>`:''}</b><span class="die">${esc(libPlage(t))}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></div><div id="r-${esc(t.id)}">${resHTML(last[t.id])}</div><div style="padding:0 12px 12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-roll="${esc(t.id)}">${esc(T('lancer',{p:libPlage(t)}))}</button>${altOn(t)?`<button class="btn sm alt" data-roll="${esc(t.id)}" data-alt="1">${esc(T('alt.court',{p:libPlage(t,true)}))}</button>`:''}${P.creation?(lie?`<button class="btn sm alt" data-delier="${esc(s.id+'|'+t.id)}" style="margin-left:auto">${esc(T('liste.delier'))}</button>`:`<button class="btn sm alt del" data-del="${esc(t.id)}" style="margin-left:auto" aria-label="${esc(T('liste.supprimerAria',{t:t.titre}))}">${esc(T('supprimer'))}</button>`):''}</div></div>`}).join('')}${outilsCreation(s)}</div>`}
+function outilsCreation(s){if(!P.creation)return'';return `<button class="btn creer" data-creer="l" data-dans="${esc(s.id)}">+ ${esc(T('crea.nouvelleListe'))}</button><button class="btn creer" data-modele="${esc(s.id)}">${esc(T('crea.modeleSous'))}</button><div id="mdm"></div>${s.cree?`<p><button class="btn alt sm del" data-supp="${esc(s.id)}">${esc(T('crea.supprimerSous'))}</button></p>`:''}`}
+
+function vTable(sc,n){const t=n.o,s=n.p,c=n.c;nav('h');bar(t.titre,`${c.nom} › ${s.numero??''} · ${s.nom}`,s.id,s.id);
+ const multi=t.colonnes.length>1,prev=s.tables[n.i-1],next=s.tables[n.i+1],al=altOn(t),cr=P.creation;
+ sc.innerHTML=`<div class="pad"><div class="big" id="big">${bigHTML(last[t.id])}</div>
+ <div class="tools"><button class="btn" data-roll="${esc(t.id)}" data-big="1">${esc(T('lancer',{p:libPlage(t)}))}</button>${al?`<button class="btn alt" data-roll="${esc(t.id)}" data-alt="1" data-big="1">${esc(T('alt.long',{p:libPlage(t,true)}))}</button>`:''}
+ ${multi?`<div class="seg" role="group" aria-label="${esc(T('mode.aria'))}"><button data-mode="ligne" aria-pressed="${t.mode==='ligne'}">${esc(T('mode.ligne'))}</button><button data-mode="colonnes" aria-pressed="${t.mode==='colonnes'}">${esc(T('mode.colonnes'))}</button></div>`:''}
+ ${cr?`<button class="btn alt sm" data-liste="${esc(t.id)}">✎ ${esc(T('liste.modifier'))}</button>`:''}</div>
+ ${cr?`<p class="rep">${esc(T('rep.info',{p:libPlage(t),r:repTxt(t)}))}${al?'<br>'+esc(T('rep.infoAlt',{p:libPlage(t,true),r:repTxt(t,true)})):''}</p>`:''}
+ ${multi?`<p class="legend">${esc(T('colonnes.legende'))} ${t.colonnes.map(esc).join(' · ')}</p>`:''}
+ <div id="ents">${t.entrees.map((e,j)=>{const ch=cr?chance(t,e):null;return `<div class="ent" id="e${j}"><span class="n">${numE(e)}${ch!=null?`<small>${pct(ch)} %</small>`:''}</span><span class="x">${e.valeurs.filter(v=>String(v).trim()).map(linkify).join(' <i>·</i> ')}${e.alt!=null&&String(e.alt).trim()!==''&&al?` <i>(${esc(T('alt.abr'))} ${esc(e.alt)}${cr?' · '+pct(chance(t,e,true))+' %':''})</i>`:''}</span>${cr?`<button class="ib" data-entry="${j}" aria-label="${esc(T('ligne.modifierAria',{n:numE(e)}))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`:''}</div>`}).join('')}</div>
+ ${cr?`<button class="btn creer" data-ligne="${esc(t.id)}" style="margin-top:10px">+ ${esc(T('ligne.ajouter'))}</button>`:''}
+ <div class="pn"><button class="btn alt sm" ${prev?`data-open="${esc(prev.id)}"`:'disabled style="opacity:.4"'}>‹ ${esc(T('liste.prec'))}</button><button class="btn alt sm" ${next?`data-open="${esc(next.id)}"`:'disabled style="opacity:.4"'}>${esc(T('liste.suiv'))} ›</button></div></div>`;
+ mark(t)}
+function bigHTML(res){if(!res)return`<div style="color:var(--mut)">${esc(T('res.videGrand'))}</div>`;
+ if(res.parts.length>1)return res.parts.map(p=>`<div class="cp"><span class="n">${p.r}</span><span class="legend">${esc(p.lab)}</span><span class="v">${linkify(p.v)}</span></div>`).join('');
+ const p=res.parts[0];return `<div class="n">${p.r}</div><div class="v">${Array.isArray(p.v)?p.v.map(linkify).join('<br>'):linkify(p.v)}</div>`}
+function mark(t){document.querySelectorAll('.ent.hit').forEach(e=>e.classList.remove('hit'));const res=last[t.id];if(!res)return;
+ res.parts.forEach(p=>{const j=t.entrees.findIndex(e=>{const q=plg(e,!!res.alt);return q&&p.r>=q[0]&&p.r<=q[1]});const el=document.getElementById('e'+j);if(el)el.classList.add('hit')})}
+
+function globalRoll(sid,garder){const s=idx[sid].o,ls=listes(s);if(!garder)ls.forEach(t=>last[t.id]=tirer(t));
+ const draw=()=>{$('#ov').innerHTML=`<div class="sheet" role="dialog" aria-label="global" data-glob="1" data-sid="${esc(sid)}"><div class="sh"><b>${esc(T('global.titre',{s:s.nom}))}</b><button class="ib" id="x" aria-label="${esc(T('fermer'))}">✕</button></div><div class="sb2">${ls.map(t=>`<div class="gr" data-reroll="${esc(t.id)}"><h4>${esc(t.titre)} <span class="die">${esc(last[t.id].pl)}</span></h4>${resHTML(last[t.id])}</div>`).join('')}<p class="legend">${esc(T('global.aide'))}</p></div><div class="ft"><button class="btn" id="again">${esc(T('global.relancer'))}</button></div></div>`;
+  $('#x').onclick=close;$('#again').onclick=()=>{ls.forEach(t=>last[t.id]=tirer(t));draw()};
+  document.querySelectorAll('[data-reroll]').forEach(g=>g.onclick=ev=>{if(ev.target.closest('[data-ref]'))return;const t=idx[g.dataset.reroll].o;last[t.id]=tirer(t);draw()})};
+ draw()}
+function close(){$('#ov').innerHTML='';render()}
+const feuille=(titre,corps,pied)=>`<div class="sheet" role="dialog" aria-label="${esc(titre)}"><div class="sh"><b>${esc(titre)}</b><button class="ib" id="x" aria-label="${esc(T('fermer'))}">✕</button></div><div class="sb2">${corps}</div><div class="ft">${pied}</div></div>`;
+
+function editFolder(id){const n=idx[id],o=n.o;let c=o.couleur||col(o,n.p);
+ $('#ov').innerHTML=feuille(T('perso.titre'),`<label class="f" for="nm">${esc(T(n.k==='c'?'perso.nomDossier':'perso.nomSous'))}</label><input class="inp" id="nm" value="${esc(o.nom)}">${o.nomOriginal?`<p class="legend">${esc(T('perso.original',{n:o.nomOriginal}))}</p>`:''}<label class="f">${esc(T('perso.couleur'))}</label><div class="sw" id="sw">${SW.map(x=>`<button style="background:${x}" data-c="${x}" aria-label="${x}" aria-pressed="${x.toLowerCase()===String(c).toLowerCase()}"></button>`).join('')}</div><label class="f" for="cc">${esc(T('perso.couleurLibre'))}</label><input type="color" id="cc" value="${esc(c)}" style="width:64px;height:44px;border:0;background:none">${n.k==='s'?`<p class="legend"><button class="btn alt sm" id="inh">${esc(T('perso.heriter'))}</button></p>`:''}${P.creation?`<h3 class="p">${esc(T('perso.deplacer'))}</h3>${n.k==='s'?`<label class="f" for="mvd">${esc(T('perso.dossierDest'))}</label><select class="inp" id="mvd">${D.dossiers.map(x=>`<option value="${esc(x.id)}" ${x===n.p?'selected':''}>${esc((x.numero??'')+' · '+x.nom)}</option>`).join('')}</select>`:''}<label class="f" for="mvp">${esc(T('perso.position'))}</label><select class="inp" id="mvp"></select><p class="legend">${esc(T('perso.deplacerAide'))}</p>`:''}${P.creation&&o.cree?`<p><button class="btn alt sm del" data-supp="${esc(id)}">${esc(T(n.k==='c'?'crea.supprimerDossier':'crea.supprimerSous'))}</button></p>`:''}`,`<button class="btn" id="ok">${esc(T('enregistrer'))}</button><button class="btn alt" id="no">${esc(T('annuler'))}</button>`);
+ const pick=x=>{c=x;$('#cc').value=x;document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===x))};
+ document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>pick(b.dataset.c));$('#cc').oninput=e=>pick(e.target.value);
+ if($('#inh'))$('#inh').onclick=()=>{c=null;document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',false))};
+ const frere=()=>n.k==='c'?D.dossiers:idx[$('#mvd').value].o.sousDossiers;
+ const pos=()=>{if(!$('#mvp'))return;const l=frere(),ici=l.indexOf(o),autres=l.filter(x=>x!==o);
+  $('#mvp').innerHTML=autres.map((x,i)=>`<option value="${i}">${esc(T('perso.avant',{n:x.nom}))}</option>`).join('')+`<option value="${autres.length}">${esc(T('perso.fin'))}</option>`;$('#mvp').value=String(ici<0?autres.length:ici)};
+ if($('#mvd'))$('#mvd').onchange=pos;pos();
+ $('#x').onclick=$('#no').onclick=close;$('#ok').onclick=()=>{const v=$('#nm').value.trim();if(v)o.nom=v;o.couleur=c;
+  if($('#mvp')){const src=n.k==='c'?D.dossiers:n.p.sousDossiers,dst=frere(),i=+$('#mvp').value;
+   if(dst!==src||src.indexOf(o)!==i){src.splice(src.indexOf(o),1);dst.splice(i,0,o);renum(src);if(dst!==src)renum(dst)}}
+  index();store.set();close()}}
+
+/* ===== Création : listes et lignes. Après chaque changement, la plage et la répartition sont recalculées. ===== */
+// Décale de « d » toutes les valeurs situées après « apres » (tirage principal ou alternatif).
+function decaler(t,apres,d,alt,sauf){if(!d)return;for(const e of t.entrees){if(e===sauf)continue;const p=plg(e,alt);if(!p||p[0]<=apres)continue;if(alt)e.alt=fmtP(p[0]+d,p[1]+d);else{e.min+=d;e.max+=d}}}
+const fmtP=(a,b)=>a===b?String(a):a+'-'+b;
+function lirePlage(v){const m=/^\s*(-?\d+)\s*(?:-\s*(-?\d+))?\s*$/.exec(String(v));if(!m)return null;const a=+m[1],b=m[2]==null?a:+m[2];return b>=a?[a,b]:null}
+// Remet la répartition en uniforme si le nombre de dés ne correspond plus à la plage ; renvoie les messages.
+function verifierDes(t){const m=[];for(const alt of[false,true]){const k=alt?'desAlt':'des',n=+t[k]||1;if(n>1&&nbDes(t,alt)===1){m.push(T('rep.reset',{n,p:libPlage(t,alt)}));if(alt)delete t.desAlt;else t.des=1}}return m}
+function couverture(t,alt){const [a,b]=bornes(t,alt);if(!isFinite(a))return null;if(b-a>100000)return T('err.tropGrand',{t:t.titre});
+ const c=new Uint8Array(b-a+1);for(const e of t.entrees){const p=plg(e,alt);if(!p)continue;for(let r=p[0];r<=p[1];r++)c[r-a]=1}
+ const i=c.indexOf(0);return i<0?null:T(alt?'err.trouAlt':'err.trou',{t:t.titre,r:a+i})}
+function apresChangement(t,msgs){const m=[...(msgs||[]),...verifierDes(t)];index();store.set();close();if(m.length)info(T('liste.recalcul'),m.map(x=>`<p>${esc(x)}</p>`).join(''))}
+
+function formListe(sid){const s=idx[sid].o;
+ $('#ov').innerHTML=feuille(T('nl.titre',{s:s.nom}),`<label class="f" for="nt">${esc(T('nl.nom'))}</label><input class="inp" id="nt" placeholder="${esc(T('nl.nomEx'))}">
+ <label class="f" for="nc">${esc(T('nl.colonnes'))}</label><input class="inp" id="nc" value="${esc(T('nl.colDefaut'))}"><p class="legend">${esc(T('nl.colonnesAide'))}</p>
+ <label class="f" for="nv">${esc(T('nl.lignes'))}</label><textarea class="inp txt" id="nv" style="min-height:150px" placeholder="${esc(T('nl.lignesEx'))}"></textarea><p class="legend">${esc(T('nl.lignesAide'))}</p>
+ <div style="display:flex;gap:12px;flex-wrap:wrap"><div><label class="f" for="n0">${esc(T('nl.premier'))}</label><input class="inp" id="n0" type="number" value="1" style="width:110px"></div><div><label class="f" for="nd">${esc(T('nl.des'))}</label><input class="inp" id="nd" type="number" min="1" max="12" value="1" style="width:110px"></div></div><p class="legend">${esc(T('nl.desAide'))}</p>
+ <div class="apercu" id="nap"></div><div id="nm2"></div>`,`<button class="btn" id="ok">${esc(T('creer'))}</button><button class="btn alt" id="no">${esc(T('annuler'))}</button>`);
+ const lire=()=>{const cols=$('#nc').value.split(/[|,;]/).map(x=>x.trim()).filter(Boolean);const lignes=$('#nv').value.split('\n').map(x=>x.trim()).filter(Boolean).map(l=>l.split('|').map(x=>x.trim()));
+  const w=Math.max(cols.length,...lignes.map(l=>l.length),1);while(cols.length<w)cols.push(T('nl.colN',{n:cols.length+1}));const a=Math.round(+$('#n0').value)||0;
+  const t={titre:$('#nt').value.trim(),des:Math.max(1,Math.round(+$('#nd').value)||1),mode:'colonnes',colonnes:cols,entrees:lignes.map((l,i)=>({min:a+i,max:a+i,valeurs:cols.map((_,k)=>l[k]||'')}))};return t};
+ const ap=()=>{const t=lire();$('#nap').textContent=t.entrees.length?T('nl.apercu',{n:TP('n.lignes',t.entrees.length),p:libPlage(t),r:repTxt(t)}):T('nl.apercuVide')};
+ ['#nc','#nv','#n0','#nd'].forEach(k=>$(k).oninput=ap);ap();$('#x').onclick=$('#no').onclick=close;$('#nt').focus();
+ $('#ok').onclick=()=>{const t=lire(),er=m=>$('#nm2').innerHTML=`<div class="msg ko">${esc(m)}</div>`;if(!t.titre)return er(T('nl.errNom'));if(!t.entrees.length)return er(T('nl.errLignes'));
+  t.id=nouvelId(s.id+'-'+slug(t.titre));const m=verifierDes(t);s.tables.push(t);index();store.set();$('#ov').innerHTML='';go(t.id);if(m.length)setTimeout(()=>info(T('liste.recalcul'),m.map(x=>`<p>${esc(x)}</p>`).join('')),30)}}
+
+function formLigne(t){const [a,b]=bornes(t),al=aAlt(t),[aa,ab]=bornes(t,true);
+ $('#ov').innerHTML=feuille(T('ligne.ajouterTitre',{t:t.titre}),`${t.colonnes.map((c,i)=>`<label class="f" for="v${i}">${esc(c)}</label><textarea class="inp txt" id="v${i}"></textarea>`).join('')}
+ <label class="f" for="lw">${esc(T('ligne.poids'))}</label><input class="inp" id="lw" type="number" min="1" value="1" style="width:110px"><p class="legend">${esc(T('ligne.poidsAide'))}</p>
+ ${al?`<label class="f" for="la">${esc(T('ligne.alt'))}</label><input class="inp" id="la" value="${ab+1}" style="width:140px"><p class="legend">${esc(T('ligne.altAide'))}</p>`:''}
+ <div class="apercu" id="lap"></div><div id="lm"></div>`,`<button class="btn" id="ok">${esc(T('ajouter'))}</button><button class="btn alt" id="no">${esc(T('annuler'))}</button>`);
+ const w=()=>Math.max(1,Math.round(+$('#lw').value)||1);
+ const ap=()=>{const k=w(),t2={...t,entrees:[...t.entrees,{min:b+1,max:b+k,valeurs:[]}]};$('#lap').textContent=T('ligne.apercu',{num:fmtP(b+1,b+k),av:libPlage(t),ap:libPlage(t2),r:repTxt(t2)})};
+ $('#lw').oninput=ap;ap();$('#x').onclick=$('#no').onclick=close;$('#v0').focus();
+ $('#ok').onclick=()=>{const k=w(),e={min:b+1,max:b+k,valeurs:t.colonnes.map((_,i)=>$('#v'+i).value.trim())};
+  if(!e.valeurs.some(Boolean))return $('#lm').innerHTML=`<div class="msg ko">${esc(T('ligne.errVide'))}</div>`;
+  if(al){const v=$('#la').value.trim();if(v){const p=lirePlage(v);if(!p)return $('#lm').innerHTML=`<div class="msg ko">${esc(T('ligne.errAlt'))}</div>`;decaler(t,p[0]-1,p[1]-p[0]+1,true);e.alt=fmtP(p[0],p[1])}}
+  t.entrees.push(e);const ko=e.valeurs.flatMap(v=>liens(v)).filter(l=>!l.id);apresChangement(t,ko.length?[T('liens.ko',{l:ko.map(l=>'[['+l.ci+']]').join(', ')})]:[])}}
+
+function editEntry(t,j){const e=t.entrees[j],al=aAlt(t),w0=e.max-e.min+1;
+ $('#ov').innerHTML=feuille(`${t.titre} · n° ${numE(e)}`,`${t.colonnes.map((c,i)=>`<label class="f" for="v${i}">${esc(c)}</label><textarea class="inp txt" id="v${i}">${esc(e.valeurs[i])}</textarea>`).join('')}
+ <label class="f" for="lw">${esc(T('ligne.poids'))}</label><input class="inp" id="lw" type="number" min="1" value="${w0}" style="width:110px"><p class="legend">${esc(T('ligne.poidsAideModif'))}</p>
+ ${al?`<label class="f" for="la">${esc(T('ligne.alt'))}</label><input class="inp" id="la" value="${esc(e.alt??'')}" style="width:140px"><p class="legend">${esc(T('ligne.altAideModif'))}</p>`:''}<div id="lm"></div>`,
+ `<button class="btn" id="ok">${esc(T('enregistrer'))}</button><button class="btn alt" id="no">${esc(T('annuler'))}</button><button class="btn alt del" id="sup" style="margin-left:auto">${esc(T('ligne.supprimer'))}</button>`);
+ $('#x').onclick=$('#no').onclick=close;
+ $('#sup').onclick=()=>{if(t.entrees.length<2)return $('#lm').innerHTML=`<div class="msg ko">${esc(T('ligne.errDerniere'))}</div>`;
+  confirmer(T('ligne.supprimer'),esc(T('ligne.supprimerTxt',{n:numE(e)})),()=>{const p=plg(e,true);t.entrees.splice(j,1);decaler(t,e.max,-w0,false);if(p)decaler(t,p[1],-(p[1]-p[0]+1),true);delete last[t.id];apresChangement(t)})};
+ $('#ok').onclick=()=>{const w=Math.max(1,Math.round(+$('#lw').value)||1),m=[];let altP=null;
+  if(al){const v=$('#la').value.trim();if(v&&!(altP=lirePlage(v)))return $('#lm').innerHTML=`<div class="msg ko">${esc(T('ligne.errAlt'))}</div>`}
+  t.colonnes.forEach((c,i)=>e.valeurs[i]=$('#v'+i).value.trim());
+  if(w!==w0){decaler(t,e.max,w-w0,false,e);e.max=e.min+w-1;delete last[t.id]}
+  if(al){const ancien=plg(e,true);if(altP?!ancien||ancien[0]!==altP[0]||ancien[1]!==altP[1]:ancien){if(altP)e.alt=fmtP(altP[0],altP[1]);else delete e.alt;const c=couverture(t,true);if(c)m.push(c+' '+T('ligne.altVerifier'));delete last[t.id]}}
+  const ko=e.valeurs.flatMap(v=>liens(v)).filter(l=>!l.id);if(ko.length)m.push(T('liens.ko',{l:ko.map(l=>'[['+l.ci+']]').join(', ')}));apresChangement(t,m)}}
+
+function editListe(t){const [a]=bornes(t),al=aAlt(t);
+ const opt=alt=>{const v=nbDes(t,alt),[x,y]=bornes(t,alt);return desPossibles(t,alt).map(n=>`<option value="${n}" ${n===v?'selected':''}>${esc(n===1?T('rep.uniforme'):desLib(n,x,y))}</option>`).join('')};
+ $('#ov').innerHTML=feuille(T('liste.modifier'),`<label class="f" for="lt">${esc(T('nl.nom'))}</label><input class="inp" id="lt" value="${esc(t.titre)}">
+ <label class="f">${esc(T('liste.colonnes'))}</label><div id="lc">${t.colonnes.map((c,i)=>`<input class="inp" data-col="${i}" value="${esc(c)}" style="margin-bottom:6px" aria-label="${esc(T('nl.colN',{n:i+1}))}">`).join('')}</div><p><button class="btn alt sm" id="addc">+ ${esc(T('liste.ajouterColonne'))}</button></p>
+ <label class="f" for="l0">${esc(T('nl.premier'))}</label><input class="inp" id="l0" type="number" value="${a}" style="width:110px"><p class="legend">${esc(T('liste.premierAide',{p:libPlage(t)}))}</p>
+ <label class="f" for="ld">${esc(T('liste.repartition',{p:libPlage(t)}))}</label><select class="inp" id="ld">${opt(false)}</select><p class="legend">${esc(T('liste.repartitionAide'))}</p>
+ ${al?`<label class="f" for="lda">${esc(T('liste.repartitionAlt',{p:libPlage(t,true)}))}</label><select class="inp" id="lda">${opt(true)}</select>`:''}
+ <h3 class="p">${esc(T('liste.emplacement'))}</h3><label class="f" for="lsd">${esc(T('liste.sousDossier'))}</label><select class="inp" id="lsd">${optSous(idx[t.id].p.id)}</select>
+ <label class="f">${esc(T('liste.lieeDans'))}</label><div class="chips" id="lch"></div><div style="display:flex;gap:8px"><select class="inp" id="lla" aria-label="${esc(T('liste.lierA'))}"></select><button class="btn alt sm" id="llb">${esc(T('liste.lier'))}</button></div><p class="legend">${esc(T('liste.liensAide'))}</p>
+ <p style="margin-top:16px"><button class="btn alt sm del" data-del="${esc(t.id)}">${esc(T('liste.supprimer'))}</button></p>`,`<button class="btn" id="ok">${esc(T('enregistrer'))}</button><button class="btn alt" id="no">${esc(T('annuler'))}</button>`);
+ $('#x').onclick=$('#no').onclick=close;
+ const lie=new Set(liesA(t.id).map(x=>x.id));
+ const lch=()=>{const o=$('#lsd').value;lie.delete(o);$('#lch').innerHTML=lie.size?[...lie].map(id=>`<span>${esc(idx[id].o.nom)}<button data-rl="${esc(id)}" aria-label="${esc(T('liste.delier'))}">✕</button></span>`).join(''):`<small class="legend">${esc(T('liste.aucunLien'))}</small>`;
+  $('#lla').innerHTML=`<option value="">${esc(T('liste.lierA'))}</option>`+optSous(null,id=>id!==o&&!lie.has(id));document.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{lie.delete(b.dataset.rl);lch()})};
+ $('#lsd').onchange=lch;$('#llb').onclick=()=>{const v=$('#lla').value;if(v){lie.add(v);lch()}};lch();
+ $('#addc').onclick=()=>{const i=$('#lc').children.length;$('#lc').insertAdjacentHTML('beforeend',`<input class="inp" data-col="${i}" value="${esc(T('nl.colN',{n:i+1}))}" style="margin-bottom:6px">`)};
+ $('#ok').onclick=()=>{const v=$('#lt').value.trim();if(v)t.titre=v;
+  const cs=[...document.querySelectorAll('[data-col]')].map((x,i)=>x.value.trim()||T('nl.colN',{n:i+1}));while(t.colonnes.length<cs.length){t.colonnes.push('');t.entrees.forEach(e=>e.valeurs.push(''))}t.colonnes=cs;
+  const d=(Math.round(+$('#l0').value)||0)-a;if(d){t.entrees.forEach(e=>{e.min+=d;e.max+=d});delete last[t.id]}
+  t.des=+$('#ld').value||1;if(al){const x=+$('#lda').value||1;if(x>1)t.desAlt=x;else delete t.desAlt}
+  const src=idx[t.id].p,dst=idx[$('#lsd').value].o;if(dst!==src){src.tables.splice(src.tables.indexOf(t),1);dst.tables.push(t)}
+  for(const x of D.dossiers.flatMap(c=>c.sousDossiers)){const veut=lie.has(x.id)&&x!==dst;const l=(x.liens||[]).filter(i=>i!==t.id);if(veut)l.push(t.id);if(l.length)x.liens=l;else delete x.liens}
+  apresChangement(t);if(dst!==src)go(t.id)}}
+// Options de sous-dossiers groupées par dossier.
+function optSous(sel,filtre){return D.dossiers.map(c=>{const ss=c.sousDossiers.filter(s=>!filtre||filtre(s.id));return ss.length?`<optgroup label="${esc((c.numero??'')+' · '+c.nom)}">${ss.map(s=>`<option value="${esc(s.id)}" ${s.id===sel?'selected':''}>${esc((s.numero??'')+' · '+s.nom)}</option>`).join('')}</optgroup>`:''}).join('')}
+
+function vParam(sc){nav('p');bar(T('nav.param'),T('param.sous',{v:APP,i:ITER}));
+ const opts=D.dossiers.map(c=>`<option value="c:${esc(c.id)}">${esc(T('param.optDossier',{n:c.nom}))}</option>`+c.sousDossiers.filter(s=>s.tables.length).map(s=>`<option value="s:${esc(s.id)}">   ${esc(s.numero??'')} · ${esc(s.nom)}</option>`).join('')).join('');
+ const lg=Object.values(LANGS).sort((a,b)=>a.nom.localeCompare(b.nom)).map(l=>`<option value="${esc(l.code)}" ${l===L?'selected':''}>${esc(l.nom)}${l.perso?' ('+esc(T('langue.perso'))+')':''}</option>`).join('');
+ sc.innerHTML=`<div class="pad"><label class="f" for="pLang" style="margin-top:0">${esc(T('langue.titre'))}</label><select class="inp" id="pLang">${lg}</select>
+ <details style="margin:8px 0 4px"><summary class="legend" style="cursor:pointer;font-weight:700">${esc(T('langue.fichiers'))}</summary><p class="legend">${esc(T('langue.aide'))}</p>
+  <p><button class="btn alt sm" id="lmod">${esc(T('langue.modele'))}</button></p><label class="f" for="lfile">${esc(T('langue.importer'))}</label><input type="file" id="lfile" accept=".json,application/json" class="inp">${L.perso?`<p><button class="btn alt sm del" id="lsup">${esc(T('langue.retirer',{n:L.nom}))}</button></p>`:''}<div id="lm"></div></details>
+ <label class="opt"><span><b>${esc(T('param.alt'))}</b><small>${esc(T('param.altTxt'))}</small></span><input type="checkbox" role="switch" class="sw3" id="pAlt" ${P.alt?'checked':''}></label>
+ <label class="opt"><span><b>${esc(T('param.fiche'))}</b><small>${esc(T('param.ficheTxt'))}</small></span><input type="checkbox" role="switch" class="sw3" id="pFiche" ${P.fiche?'checked':''}></label>
+ <label class="opt"><span><b>${esc(T('param.sombre'))}</b><small>${esc(T('param.sombreTxt'))}</small></span><input type="checkbox" role="switch" class="sw3" id="pSombre" ${P.sombre?'checked':''}></label>
+ <div class="opt" style="display:block;border-top:1px solid #8886;padding:14px 0"><b style="display:block">${esc(T('param.barre'))}</b><small class="legend" style="display:block;margin:2px 0 8px">${esc(T('param.barreTxt'))}</small>
+  <div class="sw" id="pBar">${SW.map(x=>`<button style="background:${x}" data-c="${x}" aria-label="${x}" aria-pressed="${(P.barre||'').toLowerCase()===x.toLowerCase()}"></button>`).join('')}</div>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><label for="pBarC" class="legend" style="margin:0">${esc(T('perso.couleurLibre'))}</label><input type="color" id="pBarC" value="${esc(P.barre||'#2E6B5E')}" style="width:64px;height:44px;border:0;background:none"><button class="btn alt sm" id="pBar0">${esc(T('param.barreDefaut'))}</button></div></div>
+ <div class="opt" style="display:block;border-top:1px solid #8886;padding:14px 0"><b style="display:block">${esc(T('param.taille'))}</b><small class="legend" style="display:block;margin:2px 0 0">${esc(T('param.tailleTxt'))}</small>
+  <div class="fz"><button class="ib" id="fzm" aria-label="${esc(T('param.tailleMoins'))}">A−</button><input type="range" id="pTaille" min="80" max="150" step="10" value="${P.taille||100}" aria-label="${esc(T('param.taille'))}"><button class="ib" id="fzp" aria-label="${esc(T('param.taillePlus'))}">A+</button><output id="fzo">${P.taille||100} %</output></div>
+  <p class="fzx">${md(T('param.tailleApercu'))}</p><p style="margin:6px 0 0"><button class="btn alt sm" id="fz0">${esc(T('param.tailleNormale'))}</button></p></div>
+ <label class="opt"><span><b>${esc(T('param.crea'))}</b><small>${esc(T('param.creaTxt'))}</small></span><input type="checkbox" role="switch" class="sw3" id="pCrea" ${P.creation?'checked':''}></label>
+ <button class="btn alt doclien" data-go="aide">📖 ${esc(T('aide.bouton'))}</button>
+ ${P.creation?`<h3 class="p">${esc(T('param.crea'))}</h3>
+ <label class="f" for="msd">${esc(T('crea.modeleTitre'))}</label><select class="inp" id="msd">${D.dossiers.map(c=>`<optgroup label="${esc((c.numero??'')+' · '+c.nom)}">${c.sousDossiers.map(s=>`<option value="${esc(s.id)}">${esc((s.numero??'')+' · '+s.nom)}${s.tables.length?' ('+esc(TP('n.listes',s.tables.length))+')':''}</option>`).join('')}</optgroup>`).join('')}</select>
+ <p><button class="btn" id="mdl">${esc(T('crea.modeleBouton'))}</button></p><div id="mdm"></div>
+ <label class="opt"><span><b>${esc(T('param.decale'))}</b><small>${esc(T('param.decaleTxt'))}</small></span><input type="checkbox" role="switch" class="sw3" id="pDec" ${P.decale?'checked':''}></label>
+ <label class="f">${esc(T('liens.titre'))}</label><p><button class="btn alt" id="vl">${esc(T('liens.verifier'))}</button></p><div id="vlm"></div>`:''}
+ <h3 class="p">${esc(T('export.titre'))}</h3>
+ <label class="f" for="scope">${esc(T('export.perimetre'))}</label><select class="inp" id="scope"><option value="all">${esc(T('export.tout'))}</option>${opts}</select>
+ <label class="f">${esc(T('export.format'))}</label>
+ <label class="radio"><input type="radio" name="fx" value="xlsx" checked><span>${md(T('export.xlsx'))}</span></label>
+ <label class="radio"><input type="radio" name="fx" value="csv"><span>${md(T('export.csv'))}</span></label>
+ <label class="radio"><input type="radio" name="fx" value="json"><span>${md(T('export.json'))}</span></label>
+ <p><button class="btn" id="ex">${esc(T('export.bouton'))}</button></p><div id="exm"></div>
+ <details id="jx" hidden><summary class="legend" style="cursor:pointer">${esc(T('export.voir'))}</summary><p><button class="btn alt sm" id="cpx">${esc(T('copier'))}</button></p><textarea class="inp" id="out" readonly aria-label="JSON"></textarea></details>
+ <h3 class="p">${esc(T('import.titre'))}</h3><label class="f" for="file">${esc(T('import.fichier'))}</label><input type="file" id="file" accept=".xlsx,.csv,.txt,.json,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="inp">
+ <details><summary class="legend" style="cursor:pointer">${esc(T('import.coller'))}</summary><textarea class="inp" id="in"></textarea></details>
+ <label class="radio"><input type="radio" name="m" value="fusion" checked><span>${md(T('import.fusion'))}</span></label>
+ <label class="radio"><input type="radio" name="m" value="tout"><span>${md(T('import.tout'))}</span></label>
+ <p><button class="btn" id="im">${esc(T('import.bouton'))}</button></p><div id="imm"></div>
+ <h3 class="p">${esc(T('reset.titre'))}</h3><p class="legend">${esc(T('reset.txt'))}</p><p><button class="btn alt" id="rs">${esc(T('reset.bouton'))}</button></p><div id="rsm"></div>
+ <h3 class="p">${esc(T('apropos.titre'))}</h3><p class="legend">${esc(T('apropos.txt',{v:APP,i:ITER,d:D.version||'–',s:SCHEMA,l:L.nom}))}</p></div>`;
+ const msg=(id,t,ko)=>$(id).innerHTML=`<div class="msg${ko?' ko':''}">${esc(t)}</div>`;
+ $('#pLang').onchange=e=>changerLangue(e.target.value);
+ $('#lmod').onclick=()=>{const tx={};for(const k of Object.keys(FR.textes))tx[k]=(L.textes&&L.textes[k])??FR.textes[k];
+  const o={format:'tables-aleatoires-langue',code:L.code==='fr'?'xx':L.code,nom:L.code==='fr'?'Nouvelle langue':L.nom,pluriel:L.pluriel||'n>1',version:APP,textes:tx};
+  saveFile(`langue_${o.code}_v${APP}.json`,JSON.stringify(o,null,1)).then(()=>msg('#lm',T('langue.modeleOk')),e=>msg('#lm',e&&e.code==='declined'?T('annule'):T('echec',{e:e.message||e}),1))};
+ $('#lfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(er){return msg('#lm',T('langue.errJson'),1)}
+  if(!o||typeof o.textes!=='object'||!/^[a-z]{2,3}(-[a-z0-9]{2,8})?$/i.test(o.code||'')||!o.nom)return msg('#lm',T('langue.errFormat'),1);
+  o={format:'tables-aleatoires-langue',code:o.code.toLowerCase(),nom:String(o.nom),pluriel:['n>1','n!=1','jamais'].includes(o.pluriel)?o.pluriel:'n>1',version:o.version,textes:o.textes,...(typeof o.documentation==='string'?{documentation:o.documentation}:{})};
+  const l=persos().filter(x=>x.code!==o.code);l.push(o);try{localStorage.setItem(LKEY,JSON.stringify(l))}catch(er){return msg('#lm',T('echec',{e:er.message}),1)}
+  LANGS[o.code]={...o,perso:true};const manque=Object.keys(FR.textes).filter(k=>o.textes[k]==null).length;await changerLangue(o.code);
+  if(manque)info(T('langue.titre'),`<p>${esc(TP('langue.manque',manque))}</p>`)};
+ if($('#lsup'))$('#lsup').onclick=async()=>{const c=L.code;try{localStorage.setItem(LKEY,JSON.stringify(persos().filter(x=>x.code!==c)))}catch(e){}delete LANGS[c];if(window.__LANGUES__){const b=window.__LANGUES__.find(x=>x.code===c);if(b)LANGS[c]=b}else if(['fr','en'].includes(c))try{LANGS[c]=await lire(`langues/${c}.json`,'json')}catch(e){}await changerLangue(LANGS[c]?c:null)};
+ $('#ex').onclick=async()=>{const v=$('#scope').value;let ds=D.dossiers,nom='complet';if(v!=='all'){const [k,id]=v.split(/:(.*)/s);const n=idx[id];ds=k==='c'?[n.o]:[{...n.p,sousDossiers:[n.o]}];nom=id}
+  const nbt=ds.reduce((a,c)=>a+nT(c),0);const fx=document.querySelector('[name=fx]:checked').value;
+  try{if(fx==='json'){const txt=JSON.stringify({format:'tables-aleatoires',schema:SCHEMA,version:D.version,source:D.source,dossiers:ds},null,1);$('#out').value=txt;$('#jx').hidden=false;await saveFile(`tables-aleatoires_${nom}_v${APP}.json`,txt)}
+   else if(fx==='csv')await saveFile(`tables-aleatoires_${nom}_v${APP}.csv`,versCSV(ds));
+   else{msg('#exm',T('export.prep'));const X=await loadXL();await saveFile(`tables-aleatoires_${nom}_v${APP}.xlsx`,versXL(X,ds))}
+   msg('#exm',TP('export.ok',nbt))}catch(e){msg('#exm',e&&e.code==='declined'?T('annule'):T('export.err',{e:e.message||e}),1)}};
+ $('#cpx').onclick=()=>navigator.clipboard.writeText($('#out').value).then(()=>msg('#exm',T('copie.ok')),()=>msg('#exm',T('copie.ko'),1));
+ $('#im').onclick=async()=>{const m=document.querySelector('[name=m]:checked').value,f=$('#file').files[0];let inc;
+  try{if(f&&/\.(csv|txt)$/i.test(f.name))inc=lireCSV(await f.text());else if(f&&/\.xlsx$/i.test(f.name)){msg('#imm',T('import.lecture'));const X=await loadXL();inc=lireXL(X,X.read(await f.arrayBuffer(),{type:'array'}))}
+   else{const t=f?await f.text():$('#in').value;if(!t.trim())throw new Error(T('import.errRien'));try{inc=JSON.parse(t)}catch(e){throw new Error(T('import.errJson'))}}}
+  catch(e){msg('#imm',T('import.refuse',{e:e.message||e}),1);return}
+  const err=valider(inc);if(err){msg('#imm',T('import.refuse',{e:err}),1);return}
+  const r=fusion(inc,m);index();store.set();const ko=liensCasses(inc.dossiers.map(c=>D.dossiers.find(x=>x.id===c.id)||c));
+  $('#imm').innerHTML=`<div class="msg">${esc(T('import.ok',{a:r.add,r:r.rep}))}${ko.length?`<br><b>${esc(TP('liens.nbKo',ko.length))}</b><ul style="margin:4px 0 0;padding-left:18px">${ko.slice(0,12).map(k=>`<li>[[${esc(k.l.ci)}]] — ${esc(k.ou)}</li>`).join('')}${ko.length>12?`<li>${esc(T('liens.etAutres',{n:ko.length-12}))}</li>`:''}</ul>`:''}</div>`};
+ $('#pAlt').onchange=e=>{P.alt=e.target.checked;saveP()};$('#pFiche').onchange=e=>{P.fiche=e.target.checked;saveP()};$('#pSombre').onchange=e=>{P.sombre=e.target.checked;saveP();theme()};
+ const barre=x=>{P.barre=x;saveP();theme();document.querySelectorAll('#pBar button').forEach(b=>b.setAttribute('aria-pressed',!!x&&b.dataset.c.toLowerCase()===x.toLowerCase()));if(x)$('#pBarC').value=x};
+ document.querySelectorAll('#pBar button').forEach(b=>b.onclick=()=>barre(b.dataset.c));$('#pBarC').oninput=e=>barre(e.target.value);$('#pBar0').onclick=()=>{barre(null);$('#pBarC').value='#2E6B5E'};
+ const fz=v=>{v=Math.min(150,Math.max(80,v));P.taille=v;$('#pTaille').value=v;$('#fzo').textContent=v+' %';saveP();theme()};
+ $('#pTaille').oninput=e=>fz(+e.target.value);$('#fzm').onclick=()=>fz((P.taille||100)-10);$('#fzp').onclick=()=>fz((P.taille||100)+10);$('#fz0').onclick=()=>fz(100);
+ $('#pCrea').onchange=e=>{P.creation=e.target.checked;saveP();const y=sc.scrollTop;vParam(sc);sc.scrollTop=y};
+ if($('#pDec'))$('#pDec').onchange=e=>{P.decale=e.target.checked;saveP()};
+ if($('#vl'))$('#vl').onclick=()=>{const ko=liensCasses();$('#vlm').innerHTML=`<div class="msg">${ko.length?`<b>${esc(TP('liens.nbKo',ko.length))}</b><ul style="margin:4px 0 0;padding-left:18px">${ko.slice(0,40).map(k=>`<li><a href="#${esc(k.id)}" data-open="${esc(k.id)}">${esc(k.ou)}</a> : [[${esc(k.l.ci)}]]</li>`).join('')}</ul>${ko.length>40?esc(T('liens.etAutres',{n:ko.length-40})):''}`:esc(T('liens.tousOk'))}</div>`};
+ if($('#mdl'))$('#mdl').onclick=()=>{msg('#mdm',T('crea.modelePrep'));modele($('#msd').value).then(()=>msg('#mdm',T('crea.modeleOk')),e=>msg('#mdm',e&&e.code==='declined'?T('annule'):T('echec',{e:e.message||e}),1))};
+ $('#rs').onclick=async()=>{base=await exemples(L.code);D=structuredClone(base);last={};pile=[];index();try{localStorage.removeItem(KEY)}catch(e){}msg('#rsm',T('reset.ok'))}}
+
+/* ===== Documentation d'utilisation (doc/aide.<langue>.html), affichée dans l'appli ===== */
+async function vAide(sc){nav('p');bar(T('aide.bouton'),T('app.nom'),'parametres');sc.innerHTML=`<div class="pad legend">…</div>`;
+ const h=L.documentation||await doc(L.code)||await doc('en')||await doc('fr');if(cur!=='aide')return;
+ const d=new DOMParser().parseFromString(h||'','text/html');sc.innerHTML=[...d.querySelectorAll('style')].map(s=>s.outerHTML).join('')+`<div class="aide pad">${d.body?d.body.innerHTML:''}</div>`}
+
+/* ===== Création : dossiers, sous-dossiers, modèle Excel ===== */
+const slug=x=>sans(String(x)).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'element';
+function nouvelId(b){let id=b,i=2;while(idx[id])id=b+'-'+i++;return id}
+const KW=k=>new Set(Object.values(LANGS).map(l=>(l.textes&&l.textes[k])).concat(FR.textes[k]).filter(Boolean).map(x=>String(x).trim().toUpperCase()));
+function aideXL(){const a=[[T('xl.aideTitre')],[T('xl.aideDoc')],[]];for(const [k,v] of T('xl.aide')||[])a.push([k,v]);return a}
+function modele(sid){const n=idx[sid],s=n.o,c=n.p;return loadXL().then(X=>{const wb=X.utils.book_new(),cn=c.numero??D.dossiers.indexOf(c)+1,FA=T('xl.feuilleAide'),FD=T('xl.feuilleDossiers');
+ const aide=X.utils.aoa_to_sheet(aideXL());aide['!cols']=[{wch:24},{wch:110}];X.utils.book_append_sheet(wb,aide,FA);
+ const f=nomFeuille(`${cn}.${s.numero??''} ${s.nom}`,new Set([FA,FD]));
+ const dos=[T('xl.entetes'),[T('xl.typeDossier'),c.id,'',String(cn),c.nom,c.nomOriginal||'',c.pages||'',c.couleur||'',''],[T('xl.typeSous'),s.id,c.id,String(s.numero??''),s.nom,s.nomOriginal||'',s.pages||'',s.couleur||'',f]];
+ const wd=X.utils.aoa_to_sheet(dos);wd['!cols']=[12,26,18,5,30,26,9,10,30,40].map(w=>({wch:w}));X.utils.book_append_sheet(wb,wd,FD);
+ const NO=T('xl.NOTE'),a=[[T('xl.titreSous',{n:s.numero??'',s:s.nom,c:c.nom})],[NO,T('xl.note1')],[NO,T('xl.note2')]];
+ if((s.fiche||[]).length){a.push([NO,T('xl.noteFiche')]);for(const x of s.fiche)a.push([T('xl.FICHE'),x.libelle,x.texte])}else a.push([NO,T('xl.noteSansFiche')]);
+ a.push([],[T('xl.TABLE'),T('xl.exTitre'),'1','',T('xl.modeColonnes'),'',''],[T('xl.NUM'),T('nl.colN',{n:1}),T('nl.colN',{n:2})]);
+ for(let i=1;i<=6;i++)a.push([String(i),T('xl.exRes',{n:i}),T('xl.exDet',{n:i})]);
+ const ws=X.utils.aoa_to_sheet(a);ws['!cols']=[{wch:8},{wch:40},{wch:34},{wch:30},{wch:28},{wch:26},{wch:26},{wch:22}];X.utils.book_append_sheet(wb,ws,f);
+ return saveFile(`tables-aleatoires_ajout_${s.id}.xlsx`,X.write(wb,{bookType:'xlsx',type:'array'}))})}
+function formCreer(type,cid){if(type==='l')return formListe(cid);const c=cid?idx[cid].o:null;const fr=type==='c'?D.dossiers:c.sousDossiers;
+ const num=Math.max(0,...fr.map((x,i)=>+(x.numero??i+1)).filter(n=>!isNaN(n)))+1;let coul=type==='c'?SW[(D.dossiers.length*4)%SW.length]:null;
+ $('#ov').innerHTML=feuille(type==='c'?T('crea.nouveauDossier'):T('crea.nouveauSousDans',{c:c.nom}),`<label class="f" for="nm">${esc(T('crea.nom'))}</label><input class="inp" id="nm" placeholder="${esc(T(type==='c'?'crea.nomExDossier':'crea.nomExSous'))}">
+ <label class="f" for="nu">${esc(T('crea.numero'))}</label><input class="inp" id="nu" type="number" min="0" value="${num}" style="width:110px">
+ <label class="f">${esc(T('perso.couleur'))}</label><div class="sw" id="sw">${SW.map(x=>`<button style="background:${x}" data-c="${x}" aria-label="${x}" aria-pressed="${x===coul}"></button>`).join('')}</div>
+ ${type==='s'?`<p class="legend">${esc(T('crea.couleurHeritee'))}</p>`:''}<p class="legend">${esc(T(type==='c'?'crea.dossierVide':'crea.sousVide'))}</p><div id="cm"></div>`,`<button class="btn" id="ok">${esc(T('creer'))}</button><button class="btn alt" id="no">${esc(T('annuler'))}</button>`);
+ document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{coul=b.dataset.c;document.querySelectorAll('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#x').onclick=$('#no').onclick=close;$('#nm').focus();
+ $('#ok').onclick=()=>{const nom=$('#nm').value.trim(),n=+$('#nu').value;if(!nom){$('#cm').innerHTML=`<div class="msg ko">${esc(T('crea.errNom'))}</div>`;return}
+  let id;if(type==='c'){id=nouvelId('perso-'+slug(nom));D.dossiers.push({id,nom,nomOriginal:null,pages:'',couleur:coul,numero:isNaN(n)?num:n,cree:true,sousDossiers:[]});D.dossiers.sort((a,b)=>(a.numero??999)-(b.numero??999))}
+  else{id=nouvelId(c.id+'-'+slug(nom));c.sousDossiers.push({id,nom,nomOriginal:null,pages:'',couleur:coul,numero:isNaN(n)?num:n,cree:true,fiche:[],tables:[]});c.sousDossiers.sort((a,b)=>(a.numero??99)-(b.numero??99))}
+  index();store.set();$('#ov').innerHTML='';go(id)}}
+function confirmer(titre,texte,action,lib){$('#ov').innerHTML=feuille(titre,`<p>${texte}</p>`,`<button class="btn" id="ok">${esc(lib||T('supprimer'))}</button><button class="btn alt" id="no">${esc(T('annuler'))}</button>`);$('#x').onclick=$('#no').onclick=close;$('#ok').onclick=action}
+function supprimerTable(tid){const n=idx[tid],t=n.o,s=n.p;
+ confirmer(T('liste.supprimer'),T('liste.supprimerTxt',{t:esc(t.titre),p:esc(libPlage(t)),n:esc(TP('n.lignes',t.entrees.length)),s:esc(s.nom)}),()=>{s.tables.splice(s.tables.indexOf(t),1);liesA(t.id).forEach(x=>x.liens=x.liens.filter(i=>i!==t.id));delete last[t.id];index();store.set();$('#ov').innerHTML='';go(s.id)})}
+function supprimerDossier(id){const n=idx[id],o=n.o;const k=n.k==='c'?nT(o):o.tables.length;const parties=n.k==='c'?o.sousDossiers.flatMap(x=>x.tables):o.tables;
+ confirmer(T(n.k==='c'?'crea.supprimerDossier':'crea.supprimerSous'),T('crea.supprimerTxt',{n:esc(o.nom),l:k?esc(T('crea.etListes',{l:TP('n.listes',k)})):''}),()=>{parties.forEach(t=>liesA(t.id).forEach(x=>x.liens=x.liens.filter(i=>i!==t.id)));if(n.k==='c')D.dossiers.splice(D.dossiers.indexOf(o),1);else n.p.sousDossiers.splice(n.p.sousDossiers.indexOf(o),1);index();store.set();$('#ov').innerHTML='';go(n.k==='c'?'':n.p.id)})}
+
+const DLp=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+async function saveFile(name,data){const d=await DLp;
+ if(d)return d.save({filename:name,data:typeof data==='string'?data:new Blob([data])});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;document.body.append(a);a.click();a.remove()}
+function loadXL(){if(window.XLSX)return Promise.resolve(window.XLSX);return new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>ko(new Error(T('xl.errModule')));document.head.append(s)})}
+function nomFeuille(t,used){let n=t.replace(/[\[\]:*?\/\\]/g,' ').slice(0,31).trim(),b=n,i=2;while(used.has(n))n=(b.slice(0,28)+' '+i++);used.add(n);return n}
+function lignesSous(s){const a=[];for(const x of s.fiche||[])a.push([T('xl.FICHE'),x.libelle,x.texte]);if((s.fiche||[]).length)a.push([]);
+ for(const t of s.tables){const al=aAlt(t);a.push([T('xl.TABLE'),t.titre,String(t.des||1),al?String(t.desAlt||1):'',T(t.mode==='colonnes'?'xl.modeColonnes':'xl.modeLigne'),t.page?String(t.page):'',t.id]);a.push([T('xl.NUM'),...(al?[T('xl.NUMalt')]:[]),...t.colonnes]);
+  for(const e of t.entrees)a.push([String(numE(e)),...(al?[String(e.alt??'')]:[]),...e.valeurs]);a.push([])}return a}
+/* CSV : un seul fichier. Lignes « Dossier » et « Sous-dossier » (mêmes colonnes que l'onglet Dossiers), puis, sous chaque
+   sous-dossier, ses lignes FICHE / TABLE / N° / numéros comme dans son onglet Excel. Séparateur ; (français) ou , (anglais),
+   détecté à l'import. */
+function versCSV(ds){const sep=T('csv.sep')===','?',':';',q=v=>{v=String(v??'');return /["\r\n]/.test(v)||v.includes(sep)?'"'+v.replace(/"/g,'""')+'"':v};
+ const a=[T('xl.entetes')];for(const c of ds){const cn=c.numero??D.dossiers.findIndex(x=>x.id===c.id)+1;a.push([T('xl.typeDossier'),c.id,'',String(cn),c.nom,c.nomOriginal||'',c.pages||'',c.couleur||'']);
+  for(const s of c.sousDossiers){a.push([T('xl.typeSous'),s.id,c.id,String(s.numero??''),s.nom,s.nomOriginal||'',s.pages||'',s.couleur||'','',(s.liens||[]).join(' ')]);a.push(...lignesSous(s))}}
+ return '\ufeff'+a.map(r=>r.map(q).join(sep)).join('\r\n')+'\r\n'}
+function lireCSV(txt){txt=txt.replace(/^\ufeff/,'');const l1=(txt.split(/\r?\n/).find(x=>x.trim())||'');const sep=[';',',','\t'].map(c=>[c,l1.split(c).length]).sort((x,y)=>y[1]-x[1])[0][0];
+ const rows=[];let r=[],v='',q=false;for(let i=0;i<txt.length;i++){const ch=txt[i];
+  if(q){if(ch==='"'){if(txt[i+1]==='"'){v+='"';i++}else q=false}else v+=ch;continue}
+  if(ch==='"')q=true;else if(ch===sep){r.push(v);v=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;r.push(v);rows.push(r);r=[];v=''}else v+=ch}
+ if(v||r.length){r.push(v);rows.push(r)}
+ const out={format:'tables-aleatoires',schema:SCHEMA,version:D.version,source:D.source,dossiers:[]},TD=KW('xl.typeDossier'),TS=KW('xl.typeSous');let c=null,s=null;const parS=[];
+ for(const row of rows){const x=row.map(y=>String(y).trim()),A=(x[0]||'').toUpperCase();
+  if(TD.has(A)){if(!x[1])continue;c={id:x[1],nom:x[4],nomOriginal:x[5]||null,pages:x[6]||'',couleur:x[7]||null,sousDossiers:[]};if(x[3]!=='')c.numero=+x[3];out.dossiers.push(c);s=null;continue}
+  if(TS.has(A)){if(!x[1])continue;const p=out.dossiers.find(d=>d.id===x[2])||c;if(!p)throw new Error(T('xl.errParent',{s:x[4],p:x[2]}));
+   s={id:x[1],nom:x[4],nomOriginal:x[5]||null,pages:x[6]||'',couleur:x[7]||null,numero:x[3]===''?p.sousDossiers.length:+x[3],tables:[]};if(x[9])s.liens=x[9].split(/[,;\s]+/).filter(Boolean);p.sousDossiers.push(s);parS.push([s,[]]);continue}
+  if(s)parS[parS.length-1][1].push(row)}
+ for(const [x,rs] of parS)x.tables=lireLignes(rs,x,'CSV');return out}
+function versXL(X,ds){const wb=X.utils.book_new(),FA=T('xl.feuilleAide'),FD=T('xl.feuilleDossiers'),used=new Set([FA,FD]);
+ const aide=X.utils.aoa_to_sheet(aideXL());aide['!cols']=[{wch:24},{wch:110}];X.utils.book_append_sheet(wb,aide,FA);
+ const dos=[T('xl.entetes')],sh=[];
+ for(const c of ds){const cn=c.numero??D.dossiers.findIndex(x=>x.id===c.id)+1;dos.push([T('xl.typeDossier'),c.id,'',String(cn),c.nom,c.nomOriginal||'',c.pages||'',c.couleur||'','']);
+  for(const s of c.sousDossiers){let f='';if(s.tables.length||(s.fiche||[]).length){f=nomFeuille(`${cn}.${s.numero??''} ${s.nom}`,used);sh.push([f,s])}
+   dos.push([T('xl.typeSous'),s.id,c.id,String(s.numero??''),s.nom,s.nomOriginal||'',s.pages||'',s.couleur||'',f,(s.liens||[]).join(', ')])}}
+ const wd=X.utils.aoa_to_sheet(dos);wd['!cols']=[12,26,18,5,30,26,9,10,30,40].map(w=>({wch:w}));wd['!autofilter']={ref:`A1:J${dos.length}`};X.utils.book_append_sheet(wb,wd,FD);
+ for(const [f,s] of sh){const a=[[T('xl.titreSousExport',{n:s.numero??'',s:s.nom})],[]];
+  a.push(...lignesSous(s));
+  const ws=X.utils.aoa_to_sheet(a);ws['!cols']=[{wch:8},{wch:40},{wch:34},{wch:30},{wch:28},{wch:26},{wch:26},{wch:22}];X.utils.book_append_sheet(wb,ws,f)}
+ return X.write(wb,{bookType:'xlsx',type:'array'})}
+function lireXL(X,wb){const fd=[...KW('xl.feuilleDossiers')].map(k=>wb.SheetNames.find(n=>n.trim().toUpperCase()===k)).find(Boolean);const ws=fd&&wb.Sheets[fd];if(!ws)throw new Error(T('xl.errDossiers',{f:T('xl.feuilleDossiers')}));
+ const out={format:'tables-aleatoires',schema:SCHEMA,version:D.version,source:D.source,dossiers:[]},map={},TD=KW('xl.typeDossier');
+ for(const r of X.utils.sheet_to_json(ws,{header:1,raw:false,defval:''}).slice(1)){const [type,id,par,num,nom,orig,pages,coul,fe,li]=r.map(x=>String(x).trim());if(!id)continue;
+  if(TD.has(type.toUpperCase())){const c={id,nom,nomOriginal:orig||null,pages,couleur:coul||null,sousDossiers:[]};if(num!=='')c.numero=+num;out.dossiers.push(c);map[id]=c;continue}
+  const c=map[par];if(!c)throw new Error(T('xl.errParent',{s:nom,p:par}));
+  const s={id,nom,nomOriginal:orig||null,pages,couleur:coul||null,numero:num===''?c.sousDossiers.length:+num,tables:[]};if(li)s.liens=li.split(/[,;\s]+/).filter(Boolean);c.sousDossiers.push(s);
+  if(fe){if(!wb.Sheets[fe])throw new Error(T('xl.errFeuille',{f:fe}));s.tables=lireFeuille(X,wb.Sheets[fe],s,fe)}}
+ return out}
+function lireFeuille(X,ws,s,f){return lireLignes(X.utils.sheet_to_json(ws,{header:1,raw:false,defval:''}),s,f)}
+function lireLignes(rows,s,f){const T_=[],KT=KW('xl.TABLE'),KF=KW('xl.FICHE'),KN=KW('xl.NUM');let t=null,alt=false;s.fiche=[];
+ const n1=v=>{const m=/^(\d+)(?:\s*d\s*\d+)?$/i.exec(String(v).trim());return m?+m[1]:null};
+ for(const r of rows){const a=String(r[0]??'').trim(),A=a.toUpperCase();
+  if(KF.has(A)){if(String(r[1]??'').trim())s.fiche.push({libelle:String(r[1]).trim(),texte:String(r[2]??'').trim()});continue}
+  if(KT.has(A)){t={id:String(r[6]||'').trim(),titre:String(r[1]??'').trim(),des:n1(r[2]??'')||1,mode:/^col/i.test(r[4]??'')?'colonnes':'ligne',colonnes:[],entrees:[]};
+   const d2=String(r[3]??'').trim();alt=!!d2;if(d2&&n1(d2)>1)t.desAlt=n1(d2);if(+r[5])t.page=+r[5];T_.push(t);continue}
+  if(!t||!a)continue;
+  if(KN.has(A)){const cs=r.slice(alt?2:1).map(x=>String(x).trim());while(cs.length&&!cs[cs.length-1])cs.pop();t.colonnes=cs;continue}
+  const p=lirePlage(a);if(!p)throw new Error(T('xl.errNum',{f,t:t.titre,a}));
+  const e={min:p[0],max:p[1]};let i=1;if(alt){const v=String(r[1]??'').trim();if(v)e.alt=v;i=2}
+  e.valeurs=t.colonnes.map((_,k)=>String(r[i+k]??'').trim());t.entrees.push(e)}
+ const ids=new Set(s.tables.map(x=>x.id));T_.forEach((t,i)=>{if(!t.id){let n=T_.length+i+1;while(idx[`${s.id}-t${n}`]||ids.has(`${s.id}-t${n}`)||T_.some(x=>x.id===`${s.id}-t${n}`))n++;t.id=`${s.id}-t${n}`}});return T_}
+
+// Accepte le schéma 2 (des = nombre de dés) et l'ancien schéma 1 (de : « 2d6 », deAlt) pour rester compatible avec les exports existants.
+function migrer(t){if(t.de!=null&&t.des==null){const m=/^(\d+)\s*d/i.exec(t.de);t.des=m?+m[1]:1}delete t.de;
+ if(t.deAlt!=null){const m=/^(\d+)\s*d/i.exec(t.deAlt);if(m&&+m[1]>1&&t.desAlt==null)t.desAlt=+m[1];delete t.deAlt}t.des=Math.max(1,Math.round(+t.des)||1);if(!t.mode)t.mode='ligne'}
+function valider(x){if(!x||x.format!=='tables-aleatoires'||!Array.isArray(x.dossiers))return T('val.format');
+ for(const c of x.dossiers){if(!c.id||!c.nom||!Array.isArray(c.sousDossiers))return T('val.dossier');
+  c.sousDossiers.forEach((s,i)=>{s.numero??=i});
+  for(const s of c.sousDossiers){if(!s.id||!s.nom||!Array.isArray(s.tables))return T('val.sous',{c:c.nom});s.couleur??=null;
+   for(const t of s.tables){migrer(t);if(!Array.isArray(t.entrees)||!t.entrees.length||!Array.isArray(t.colonnes)||!t.colonnes.length)return T('val.table',{t:t.titre||t.id});
+    for(const e of t.entrees){if(!Number.isInteger(+e.min)||!Number.isInteger(+e.max)||+e.max<+e.min)return T('val.num',{t:t.titre});e.min=+e.min;e.max=+e.max;if(!Array.isArray(e.valeurs))e.valeurs=[]}
+    const k=couverture(t)||couverture(t,true);if(k)return k}}}return null}
+function fusion(inc,m){let add=0,rep=0;
+ if(m==='tout'){D={...D,dossiers:inc.dossiers};add=inc.dossiers.reduce((a,c)=>a+nT(c),0);last={};pile=[];return{add,rep}}
+ for(const c of inc.dossiers){const tc=D.dossiers.find(x=>x.id===c.id);if(!tc){D.dossiers.push(c);add+=nT(c);continue}
+  tc.nom=c.nom||tc.nom;if(c.couleur!==undefined)tc.couleur=c.couleur;
+  for(const s of c.sousDossiers){const ts=tc.sousDossiers.find(x=>x.id===s.id);if(!ts){tc.sousDossiers.push(s);add+=s.tables.length;continue}
+   ts.nom=s.nom||ts.nom;if(s.couleur!==undefined)ts.couleur=s.couleur;if(Array.isArray(s.fiche)&&s.fiche.length)ts.fiche=s.fiche;if(s.numero!==undefined)ts.numero=s.numero;if(Array.isArray(s.liens))ts.liens=s.liens;
+   for(const t of s.tables){const i=ts.tables.findIndex(x=>x.id===t.id);if(i>=0){ts.tables[i]=t;rep++;delete last[t.id]}else{ts.tables.push(t);add++}}}
+  tc.sousDossiers.sort((a,b)=>(a.numero??99)-(b.numero??99))}
+ return{add,rep}}
+
+document.addEventListener('click',e=>{const h=e.target.closest('.aide a[href^="#"]');if(h){e.preventDefault();const c=document.getElementById(decodeURIComponent(h.getAttribute('href').slice(1)));if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const a=e.target.closest('[data-ko],[data-ref],[data-edit],[data-roll],[data-open],[data-mode],[data-entry],[data-go],[data-creer],[data-del],[data-supp],[data-modele],[data-liste],[data-ligne],[data-delier]');if(!a||!D)return;
+ if(a.dataset.ko!==undefined){e.preventDefault();e.stopPropagation();return info(T('lien.introuvable'),`<p>${md(T('lien.introuvableTxt',{l:'[['+a.dataset.ko+']]'}))}</p><p class="legend">${esc(T('lien.introuvableAide'))}</p>`)}
+ if(a.dataset.delier){e.stopPropagation();const [sid,tid]=a.dataset.delier.split('|'),x=idx[sid].o;x.liens=(x.liens||[]).filter(i=>i!==tid);index();store.set();render();return}
+ if(a.dataset.creer)return formCreer(a.dataset.creer,a.dataset.dans);
+ if(a.dataset.del){e.stopPropagation();return supprimerTable(a.dataset.del)}
+ if(a.dataset.supp)return supprimerDossier(a.dataset.supp);
+ if(a.dataset.liste)return editListe(idx[a.dataset.liste].o);
+ if(a.dataset.ligne)return formLigne(idx[a.dataset.ligne].o);
+ if(a.dataset.modele){const m=$('#mdm');if(m)m.innerHTML=`<div class="msg">${esc(T('crea.modelePrep'))}</div>`;modele(a.dataset.modele).then(()=>{if(m)m.innerHTML=`<div class="msg">${esc(T('crea.modeleOk'))}</div>`},er=>{if(m)m.innerHTML=`<div class="msg ko">${esc(er&&er.code==='declined'?T('annule'):T('echec',{e:er.message||er}))}</div>`});return}
+ if(a.dataset.ref){e.preventDefault();e.stopPropagation();const g=$('#ov .sheet[data-glob]');const n=idx[cur];
+  pile.push({h:cur,g:g?g.dataset.sid:null,lab:g?T('global.titre',{s:idx[g.dataset.sid].o.nom}):(n?(n.o.titre||n.o.nom):T('app.nom'))});go(a.dataset.ref);return}
+ if(a.dataset.go!==undefined){e.preventDefault();if(a.dataset.crea&&!P.creation){P.creation=true;saveP()}go(a.dataset.go);if(a.dataset.act==='global')setTimeout(()=>globalRoll(a.dataset.go),50);if(innerWidth<=600)$('#phone').scrollIntoView();return}
+ if(a.dataset.edit){e.stopPropagation();return editFolder(a.dataset.edit)}
+ if(a.dataset.roll){const t=idx[a.dataset.roll].o;last[t.id]=tirer(t,!!a.dataset.alt);if(a.dataset.big){$('#big').innerHTML=bigHTML(last[t.id]);$('#big').classList.remove('flash');void $('#big').offsetWidth;$('#big').classList.add('flash');mark(t)}else $('#r-'+CSS.escape(t.id)).innerHTML=resHTML(last[t.id]);return}
+ if(a.dataset.mode){const t=idx[cur].o;t.mode=a.dataset.mode;store.set();render();return}
+ if(a.dataset.entry){return editEntry(idx[cur].o,+a.dataset.entry)}
+ if(a.dataset.open)go(a.dataset.open)});
+$('#ret').onclick=()=>{const r=pile.pop();if(!r)return;go(r.h);if(r.g)setTimeout(()=>globalRoll(r.g,true),30)};
+$('#retx').onclick=e=>{e.stopPropagation();pile=[];chip()};
+$('#nHome').onclick=()=>go('');$('#nParam').onclick=()=>go('parametres');
+addEventListener('hashchange',render);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.fiche){d.open?ouvertes.add(d.dataset.fiche):ouvertes.delete(d.dataset.fiche)}},true);
+
+chargerRessources().then(async()=>{choisirLangue();base=await exemples(L.code);const s=store.get();D=s||structuredClone(base);
+ if(s&&valider(D))D=structuredClone(base);index();
+ const tot=D.dossiers.reduce((a,c)=>a+nT(c),0),ent=D.dossiers.reduce((a,c)=>a+c.sousDossiers.reduce((b,s)=>b+s.tables.reduce((x,t)=>x+t.entrees.length,0),0),0);
+ if($('#ver'))$('#ver').textContent=`v${APP} · itération ${ITER}`;
+ if($('#stats'))$('#stats').innerHTML=[[D.dossiers.length,'dossiers'],[D.dossiers.reduce((a,c)=>a+c.sousDossiers.length,0),'sous-dossiers'],[tot,'listes d\'exemple'],[ent,'lignes']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ render()}).catch(e=>{$('#screen').innerHTML=`<div class="pad"><div class="empty-box"><b>Données introuvables / Data not found</b>${esc(e)}</div></div>`});
+}
+</script>
+</body>
+</html>
