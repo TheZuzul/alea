@@ -3,7 +3,7 @@
  "code": "fr",
  "nom": "Français",
  "pluriel": "n>1",
- "version": "0.1.0",
+ "version": "0.3.0",
  "textes": {
   "app.nom": "Tables aléatoires",
   "nav.tables": "Tables aléatoires",
@@ -252,11 +252,19 @@
    ],
    [
     "Ligne TABLE",
-    "TABLE | titre | dés additionnés (1 = uniforme ; sinon vrais dés : 2, 4, 6, 8, 10, 12, 20 ou 100 faces) | dés du tirage alternatif (vide = pas de tirage alternatif) | mode : ligne ou colonnes | page | identifiant (vide pour une nouvelle liste)."
+    "TABLE | titre | dés additionnés (1 = uniforme ; sinon vrais dés : 2, 4, 6, 8, 10, 12, 20 ou 100 faces) | dés du tirage alternatif (vide = aucun) | mode : ligne ou colonnes | page | identifiant. L'identifiant, rempli dans un export, désigne la liste à remplacer à la fusion ; vide pour une nouvelle liste (elle sera ensuite reconnue par son titre)."
    ],
    [
     "Ligne N°",
     "N° puis le nom de chaque colonne. Avec un tirage alternatif : N° | N° alt. | colonnes…"
+   ],
+   [
+    "Lignes NOTE",
+    "Commentaires, ignorés à l'import où qu'ils soient."
+   ],
+   [
+    "Fusion",
+    "Une liste est reconnue par son identifiant (colonne G), sinon par son titre dans le même sous-dossier : elle est remplacée, jamais dupliquée."
    ],
    [
     "Lignes d'entrée",
@@ -277,13 +285,10 @@
   ],
   "xl.titreSous": "Sous-dossier n° {n} : {s} ({c})",
   "xl.titreSousExport": "Sous-dossier n° {n} : {s}",
-  "xl.note1": "Lignes NOTE : ignorées à l'import, seulement avant la première ligne TABLE. Format résumé dans le premier onglet.",
-  "xl.note2": "Remplacez la liste d'exemple ci-dessous (titre, colonnes, lignes). Copiez le bloc, sous une ligne vide, pour ajouter d'autres listes.",
+  "xl.note1": "Lignes NOTE : commentaires ignorés à l'import, où qu'elles soient. Format complet dans le premier onglet.",
+  "xl.note2": "Les listes ci-dessous sont des exemples, une par possibilité : modifiez-les, ou supprimez celles qui ne servent pas. Laissez une ligne vide entre deux listes.",
   "xl.noteFiche": "Fiche actuelle recopiée ci-dessous : elle sera réimportée telle quelle (modifiable).",
   "xl.noteSansFiche": "Pas de fiche : pour en créer une, ajoutez ici des lignes FICHE | libellé | texte.",
-  "xl.exTitre": "Nouvelle liste (à renommer)",
-  "xl.exRes": "Résultat {n}",
-  "xl.exDet": "Détail {n}",
   "xl.errModule": "module Excel non chargé (connexion ?).",
   "xl.errDossiers": "feuille « {f} » absente.",
   "xl.errParent": "sous-dossier « {s} » : dossier parent « {p} » introuvable.",
@@ -310,6 +315,216 @@
   "liste.liensAide": "Une liste liée est la même liste, affichée à plusieurs endroits : la modifier la change partout. Elle compte dans le jet global de chaque sous-dossier où elle apparaît. Délier ne supprime rien.",
   "liste.liee": "liée · rangée dans « {s} »",
   "export.csv": "**CSV** — un seul fichier texte (séparateur ;), lisible par Excel, LibreOffice ou un tableur en ligne. Même contenu que l'Excel.",
-  "csv.sep": ";"
+  "csv.sep": ";",
+  "import.idDouble": "Identifiant « {id} » présent deux fois dans le fichier : la liste « {t} » ne le reprend pas ; elle est reconnue par son titre, ou ajoutée.",
+  "import.parTitre.1": "({n} liste sans identifiant reconnue par son titre.)",
+  "import.parTitre.n": "({n} listes sans identifiant reconnues par leur titre.)",
+  "fiche.modifier": "✎ Modifier la fiche",
+  "fiche.ajouter": "+ Ajouter une fiche",
+  "fiche.titreEdit": "Fiche · {s}",
+  "fiche.aide": "Rubriques affichées en tête du sous-dossier, dans cet ordre. Mise en forme et liens [[ ]] acceptés. Une rubrique vide est retirée.",
+  "fiche.libelle": "Libellé (ex. Usage)",
+  "fiche.texte": "Texte",
+  "fiche.monter": "Monter",
+  "fiche.descendre": "Descendre",
+  "fiche.rubrique": "Ajouter une rubrique",
+  "fiche.errLibelle": "Chaque rubrique a besoin d'un libellé.",
+  "xl.noteFicheEx": "Fiche d'exemple (FICHE | libellé | texte), affichée en tête du sous-dossier : à modifier ou supprimer.",
+  "xl.noteColonnes": [
+   "B : titre",
+   "C : dés additionnés (1 = uniforme)",
+   "D : dés du tirage alternatif (vide = aucun)",
+   "E : ligne ou colonnes",
+   "F : page (facultatif)",
+   "G : identifiant (vide = nouvelle liste)"
+  ],
+  "xl.modeleFiche": [
+   [
+    "Usage",
+    "Texte libre affiché en tête du sous-dossier. **Gras**, *italique* et liens [[Exemple 1 · liste simple]] acceptés."
+   ],
+   [
+    "Rappel",
+    "Plusieurs lignes FICHE = plusieurs rubriques, dans cet ordre."
+   ]
+  ],
+  "xl.modeleListes": [
+   {
+    "note": "Exemple 1 — liste simple : une colonne, un numéro par ligne, tirage uniforme (plage 1-6). Lien avec texte affiché : [[cible|texte]].",
+    "titre": "Exemple 1 · liste simple",
+    "des": 1,
+    "mode": "ligne",
+    "colonnes": [
+     "Résultat"
+    ],
+    "lignes": [
+     [
+      1,
+      "Grand soleil."
+     ],
+     [
+      2,
+      "Nuageux."
+     ],
+     [
+      3,
+      "Pluie."
+     ],
+     [
+      4,
+      "Vent fort."
+     ],
+     [
+      5,
+      "Brouillard."
+     ],
+     [
+      6,
+      "Orage : voir [[Exemple 2 · lignes pondérées|les conséquences]]."
+     ]
+    ]
+   },
+   {
+    "note": "Exemple 2 — lignes pondérées : une plage de numéros (3-5) donne plus de chances à sa ligne. Mise en forme **gras** et *italique*.",
+    "titre": "Exemple 2 · lignes pondérées",
+    "des": 1,
+    "mode": "ligne",
+    "colonnes": [
+     "Conséquence"
+    ],
+    "lignes": [
+     [
+      "1-2",
+      "Rien de grave."
+     ],
+     [
+      "3-5",
+      "Un **contretemps** : une heure de perdue."
+     ],
+     [
+      "6",
+      "Un *vrai* problème."
+     ]
+    ]
+   },
+   {
+    "note": "Exemple 3 — plusieurs colonnes en mode « colonnes » : chaque colonne est tirée séparément (générateur).",
+    "titre": "Exemple 3 · générateur",
+    "des": 1,
+    "mode": "colonnes",
+    "colonnes": [
+     "Prénom",
+     "Métier",
+     "Trait"
+    ],
+    "lignes": [
+     [
+      1,
+      "Aldric",
+      "Forgeron",
+      "Parle fort."
+     ],
+     [
+      2,
+      "Brune",
+      "Batelière",
+      "Compte tout."
+     ],
+     [
+      3,
+      "Corentin",
+      "Copiste",
+      "Toujours enrhumé."
+     ],
+     [
+      4,
+      "Daphné",
+      "Herboriste",
+      "Cherche [[Exemple 1 · liste simple|le beau temps]]."
+     ]
+    ]
+   },
+   {
+    "note": "Exemple 4 — en cloche : colonne C = 2 (somme de 2 dés de 6), plage 2-12 ; les valeurs du milieu sortent plus souvent.",
+    "titre": "Exemple 4 · en cloche (2d6)",
+    "des": 2,
+    "mode": "ligne",
+    "colonnes": [
+     "Accueil"
+    ],
+    "lignes": [
+     [
+      2,
+      "Hostile."
+     ],
+     [
+      "3-5",
+      "Méfiant."
+     ],
+     [
+      "6-8",
+      "Neutre."
+     ],
+     [
+      "9-11",
+      "Amical."
+     ],
+     [
+      12,
+      "Enthousiaste."
+     ]
+    ]
+   },
+   {
+    "note": "Exemple 5 — tirage alternatif : colonne D = 2 et colonne « N° alt. » ; page de référence en colonne F ; deux colonnes en mode « ligne » (tirées ensemble).",
+    "titre": "Exemple 5 · tirage alternatif",
+    "des": 1,
+    "desAlt": 2,
+    "mode": "ligne",
+    "page": 12,
+    "colonnes": [
+     "Trouvaille",
+     "Valeur"
+    ],
+    "lignes": [
+     [
+      1,
+      "2-4",
+      "Pièces de cuivre",
+      "1"
+     ],
+     [
+      2,
+      "5-7",
+      "Bourse d'argent",
+      "10"
+     ],
+     [
+      3,
+      "8-9",
+      "Gemme",
+      "50"
+     ],
+     [
+      4,
+      10,
+      "Bijou ancien",
+      "100"
+     ],
+     [
+      5,
+      11,
+      "Objet étrange",
+      "?"
+     ],
+     [
+      6,
+      12,
+      "Coffre d'or",
+      "500"
+     ]
+    ]
+   }
+  ]
  }
 }

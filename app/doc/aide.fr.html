@@ -137,6 +137,8 @@ body.aide{margin:0 auto;max-width:760px;padding:24px 18px 48px;background:#fff;c
 <p>Sur la page d'une liste, <b>+ Ajouter une ligne</b> en bas des lignes. Saisissez le texte de chaque colonne et le <b>nombre de valeurs couvertes</b> (poids). La ligne prend le numéro qui suit la plage : la plage et la répartition sont recalculées, l'aperçu l'annonce avant d'ajouter. Si la liste a un tirage alternatif, indiquez aussi sa valeur (proposée automatiquement).</p>
 <h3>Modifier ou supprimer une ligne</h3>
 <p>Le crayon à droite d'une ligne ouvre son texte, son poids et sa valeur alternative. Changer le poids ou supprimer la ligne décale les numéros des lignes suivantes : la plage reste continue, sans trou.</p>
+<h3>Modifier la fiche</h3>
+<p>En bas d'un sous-dossier, <b>✎ Modifier la fiche</b> (ou <b>+ Ajouter une fiche</b>) : chaque rubrique a un libellé et un texte (mise en forme et liens acceptés). Ajoutez, réordonnez (↑ ↓) ou supprimez (✕) les rubriques ; une rubrique vide est retirée à l'enregistrement.</p>
 <h3>Modifier la liste</h3>
 <p>Bouton <b>✎ Modifier la liste</b> : titre, noms des colonnes (et ajout d'une colonne), premier numéro (décale toute la liste), répartition du tirage et du tirage alternatif. <b>Supprimer la liste</b> se trouve aussi dans ce formulaire et sous chaque liste du sous-dossier.</p>
 
@@ -154,7 +156,7 @@ body.aide{margin:0 auto;max-width:760px;padding:24px 18px 48px;background:#fff;c
 <h3>Exporter</h3>
 <p><b>Paramètres › Exporter des tables</b> : tout, un dossier ou un sous-dossier ; Excel (par défaut), CSV ou JSON. Le fichier va dans les Téléchargements.</p>
 <h3>Le modèle d'ajout</h3>
-<p>En mode Création, <b>Télécharger le modèle Excel</b> (dans un sous-dossier ou dans Paramètres) donne un classeur prérempli pour ce sous-dossier, avec une liste d'exemple à remplacer.</p>
+<p>En mode Création, <b>Télécharger le modèle Excel</b> (dans un sous-dossier ou dans Paramètres) donne un classeur prérempli pour ce sous-dossier, avec sa fiche (ou une fiche d'exemple) et cinq listes d'exemple, une par possibilité : liste simple et lien, lignes pondérées et mise en forme, plusieurs colonnes tirées séparément, répartition en cloche (2d6), tirage alternatif avec page de référence et deux colonnes tirées ensemble. Une ligne NOTE au-dessus de chaque ligne TABLE rappelle le rôle des colonnes B à G. Modifiez ces exemples ou supprimez ceux qui ne servent pas.</p>
 <h3>Structure du classeur</h3>
 <table>
  <tr><th>Onglet</th><th>Contenu</th></tr>
@@ -165,7 +167,7 @@ body.aide{margin:0 auto;max-width:760px;padding:24px 18px 48px;background:#fff;c
 <p>Dans l'onglet d'un sous-dossier, colonne A :</p>
 <table>
  <tr><th>Ligne</th><th>Colonnes</th></tr>
- <tr><td><code>NOTE</code></td><td>Commentaire ignoré, seulement avant la première ligne TABLE.</td></tr>
+ <tr><td><code>NOTE</code></td><td>Commentaire ignoré à l'import, où qu'il soit.</td></tr>
  <tr><td><code>FICHE</code></td><td>B : libellé · C : texte. Remplace toute la fiche du sous-dossier s'il y en a au moins une.</td></tr>
  <tr><td><code>TABLE</code></td><td>B : titre · C : dés additionnés (1 = uniforme ; sinon vrais dés, voir <a href="#a-lancer">Lancer</a> ; l'ancienne notation « 2d6 » est acceptée) · D : dés du tirage alternatif (vide = pas de tirage alternatif) · E : <code>ligne</code> ou <code>colonnes</code> · F : page (facultatif) · G : identifiant (vide pour une nouvelle liste).</td></tr>
  <tr><td><code>N°</code></td><td>En-têtes : le nom de chaque colonne. Avec un tirage alternatif : B = « N° alt. », colonnes à partir de C.</td></tr>
@@ -183,10 +185,17 @@ N°;Météo
 <h3>Importer</h3>
 <p><b>Paramètres › Importer des tables</b>, fichier Excel, CSV ou JSON :</p>
 <ul>
- <li><b>Fusionner</b> : les listes de même identifiant sont remplacées, les nouvelles ajoutées, noms et couleurs mis à jour.</li>
+ <li><b>Fusionner</b> : les listes reconnues sont remplacées, les autres ajoutées ; noms et couleurs mis à jour. Rien n'est dupliqué (voir ci-dessous).</li>
  <li><b>Tout remplacer</b> : les données importées remplacent tout.</li>
 </ul>
-<p>Pour corriger des listes existantes, exportez-les (l'export contient les identifiants), modifiez, réimportez en Fusionner. Un modèle rempli plusieurs fois crée des listes en double, car ses listes n'ont pas d'identifiant.</p>
+<h3>La colonne G (identifiant) et la fusion</h3>
+<p>Chaque liste a un identifiant (ex. <code>utilitaires-hasard-oui-non</code>), écrit en colonne G par l'export. Il sert à trois choses : retrouver la liste à remplacer lors d'une fusion, même si vous avez changé son titre ou l'avez déplacée ; garder les liens <code>[[identifiant]]</code> et les listes liées ; garder les adresses de navigation. <b>Ne le modifiez pas</b> dans un export.</p>
+<p>Il est facultatif pour une nouvelle liste : laissez la colonne G vide. À l'import, une liste est reconnue :</p>
+<ol>
+ <li>par son <b>identifiant</b>, où qu'elle soit rangée dans l'application ;</li>
+ <li>sinon, par son <b>titre</b> (majuscules et accents indifférents) dans le sous-dossier visé.</li>
+</ol>
+<p>Reconnue, elle est remplacée sur place, en gardant son identifiant ; sinon elle est ajoutée. Importer deux fois le même fichier ne crée donc pas de doublon. Les dossiers et sous-dossiers sont reconnus de même, par identifiant puis par nom. Si un même identifiant figure deux fois dans le fichier, la seconde ne le reprend pas : elle est reconnue par son titre, ou ajoutée, avec un message. Pour avoir deux listes de même titre dans un sous-dossier sans identifiant, donnez-leur des titres différents.</p>
 
 <h2 id="a-json">9. Format JSON</h2>
 <pre>{ "format": "tables-aleatoires", "schema": 2, "version": "0.1.0",

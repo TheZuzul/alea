@@ -3,7 +3,7 @@
  "code": "en",
  "nom": "English",
  "pluriel": "n!=1",
- "version": "0.1.0",
+ "version": "0.3.0",
  "textes": {
   "app.nom": "Random Tables",
   "nav.tables": "Random tables",
@@ -252,11 +252,19 @@
    ],
    [
     "TABLE row",
-    "TABLE | title | dice added (1 = flat; otherwise real dice: 2, 4, 6, 8, 10, 12, 20 or 100 sides) | alternative roll dice (empty = no alternative roll) | mode: line or columns | page | identifier (empty for a new list)."
+    "TABLE | title | dice added (1 = flat; otherwise real dice: 2, 4, 6, 8, 10, 12, 20 or 100 sides) | alternative roll dice (empty = none) | mode: line or columns | page | identifier. The identifier, filled in by an export, names the list to replace when merging; empty for a new list (it will then be matched by its title)."
    ],
    [
     "No. row",
     "No. then the name of each column. With an alternative roll: No. | No. alt. | columns…"
+   ],
+   [
+    "COMMENT rows",
+    "Comments, ignored on import wherever they are."
+   ],
+   [
+    "Merge",
+    "A list is matched by its identifier (column G), otherwise by its title in the same subfolder: it is replaced, never duplicated."
    ],
    [
     "Line rows",
@@ -277,13 +285,10 @@
   ],
   "xl.titreSous": "Subfolder no. {n}: {s} ({c})",
   "xl.titreSousExport": "Subfolder no. {n}: {s}",
-  "xl.note1": "COMMENT rows: ignored on import, only before the first TABLE row. Format summary in the first tab.",
-  "xl.note2": "Replace the example list below (title, columns, lines). Copy the block, below an empty row, to add more lists.",
+  "xl.note1": "COMMENT rows: ignored on import, wherever they are. Full format in the first tab.",
+  "xl.note2": "The lists below are examples, one per feature: edit them, or delete those you don't need. Leave an empty row between two lists.",
   "xl.noteFiche": "Current notes copied below: they will be imported again as they are (editable).",
   "xl.noteSansFiche": "No notes: to add some, insert NOTES | label | text rows here.",
-  "xl.exTitre": "New list (rename me)",
-  "xl.exRes": "Result {n}",
-  "xl.exDet": "Detail {n}",
   "xl.errModule": "Excel module not loaded (connection?).",
   "xl.errDossiers": "sheet “{f}” missing.",
   "xl.errParent": "subfolder “{s}”: parent folder “{p}” not found.",
@@ -310,6 +315,216 @@
   "liste.liensAide": "A linked list is the same list, shown in several places: editing it changes it everywhere. It counts in the Roll all of every subfolder where it appears. Unlinking deletes nothing.",
   "liste.liee": "linked · stored in “{s}”",
   "export.csv": "**CSV** — a single text file (comma separator), readable by Excel, LibreOffice or an online spreadsheet. Same content as Excel.",
-  "csv.sep": ","
+  "csv.sep": ",",
+  "import.idDouble": "Identifier “{id}” appears twice in the file: the list “{t}” does not take it; it is matched by its title, or added.",
+  "import.parTitre.1": "({n} list without identifier matched by its title.)",
+  "import.parTitre.n": "({n} lists without identifier matched by their title.)",
+  "fiche.modifier": "✎ Edit notes",
+  "fiche.ajouter": "+ Add notes",
+  "fiche.titreEdit": "Notes · {s}",
+  "fiche.aide": "Sections shown at the top of the subfolder, in this order. Formatting and [[ ]] links allowed. An empty section is removed.",
+  "fiche.libelle": "Label (e.g. Use)",
+  "fiche.texte": "Text",
+  "fiche.monter": "Move up",
+  "fiche.descendre": "Move down",
+  "fiche.rubrique": "Add a section",
+  "fiche.errLibelle": "Each section needs a label.",
+  "xl.noteFicheEx": "Example notes (NOTES | label | text), shown at the top of the subfolder: edit or delete them.",
+  "xl.noteColonnes": [
+   "B: title",
+   "C: dice added (1 = flat)",
+   "D: alternative roll dice (empty = none)",
+   "E: line or columns",
+   "F: page (optional)",
+   "G: identifier (empty = new list)"
+  ],
+  "xl.modeleFiche": [
+   [
+    "Use",
+    "Free text shown at the top of the subfolder. **Bold**, *italic* and links [[Example 1 · simple list]] allowed."
+   ],
+   [
+    "Reminder",
+    "Several NOTES rows = several sections, in this order."
+   ]
+  ],
+  "xl.modeleListes": [
+   {
+    "note": "Example 1 — simple list: one column, one number per line, flat roll (range 1-6). Link with shown text: [[target|text]].",
+    "titre": "Example 1 · simple list",
+    "des": 1,
+    "mode": "ligne",
+    "colonnes": [
+     "Result"
+    ],
+    "lignes": [
+     [
+      1,
+      "Bright sun."
+     ],
+     [
+      2,
+      "Cloudy."
+     ],
+     [
+      3,
+      "Rain."
+     ],
+     [
+      4,
+      "Strong wind."
+     ],
+     [
+      5,
+      "Fog."
+     ],
+     [
+      6,
+      "Storm: see [[Example 2 · weighted lines|the consequences]]."
+     ]
+    ]
+   },
+   {
+    "note": "Example 2 — weighted lines: a range of numbers (3-5) gives its line more chances. Formatting **bold** and *italic*.",
+    "titre": "Example 2 · weighted lines",
+    "des": 1,
+    "mode": "ligne",
+    "colonnes": [
+     "Consequence"
+    ],
+    "lignes": [
+     [
+      "1-2",
+      "Nothing serious."
+     ],
+     [
+      "3-5",
+      "A **setback**: one hour lost."
+     ],
+     [
+      "6",
+      "A *real* problem."
+     ]
+    ]
+   },
+   {
+    "note": "Example 3 — several columns in “columns” mode: each column is rolled on its own (generator).",
+    "titre": "Example 3 · generator",
+    "des": 1,
+    "mode": "colonnes",
+    "colonnes": [
+     "Name",
+     "Trade",
+     "Quirk"
+    ],
+    "lignes": [
+     [
+      1,
+      "Aldric",
+      "Blacksmith",
+      "Talks loudly."
+     ],
+     [
+      2,
+      "Brune",
+      "Boatwoman",
+      "Counts everything."
+     ],
+     [
+      3,
+      "Corentin",
+      "Scribe",
+      "Always has a cold."
+     ],
+     [
+      4,
+      "Daphné",
+      "Herbalist",
+      "Looks for [[Example 1 · simple list|good weather]]."
+     ]
+    ]
+   },
+   {
+    "note": "Example 4 — bell curve: column C = 2 (sum of 2 six-sided dice), range 2-12; middle values come up more often.",
+    "titre": "Example 4 · bell curve (2d6)",
+    "des": 2,
+    "mode": "ligne",
+    "colonnes": [
+     "Welcome"
+    ],
+    "lignes": [
+     [
+      2,
+      "Hostile."
+     ],
+     [
+      "3-5",
+      "Wary."
+     ],
+     [
+      "6-8",
+      "Neutral."
+     ],
+     [
+      "9-11",
+      "Friendly."
+     ],
+     [
+      12,
+      "Enthusiastic."
+     ]
+    ]
+   },
+   {
+    "note": "Example 5 — alternative roll: column D = 2 and a “No. alt.” column; reference page in column F; two columns in “line” mode (rolled together).",
+    "titre": "Example 5 · alternative roll",
+    "des": 1,
+    "desAlt": 2,
+    "mode": "ligne",
+    "page": 12,
+    "colonnes": [
+     "Find",
+     "Value"
+    ],
+    "lignes": [
+     [
+      1,
+      "2-4",
+      "Copper coins",
+      "1"
+     ],
+     [
+      2,
+      "5-7",
+      "Purse of silver",
+      "10"
+     ],
+     [
+      3,
+      "8-9",
+      "Gem",
+      "50"
+     ],
+     [
+      4,
+      10,
+      "Old jewel",
+      "100"
+     ],
+     [
+      5,
+      11,
+      "Strange object",
+      "?"
+     ],
+     [
+      6,
+      12,
+      "Chest of gold",
+      "500"
+     ]
+    ]
+   }
+  ]
  }
 }

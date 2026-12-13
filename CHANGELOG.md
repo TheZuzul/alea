@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 0.3.0 — itération 3 — 2026-12-13
+- **Fusion sans doublons** : une liste est reconnue par son identifiant (colonne G) où qu'elle soit rangée, sinon par son titre dans le sous-dossier visé ; elle est alors remplacée sur place en gardant son identifiant. Dossiers et sous-dossiers reconnus par identifiant puis par nom. Identifiant présent deux fois dans un fichier : signalé, la seconde liste ne le reprend pas. Corrige deux doublons : modèle Excel importé plusieurs fois, ancien export réimporté après déplacement d'une liste. La couleur n'est plus effacée par une cellule vide.
+- **Colonne G** conservée (identifiant : fusion, liens `[[identifiant]]`, listes liées, adresses) mais facultative pour une nouvelle liste.
+- **Fiche modifiable** en mode Création : ajouter, modifier, réordonner, supprimer des rubriques (« ✎ Modifier la fiche » / « + Ajouter une fiche »).
+- **Modèle Excel** : fiche du sous-dossier (ou fiche d'exemple) et cinq listes d'exemple couvrant toutes les possibilités (liste simple et lien, pondération et mise en forme, colonnes tirées séparément, 2d6, tirage alternatif avec page et deux colonnes tirées ensemble), chacune précédée d'une ligne NOTE décrivant les colonnes B à G. Lignes NOTE acceptées partout.
+- Documentation : fiche, colonne G, règles de fusion, contenu du modèle.
+
 ## Construction de l'APK — 2026-12-10
 - Workflow GitHub Actions `APK` : construction manuelle ou à chaque étiquette `v*`, release avec l'APK, signature par secrets du dépôt (clé de débogage sinon).
 - `construire-apk.sh` / `.bat` génèrent la page de l'appli (Python) avant Gradle ; Gradle s'arrête avec un message si `assets/index.html` manque (l'APK aurait été vide).

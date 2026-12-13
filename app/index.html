@@ -170,7 +170,7 @@ h3.p{font-weight:900;font-size:calc(18px*var(--fz));margin:18px 0 4px;border-top
 
 <script>
 {
-const KEY='ta-donnees-v1',PKEY='ta-prefs-v1',LKEY='ta-langues-perso-v1',APP='0.2.0',ITER=2,SCHEMA=2;
+const KEY='ta-donnees-v1',PKEY='ta-prefs-v1',LKEY='ta-langues-perso-v1',APP='0.3.0',ITER=3,SCHEMA=2;
 const SW=['#2E6B5E','#2F6B45','#6E8B3D','#2E8C8A','#3E6FA8','#5A5FA8','#7A5C99','#A23B3B','#B5563E','#C4622D','#C08A2E','#D1A93A','#3F3A4A','#5B6470','#7D6A5A'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -308,7 +308,19 @@ function ficheHTML(s){const f=s.fiche||[];if(!P.fiche||!f.length)return'';
 function vSous(sc,s,c){nav('h');bar(s.nom,[c.nom,s.pages&&T('ref.page',{p:s.pages})].filter(Boolean).join(' · '),c.id,s.id);const ls=listes(s);
  if(!ls.length){sc.innerHTML=`<div class="pad">${ficheHTML(s)}${P.creation?`<div class="empty-box"><b>${esc(T('sous.vide'))}</b>${esc(T('sous.videCrea'))}</div>`:((s.fiche||[]).length?'':`<div class="empty-box"><b>${esc(T('sous.vide'))}</b>${esc(T('sous.videOff'))}</div>`)}${outilsCreation(s)}</div>`;return}
  sc.innerHTML=`<div class="pad">${ficheHTML(s)}${ls.map(t=>{const lie=idx[t.id].p!==s;return `<div class="tc"><div class="hd" data-open="${esc(t.id)}"><b>${esc(t.titre)}${lie?`<small class="lie">${esc(T('liste.liee',{s:idx[t.id].p.nom}))}</small>`:''}</b><span class="die">${esc(libPlage(t))}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></div><div id="r-${esc(t.id)}">${resHTML(last[t.id])}</div><div style="padding:0 12px 12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-roll="${esc(t.id)}">${esc(T('lancer',{p:libPlage(t)}))}</button>${altOn(t)?`<button class="btn sm alt" data-roll="${esc(t.id)}" data-alt="1">${esc(T('alt.court',{p:libPlage(t,true)}))}</button>`:''}${P.creation?(lie?`<button class="btn sm alt" data-delier="${esc(s.id+'|'+t.id)}" style="margin-left:auto">${esc(T('liste.delier'))}</button>`:`<button class="btn sm alt del" data-del="${esc(t.id)}" style="margin-left:auto" aria-label="${esc(T('liste.supprimerAria',{t:t.titre}))}">${esc(T('supprimer'))}</button>`):''}</div></div>`}).join('')}${outilsCreation(s)}</div>`}
-function outilsCreation(s){if(!P.creation)return'';return `<button class="btn creer" data-creer="l" data-dans="${esc(s.id)}">+ ${esc(T('crea.nouvelleListe'))}</button><button class="btn creer" data-modele="${esc(s.id)}">${esc(T('crea.modeleSous'))}</button><div id="mdm"></div>${s.cree?`<p><button class="btn alt sm del" data-supp="${esc(s.id)}">${esc(T('crea.supprimerSous'))}</button></p>`:''}`}
+// Fiche du sous-dossier : rubriques (libellé + texte), à ajouter, modifier, réordonner ou supprimer.
+function editFiche(sid){const s=idx[sid].o;let f=(s.fiche||[]).map(x=>({...x}));if(!f.length)f.push({libelle:'',texte:''});
+ const lireF=()=>{f=[...document.querySelectorAll('[data-fr]')].map(r=>({libelle:r.querySelector('input').value,texte:r.querySelector('textarea').value}))};
+ const draw=()=>{$('#frs').innerHTML=f.map((x,i)=>`<div data-fr="${i}" style="border-top:1px solid #8886;padding:8px 0"><div style="display:flex;gap:6px;align-items:center"><input class="inp" value="${esc(x.libelle)}" placeholder="${esc(T('fiche.libelle'))}" aria-label="${esc(T('fiche.libelle'))}"><button class="ib" data-fm="${i}" data-d="-1" aria-label="${esc(T('fiche.monter'))}" ${i?'':'disabled'}>↑</button><button class="ib" data-fm="${i}" data-d="1" aria-label="${esc(T('fiche.descendre'))}" ${i<f.length-1?'':'disabled'}>↓</button><button class="ib del" data-fx="${i}" aria-label="${esc(T('supprimer'))}">✕</button></div><textarea class="inp txt" placeholder="${esc(T('fiche.texte'))}" aria-label="${esc(T('fiche.texte'))}" style="margin-top:6px">${esc(x.texte)}</textarea></div>`).join('');
+  document.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{lireF();const i=+b.dataset.fm,j=i+(+b.dataset.d);[f[i],f[j]]=[f[j],f[i]];draw()});
+  document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{lireF();f.splice(+b.dataset.fx,1);draw()})};
+ $('#ov').innerHTML=feuille(T('fiche.titreEdit',{s:s.nom}),`<p class="legend">${esc(T('fiche.aide'))}</p><div id="frs"></div><p><button class="btn alt sm" id="fadd">+ ${esc(T('fiche.rubrique'))}</button></p><div id="fm"></div>`,`<button class="btn" id="ok">${esc(T('enregistrer'))}</button><button class="btn alt" id="no">${esc(T('annuler'))}</button>`);
+ draw();$('#fadd').onclick=()=>{lireF();f.push({libelle:'',texte:''});draw();const l=document.querySelectorAll('[data-fr] input');l[l.length-1].focus()};$('#x').onclick=$('#no').onclick=close;
+ $('#ok').onclick=()=>{lireF();const g=f.map(x=>({libelle:x.libelle.trim(),texte:x.texte.trim()})).filter(x=>x.libelle||x.texte);
+  if(g.some(x=>!x.libelle))return $('#fm').innerHTML=`<div class="msg ko">${esc(T('fiche.errLibelle'))}</div>`;
+  s.fiche=g;if(g.length)ouvertes.add(s.id);const ko=g.flatMap(x=>liens(x.texte)).filter(l=>!l.id);index();store.set();close();
+  if(ko.length)info(T('fiche.titre'),`<p>${esc(T('liens.ko',{l:ko.map(l=>'[['+l.ci+']]').join(', ')}))}</p>`)}}
+function outilsCreation(s){if(!P.creation)return'';return `<button class="btn creer" data-fiche-edit="${esc(s.id)}">${esc(T((s.fiche||[]).length?'fiche.modifier':'fiche.ajouter'))}</button><button class="btn creer" data-creer="l" data-dans="${esc(s.id)}">+ ${esc(T('crea.nouvelleListe'))}</button><button class="btn creer" data-modele="${esc(s.id)}">${esc(T('crea.modeleSous'))}</button><div id="mdm"></div>${s.cree?`<p><button class="btn alt sm del" data-supp="${esc(s.id)}">${esc(T('crea.supprimerSous'))}</button></p>`:''}`}
 
 function vTable(sc,n){const t=n.o,s=n.p,c=n.c;nav('h');bar(t.titre,`${c.nom} › ${s.numero??''} · ${s.nom}`,s.id,s.id);
  const multi=t.colonnes.length>1,prev=s.tables[n.i-1],next=s.tables[n.i+1],al=altOn(t),cr=P.creation;
@@ -492,7 +504,7 @@ function vParam(sc){nav('p');bar(T('nav.param'),T('param.sous',{v:APP,i:ITER}));
   catch(e){msg('#imm',T('import.refuse',{e:e.message||e}),1);return}
   const err=valider(inc);if(err){msg('#imm',T('import.refuse',{e:err}),1);return}
   const r=fusion(inc,m);index();store.set();const ko=liensCasses(inc.dossiers.map(c=>D.dossiers.find(x=>x.id===c.id)||c));
-  $('#imm').innerHTML=`<div class="msg">${esc(T('import.ok',{a:r.add,r:r.rep}))}${ko.length?`<br><b>${esc(TP('liens.nbKo',ko.length))}</b><ul style="margin:4px 0 0;padding-left:18px">${ko.slice(0,12).map(k=>`<li>[[${esc(k.l.ci)}]] — ${esc(k.ou)}</li>`).join('')}${ko.length>12?`<li>${esc(T('liens.etAutres',{n:ko.length-12}))}</li>`:''}</ul>`:''}</div>`};
+  $('#imm').innerHTML=`<div class="msg">${esc(T('import.ok',{a:r.add,r:r.rep}))}${r.titre?' '+esc(TP('import.parTitre',r.titre)):''}${r.avert.length?`<br>${r.avert.map(esc).join('<br>')}`:''}${ko.length?`<br><b>${esc(TP('liens.nbKo',ko.length))}</b><ul style="margin:4px 0 0;padding-left:18px">${ko.slice(0,12).map(k=>`<li>[[${esc(k.l.ci)}]] — ${esc(k.ou)}</li>`).join('')}${ko.length>12?`<li>${esc(T('liens.etAutres',{n:ko.length-12}))}</li>`:''}</ul>`:''}</div>`};
  $('#pAlt').onchange=e=>{P.alt=e.target.checked;saveP()};$('#pFiche').onchange=e=>{P.fiche=e.target.checked;saveP()};$('#pSombre').onchange=e=>{P.sombre=e.target.checked;saveP();theme()};
  const barre=x=>{P.barre=x;saveP();theme();document.querySelectorAll('#pBar button').forEach(b=>b.setAttribute('aria-pressed',!!x&&b.dataset.c.toLowerCase()===x.toLowerCase()));if(x)$('#pBarC').value=x};
  document.querySelectorAll('#pBar button').forEach(b=>b.onclick=()=>barre(b.dataset.c));$('#pBarC').oninput=e=>barre(e.target.value);$('#pBar0').onclick=()=>{barre(null);$('#pBarC').value='#2E6B5E'};
@@ -519,10 +531,14 @@ function modele(sid){const n=idx[sid],s=n.o,c=n.p;return loadXL().then(X=>{const
  const f=nomFeuille(`${cn}.${s.numero??''} ${s.nom}`,new Set([FA,FD]));
  const dos=[T('xl.entetes'),[T('xl.typeDossier'),c.id,'',String(cn),c.nom,c.nomOriginal||'',c.pages||'',c.couleur||'',''],[T('xl.typeSous'),s.id,c.id,String(s.numero??''),s.nom,s.nomOriginal||'',s.pages||'',s.couleur||'',f]];
  const wd=X.utils.aoa_to_sheet(dos);wd['!cols']=[12,26,18,5,30,26,9,10,30,40].map(w=>({wch:w}));X.utils.book_append_sheet(wb,wd,FD);
- const NO=T('xl.NOTE'),a=[[T('xl.titreSous',{n:s.numero??'',s:s.nom,c:c.nom})],[NO,T('xl.note1')],[NO,T('xl.note2')]];
- if((s.fiche||[]).length){a.push([NO,T('xl.noteFiche')]);for(const x of s.fiche)a.push([T('xl.FICHE'),x.libelle,x.texte])}else a.push([NO,T('xl.noteSansFiche')]);
- a.push([],[T('xl.TABLE'),T('xl.exTitre'),'1','',T('xl.modeColonnes'),'',''],[T('xl.NUM'),T('nl.colN',{n:1}),T('nl.colN',{n:2})]);
- for(let i=1;i<=6;i++)a.push([String(i),T('xl.exRes',{n:i}),T('xl.exDet',{n:i})]);
+ const NO=T('xl.NOTE'),a=[[T('xl.titreSous',{n:s.numero??'',s:s.nom,c:c.nom})],[NO,T('xl.note1')],[NO,T('xl.note2')],[]];
+ // Fiche : celle du sous-dossier si elle existe, sinon des exemples.
+ if((s.fiche||[]).length){a.push([NO,T('xl.noteFiche')]);for(const x of s.fiche)a.push([T('xl.FICHE'),x.libelle,x.texte])}
+ else{a.push([NO,T('xl.noteFicheEx')]);for(const [l,x] of T('xl.modeleFiche'))a.push([T('xl.FICHE'),l,x])}
+ // Listes d'exemple : chacune illustre une possibilité (colonnes B à G de la ligne TABLE décrites par la ligne NOTE qui précède).
+ for(const e of T('xl.modeleListes')){a.push([],[NO,e.note],[NO,...T('xl.noteColonnes')]);
+  a.push([T('xl.TABLE'),e.titre,String(e.des||1),e.desAlt?String(e.desAlt):'',T(e.mode==='colonnes'?'xl.modeColonnes':'xl.modeLigne'),e.page?String(e.page):'','']);
+  a.push([T('xl.NUM'),...(e.desAlt?[T('xl.NUMalt')]:[]),...e.colonnes]);for(const l of e.lignes)a.push(l.map(String))}
  const ws=X.utils.aoa_to_sheet(a);ws['!cols']=[{wch:8},{wch:40},{wch:34},{wch:30},{wch:28},{wch:26},{wch:26},{wch:22}];X.utils.book_append_sheet(wb,ws,f);
  return saveFile(`tables-aleatoires_ajout_${s.id}.xlsx`,X.write(wb,{bookType:'xlsx',type:'array'}))})}
 function formCreer(type,cid){if(type==='l')return formListe(cid);const c=cid?idx[cid].o:null;const fr=type==='c'?D.dossiers:c.sousDossiers;
@@ -591,9 +607,10 @@ function lireXL(X,wb){const fd=[...KW('xl.feuilleDossiers')].map(k=>wb.SheetName
   if(fe){if(!wb.Sheets[fe])throw new Error(T('xl.errFeuille',{f:fe}));s.tables=lireFeuille(X,wb.Sheets[fe],s,fe)}}
  return out}
 function lireFeuille(X,ws,s,f){return lireLignes(X.utils.sheet_to_json(ws,{header:1,raw:false,defval:''}),s,f)}
-function lireLignes(rows,s,f){const T_=[],KT=KW('xl.TABLE'),KF=KW('xl.FICHE'),KN=KW('xl.NUM');let t=null,alt=false;s.fiche=[];
+function lireLignes(rows,s,f){const T_=[],KT=KW('xl.TABLE'),KF=KW('xl.FICHE'),KN=KW('xl.NUM'),KC=KW('xl.NOTE');let t=null,alt=false;s.fiche=[];
  const n1=v=>{const m=/^(\d+)(?:\s*d\s*\d+)?$/i.exec(String(v).trim());return m?+m[1]:null};
  for(const r of rows){const a=String(r[0]??'').trim(),A=a.toUpperCase();
+  if(KC.has(A))continue;
   if(KF.has(A)){if(String(r[1]??'').trim())s.fiche.push({libelle:String(r[1]).trim(),texte:String(r[2]??'').trim()});continue}
   if(KT.has(A)){t={id:String(r[6]||'').trim(),titre:String(r[1]??'').trim(),des:n1(r[2]??'')||1,mode:/^col/i.test(r[4]??'')?'colonnes':'ligne',colonnes:[],entrees:[]};
    const d2=String(r[3]??'').trim();alt=!!d2;if(d2&&n1(d2)>1)t.desAlt=n1(d2);if(+r[5])t.page=+r[5];T_.push(t);continue}
@@ -602,7 +619,8 @@ function lireLignes(rows,s,f){const T_=[],KT=KW('xl.TABLE'),KF=KW('xl.FICHE'),KN
   const p=lirePlage(a);if(!p)throw new Error(T('xl.errNum',{f,t:t.titre,a}));
   const e={min:p[0],max:p[1]};let i=1;if(alt){const v=String(r[1]??'').trim();if(v)e.alt=v;i=2}
   e.valeurs=t.colonnes.map((_,k)=>String(r[i+k]??'').trim());t.entrees.push(e)}
- const ids=new Set(s.tables.map(x=>x.id));T_.forEach((t,i)=>{if(!t.id){let n=T_.length+i+1;while(idx[`${s.id}-t${n}`]||ids.has(`${s.id}-t${n}`)||T_.some(x=>x.id===`${s.id}-t${n}`))n++;t.id=`${s.id}-t${n}`}});return T_}
+ // Colonne G vide : identifiant provisoire, marqué _auto ; à la fusion, la liste est alors reconnue par son titre.
+ const ids=new Set(s.tables.map(x=>x.id));T_.forEach((t,i)=>{if(!t.id){t._auto=true;let n=T_.length+i+1;while(idx[`${s.id}-t${n}`]||ids.has(`${s.id}-t${n}`)||T_.some(x=>x.id===`${s.id}-t${n}`))n++;t.id=`${s.id}-t${n}`}});return T_}
 
 // Accepte le schéma 2 (des = nombre de dés) et l'ancien schéma 1 (de : « 2d6 », deAlt) pour rester compatible avec les exports existants.
 function migrer(t){if(t.de!=null&&t.des==null){const m=/^(\d+)\s*d/i.exec(t.de);t.des=m?+m[1]:1}delete t.de;
@@ -614,19 +632,36 @@ function valider(x){if(!x||x.format!=='tables-aleatoires'||!Array.isArray(x.doss
    for(const t of s.tables){migrer(t);if(!Array.isArray(t.entrees)||!t.entrees.length||!Array.isArray(t.colonnes)||!t.colonnes.length)return T('val.table',{t:t.titre||t.id});
     for(const e of t.entrees){if(!Number.isInteger(+e.min)||!Number.isInteger(+e.max)||+e.max<+e.min)return T('val.num',{t:t.titre});e.min=+e.min;e.max=+e.max;if(!Array.isArray(e.valeurs))e.valeurs=[]}
     const k=couverture(t)||couverture(t,true);if(k)return k}}}return null}
-function fusion(inc,m){let add=0,rep=0;
- if(m==='tout'){D={...D,dossiers:inc.dossiers};add=inc.dossiers.reduce((a,c)=>a+nT(c),0);last={};pile=[];return{add,rep}}
- for(const c of inc.dossiers){const tc=D.dossiers.find(x=>x.id===c.id);if(!tc){D.dossiers.push(c);add+=nT(c);continue}
-  tc.nom=c.nom||tc.nom;if(c.couleur!==undefined)tc.couleur=c.couleur;
-  for(const s of c.sousDossiers){const ts=tc.sousDossiers.find(x=>x.id===s.id);if(!ts){tc.sousDossiers.push(s);add+=s.tables.length;continue}
-   ts.nom=s.nom||ts.nom;if(s.couleur!==undefined)ts.couleur=s.couleur;if(Array.isArray(s.fiche)&&s.fiche.length)ts.fiche=s.fiche;if(s.numero!==undefined)ts.numero=s.numero;if(Array.isArray(s.liens))ts.liens=s.liens;
-   for(const t of s.tables){const i=ts.tables.findIndex(x=>x.id===t.id);if(i>=0){ts.tables[i]=t;rep++;delete last[t.id]}else{ts.tables.push(t);add++}}}
+/* Fusion : rien n'est dupliqué.
+   - Liste : reconnue par son identifiant (colonne G) où qu'elle soit rangée ; sans identifiant, par son titre dans le
+     sous-dossier visé. Reconnue → remplacée sur place (son identifiant et ses liens sont conservés) ; sinon ajoutée.
+   - Dossier / sous-dossier : reconnu par identifiant (n'importe où pour un sous-dossier), sinon par son nom.
+   - Un même identifiant présent deux fois dans le fichier : la seconde liste reçoit un nouvel identifiant. */
+function fusion(inc,m){let add=0,rep=0,titre=0;const avert=[];
+ if(m==='tout'){inc.dossiers.forEach(c=>c.sousDossiers.forEach(s=>s.tables.forEach(t=>delete t._auto)));D={...D,dossiers:inc.dossiers};add=inc.dossiers.reduce((a,c)=>a+nT(c),0);last={};pile=[];return{add,rep,titre,avert}}
+ const meme=(a,b)=>sans(String(a||'')).trim()===sans(String(b||'')).trim();
+ const ou=new Map(),sous=new Map(),vus=new Set(),pris=new Set();
+ for(const c of D.dossiers)for(const x of c.sousDossiers){sous.set(x.id,x);for(const t of x.tables)ou.set(t.id,x)}
+ const libre=b=>{let id=b,k=2;while(ou.has(id)||vus.has(id))id=b+'-'+k++;return id};
+ for(const c of inc.dossiers){let tc=D.dossiers.find(x=>x.id===c.id)||D.dossiers.find(x=>meme(x.nom,c.nom));
+  if(!tc){tc={...c,sousDossiers:[]};D.dossiers.push(tc)}else{tc.nom=c.nom||tc.nom;if(c.couleur)tc.couleur=c.couleur;if(c.numero!==undefined)tc.numero=c.numero}
+  for(const s of c.sousDossiers){let ts=sous.get(s.id)||tc.sousDossiers.find(x=>meme(x.nom,s.nom));
+   if(!ts){ts={...s,tables:[]};tc.sousDossiers.push(ts);sous.set(ts.id,ts)}
+   else{ts.nom=s.nom||ts.nom;if(s.couleur)ts.couleur=s.couleur;if(Array.isArray(s.fiche)&&s.fiche.length)ts.fiche=s.fiche;if(s.numero!==undefined&&ts.numero!==s.numero&&tc.sousDossiers.includes(ts))ts.numero=s.numero;if(Array.isArray(s.liens))ts.liens=s.liens}
+   for(const t of s.tables){const auto=!!t._auto;delete t._auto;
+    if(!auto&&vus.has(t.id)){avert.push(T('import.idDouble',{t:t.titre,id:t.id}));t.id=libre(t.id)}
+    let lieu=!auto?ou.get(t.id):null,ancien=lieu&&lieu.tables.find(x=>x.id===t.id);
+    if(!ancien){ancien=ts.tables.find(x=>!pris.has(x)&&meme(x.titre,t.titre));if(ancien){lieu=ts;titre++}}
+    if(ancien){t.id=ancien.id;lieu.tables[lieu.tables.indexOf(ancien)]=t;pris.add(t);rep++;delete last[t.id]}
+    else{if(auto||ou.has(t.id))t.id=libre(auto?ts.id+'-'+slug(t.titre):t.id);ts.tables.push(t);ou.set(t.id,ts);pris.add(t);add++}
+    vus.add(t.id)}}
   tc.sousDossiers.sort((a,b)=>(a.numero??99)-(b.numero??99))}
- return{add,rep}}
+ return{add,rep,titre,avert}}
 
 document.addEventListener('click',e=>{const h=e.target.closest('.aide a[href^="#"]');if(h){e.preventDefault();const c=document.getElementById(decodeURIComponent(h.getAttribute('href').slice(1)));if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}
- const a=e.target.closest('[data-ko],[data-ref],[data-edit],[data-roll],[data-open],[data-mode],[data-entry],[data-go],[data-creer],[data-del],[data-supp],[data-modele],[data-liste],[data-ligne],[data-delier]');if(!a||!D)return;
+ const a=e.target.closest('[data-ko],[data-ref],[data-edit],[data-roll],[data-open],[data-mode],[data-entry],[data-go],[data-creer],[data-del],[data-supp],[data-modele],[data-liste],[data-ligne],[data-delier],[data-fiche-edit]');if(!a||!D)return;
  if(a.dataset.ko!==undefined){e.preventDefault();e.stopPropagation();return info(T('lien.introuvable'),`<p>${md(T('lien.introuvableTxt',{l:'[['+a.dataset.ko+']]'}))}</p><p class="legend">${esc(T('lien.introuvableAide'))}</p>`)}
+ if(a.dataset.ficheEdit)return editFiche(a.dataset.ficheEdit);
  if(a.dataset.delier){e.stopPropagation();const [sid,tid]=a.dataset.delier.split('|'),x=idx[sid].o;x.liens=(x.liens||[]).filter(i=>i!==tid);index();store.set();render();return}
  if(a.dataset.creer)return formCreer(a.dataset.creer,a.dataset.dans);
  if(a.dataset.del){e.stopPropagation();return supprimerTable(a.dataset.del)}

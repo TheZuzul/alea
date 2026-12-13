@@ -137,6 +137,8 @@ body.aide{margin:0 auto;max-width:760px;padding:24px 18px 48px;background:#fff;c
 <p>On a list's page, <b>+ Add a line</b> below the lines. Type the text of each column and the <b>values covered</b> (weight). The line takes the number right after the range: the range and distribution are recalculated, and the preview tells you before you add it. If the list has an alternative roll, give its value too (suggested automatically).</p>
 <h3>Edit or delete a line</h3>
 <p>The pencil to the right of a line opens its text, weight and alternative value. Changing the weight or deleting the line shifts the numbers of the following lines: the range stays continuous, with no gaps.</p>
+<h3>Edit the notes</h3>
+<p>At the bottom of a subfolder, <b>✎ Edit notes</b> (or <b>+ Add notes</b>): each section has a label and a text (formatting and links allowed). Add, reorder (↑ ↓) or delete (✕) sections; an empty section is removed when saving.</p>
 <h3>Edit the list</h3>
 <p><b>✎ Edit list</b> button: title, column names (and adding a column), first number (shifts the whole list), distribution of the roll and of the alternative roll. <b>Delete list</b> is also in this form, and below each list in the subfolder.</p>
 
@@ -154,7 +156,7 @@ body.aide{margin:0 auto;max-width:760px;padding:24px 18px 48px;background:#fff;c
 <h3>Export</h3>
 <p><b>Settings › Export tables</b>: everything, a folder or a subfolder; Excel (default), CSV or JSON. The file goes to Downloads.</p>
 <h3>The template for adding lists</h3>
-<p>In Create mode, <b>Download the Excel template</b> (in a subfolder or in Settings) gives a workbook pre-filled for that subfolder, with an example list to replace.</p>
+<p>In Create mode, <b>Download the Excel template</b> (in a subfolder or in Settings) gives a workbook pre-filled for that subfolder, with its notes (or example notes) and five example lists, one per feature: simple list and link, weighted lines and formatting, several columns rolled on their own, bell curve (2d6), alternative roll with reference page and two columns rolled together. A COMMENT row above each TABLE row recalls what columns B to G hold. Edit these examples or delete those you don't need.</p>
 <h3>Workbook layout</h3>
 <table>
  <tr><th>Tab</th><th>Content</th></tr>
@@ -165,7 +167,7 @@ body.aide{margin:0 auto;max-width:760px;padding:24px 18px 48px;background:#fff;c
 <p>In a subfolder's tab, column A:</p>
 <table>
  <tr><th>Row</th><th>Columns</th></tr>
- <tr><td><code>COMMENT</code></td><td>Ignored comment, only before the first TABLE row.</td></tr>
+ <tr><td><code>COMMENT</code></td><td>Comment, ignored on import wherever it is.</td></tr>
  <tr><td><code>NOTES</code></td><td>B: label · C: text. Replaces all of the subfolder's notes if there is at least one.</td></tr>
  <tr><td><code>TABLE</code></td><td>B: title · C: dice added (1 = flat; otherwise real dice, see <a href="#a-lancer">Rolling</a>; the old “2d6” notation is accepted) · D: alternative roll dice (empty = no alternative roll) · E: <code>line</code> or <code>columns</code> · F: page (optional) · G: identifier (empty for a new list).</td></tr>
  <tr><td><code>No.</code></td><td>Headers: the name of each column. With an alternative roll: B = “No. alt.”, columns from C.</td></tr>
@@ -183,10 +185,17 @@ No.,Weather
 <h3>Import</h3>
 <p><b>Settings › Import tables</b>, Excel, CSV or JSON file:</p>
 <ul>
- <li><b>Merge</b>: lists with the same identifier are replaced, new ones added, names and colours updated.</li>
+ <li><b>Merge</b>: matched lists are replaced, others added; names and colours updated. Nothing is duplicated (see below).</li>
  <li><b>Replace everything</b>: the imported data replaces everything.</li>
 </ul>
-<p>To fix existing lists, export them (the export holds the identifiers), edit, and import again with Merge. A template imported several times creates duplicate lists, because its lists have no identifier.</p>
+<h3>Column G (identifier) and merging</h3>
+<p>Each list has an identifier (e.g. <code>utilitaires-hasard-oui-non</code>), written in column G by an export. It is used for three things: finding the list to replace when merging, even if you renamed or moved it; keeping <code>[[identifier]]</code> links and linked lists working; keeping navigation addresses. <b>Do not change it</b> in an export.</p>
+<p>It is optional for a new list: leave column G empty. On import, a list is matched:</p>
+<ol>
+ <li>by its <b>identifier</b>, wherever it is stored in the app;</li>
+ <li>otherwise, by its <b>title</b> (case and accents ignored) in the target subfolder.</li>
+</ol>
+<p>When matched, it is replaced in place, keeping its identifier; otherwise it is added. Importing the same file twice therefore creates no duplicates. Folders and subfolders are matched the same way, by identifier then by name. If the same identifier appears twice in the file, the second does not take it: it is matched by its title, or added, with a message. To have two lists with the same title in a subfolder without identifiers, give them different titles.</p>
 
 <h2 id="a-json">9. JSON format</h2>
 <pre>{ "format": "tables-aleatoires", "schema": 2, "version": "0.1.0",
