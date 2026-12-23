@@ -3,7 +3,7 @@
  "code": "fr",
  "nom": "Français",
  "pluriel": "n>1",
- "version": "0.3.0",
+ "version": "0.4.0",
  "textes": {
   "app.nom": "Tables aléatoires",
   "nav.tables": "Tables aléatoires",
@@ -62,7 +62,6 @@
   "liste.suiv": "Liste suivante",
   "liste.supprimer": "Supprimer la liste",
   "liste.supprimerAria": "Supprimer la liste {t}",
-  "liste.supprimerTxt": "La liste <b>« {t} »</b> ({p}, {n}) sera retirée du sous-dossier « {s} ». Pour la retrouver : réimporter un export qui la contient, ou « Réinitialiser les données » s'il s'agit d'un exemple.",
   "liste.colonnes": "Colonnes",
   "liste.ajouterColonne": "Ajouter une colonne",
   "liste.premierAide": "Plage actuelle : {p}. Changer le premier numéro décale toute la liste.",
@@ -131,8 +130,6 @@
   "crea.errNom": "Donnez un nom.",
   "crea.supprimerDossier": "Supprimer ce dossier",
   "crea.supprimerSous": "Supprimer ce sous-dossier",
-  "crea.supprimerTxt": "<b>« {n} »</b>{l} sera supprimé. Seuls les éléments créés dans l'application peuvent l'être.",
-  "crea.etListes": " et ses {l}",
   "crea.modeleSous": "Télécharger le modèle Excel pour ajouter des listes",
   "crea.modeleTitre": "Modèle Excel : ajouter des listes au sous-dossier",
   "crea.modeleBouton": "Télécharger le modèle",
@@ -525,6 +522,22 @@
      ]
     ]
    }
-  ]
+  ],
+  "suppr.listeTxt": "La liste <b>« {t} »</b> ({p}, {n}) sera supprimée du sous-dossier « {s} ».",
+  "suppr.lieeAilleurs.1": "Elle disparaîtra aussi de {n} autre sous-dossier où elle est liée.",
+  "suppr.lieeAilleurs.n": "Elle disparaîtra aussi des {n} autres sous-dossiers où elle est liée.",
+  "suppr.sousTxt": "Le sous-dossier <b>« {n} »</b> sera supprimé avec tout son contenu : {c}.",
+  "suppr.dossierTxt": "Le dossier <b>« {n} »</b> sera supprimé avec tout son contenu : {c}.",
+  "suppr.fiches.1": "{n} fiche",
+  "suppr.fiches.n": "{n} fiches",
+  "suppr.lieesGardees.1": "{n} liste liée depuis un autre sous-dossier n'est pas supprimée : elle reste à sa place d'origine.",
+  "suppr.lieesGardees.n": "{n} listes liées depuis d'autres sous-dossiers ne sont pas supprimées : elles restent à leur place d'origine.",
+  "suppr.annulable": "Vous pourrez annuler juste après.",
+  "suppr.fait": "Supprimé",
+  "suppr.listeOk": "Liste « {t} » supprimée.",
+  "suppr.sousOk": "Sous-dossier « {n} » supprimé ({c}).",
+  "suppr.dossierOk": "Dossier « {n} » supprimé ({c}).",
+  "suppr.annuler": "Annuler la suppression",
+  "suppr.annulerAide": "Possible tant que cette fenêtre est ouverte. Ensuite : réimporter un export, ou « Réinitialiser les données » pour retrouver les listes d'exemple."
  }
 }

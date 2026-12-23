@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 0.4.0 — itération 4 — 2026-12-23
+- **Suppression** en mode Création de toute liste, tout sous-dossier ou tout dossier, y compris les exemples et les données importées (auparavant seuls les dossiers et sous-dossiers créés dans l'appli pouvaient l'être). Bouton « Supprimer ce dossier » ajouté en bas d'un dossier.
+- Confirmation détaillée (sous-dossiers, listes, fiches, liens concernés), puis **annulation possible** juste après (« ↶ Annuler la suppression »).
+- Une liste supprimée disparaît aussi des sous-dossiers où elle était liée ; les listes liées dans un sous-dossier supprimé mais rangées ailleurs sont conservées. Retours de navigation vers un élément supprimé effacés.
+- Documentation FR/EN : rubrique « Supprimer ».
+- Construction GitHub : actions mises à jour (checkout v6, setup-python v6, setup-java v5, upload-artifact v6), fin des avertissements Node 20.
+
 ## 0.3.0 — itération 3 — 2026-12-13
 - **Fusion sans doublons** : une liste est reconnue par son identifiant (colonne G) où qu'elle soit rangée, sinon par son titre dans le sous-dossier visé ; elle est alors remplacée sur place en gardant son identifiant. Dossiers et sous-dossiers reconnus par identifiant puis par nom. Identifiant présent deux fois dans un fichier : signalé, la seconde liste ne le reprend pas. Corrige deux doublons : modèle Excel importé plusieurs fois, ancien export réimporté après déplacement d'une liste. La couleur n'est plus effacée par une cellule vide.
 - **Colonne G** conservée (identifiant : fusion, liens `[[identifiant]]`, listes liées, adresses) mais facultative pour une nouvelle liste.

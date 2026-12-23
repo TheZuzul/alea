@@ -22,16 +22,16 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
       - name: Page de l'appli (hors ligne, tout inclus)
         run: python3 outils/build_local.py
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -62,7 +62,7 @@ jobs:
           rm -f signature.properties cle/alea.jks
           echo "VERSION=$V" >> "$GITHUB_ENV"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Alea-${{ env.VERSION }}-apk
           path: distribution/android/sortie/*.apk

@@ -3,7 +3,7 @@
  "code": "en",
  "nom": "English",
  "pluriel": "n!=1",
- "version": "0.3.0",
+ "version": "0.4.0",
  "textes": {
   "app.nom": "Random Tables",
   "nav.tables": "Random tables",
@@ -62,7 +62,6 @@
   "liste.suiv": "Next list",
   "liste.supprimer": "Delete list",
   "liste.supprimerAria": "Delete list {t}",
-  "liste.supprimerTxt": "The list <b>“{t}”</b> ({p}, {n}) will be removed from the subfolder “{s}”. To get it back: import an export that contains it, or “Reset data” if it is an example.",
   "liste.colonnes": "Columns",
   "liste.ajouterColonne": "Add a column",
   "liste.premierAide": "Current range: {p}. Changing the first number shifts the whole list.",
@@ -131,8 +130,6 @@
   "crea.errNom": "Give it a name.",
   "crea.supprimerDossier": "Delete this folder",
   "crea.supprimerSous": "Delete this subfolder",
-  "crea.supprimerTxt": "<b>“{n}”</b>{l} will be deleted. Only items created in the app can be deleted.",
-  "crea.etListes": " and its {l}",
   "crea.modeleSous": "Download the Excel template to add lists",
   "crea.modeleTitre": "Excel template: add lists to the subfolder",
   "crea.modeleBouton": "Download template",
@@ -525,6 +522,22 @@
      ]
     ]
    }
-  ]
+  ],
+  "suppr.listeTxt": "The list <b>“{t}”</b> ({p}, {n}) will be deleted from the subfolder “{s}”.",
+  "suppr.lieeAilleurs.1": "It will also disappear from {n} other subfolder where it is linked.",
+  "suppr.lieeAilleurs.n": "It will also disappear from the {n} other subfolders where it is linked.",
+  "suppr.sousTxt": "The subfolder <b>“{n}”</b> will be deleted with everything in it: {c}.",
+  "suppr.dossierTxt": "The folder <b>“{n}”</b> will be deleted with everything in it: {c}.",
+  "suppr.fiches.1": "{n} set of notes",
+  "suppr.fiches.n": "{n} sets of notes",
+  "suppr.lieesGardees.1": "{n} list linked from another subfolder is not deleted: it stays where it is stored.",
+  "suppr.lieesGardees.n": "{n} lists linked from other subfolders are not deleted: they stay where they are stored.",
+  "suppr.annulable": "You can undo right afterwards.",
+  "suppr.fait": "Deleted",
+  "suppr.listeOk": "List “{t}” deleted.",
+  "suppr.sousOk": "Subfolder “{n}” deleted ({c}).",
+  "suppr.dossierOk": "Folder “{n}” deleted ({c}).",
+  "suppr.annuler": "Undo",
+  "suppr.annulerAide": "Possible while this window is open. Afterwards: import an export again, or “Reset data” to get the example lists back."
  }
 }

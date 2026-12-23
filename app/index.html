@@ -170,7 +170,7 @@ h3.p{font-weight:900;font-size:calc(18px*var(--fz));margin:18px 0 4px;border-top
 
 <script>
 {
-const KEY='ta-donnees-v1',PKEY='ta-prefs-v1',LKEY='ta-langues-perso-v1',APP='0.3.0',ITER=3,SCHEMA=2;
+const KEY='ta-donnees-v1',PKEY='ta-prefs-v1',LKEY='ta-langues-perso-v1',APP='0.4.0',ITER=4,SCHEMA=2;
 const SW=['#2E6B5E','#2F6B45','#6E8B3D','#2E8C8A','#3E6FA8','#5A5FA8','#7A5C99','#A23B3B','#B5563E','#C4622D','#C08A2E','#D1A93A','#3F3A4A','#5B6470','#7D6A5A'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -300,7 +300,7 @@ function row(id,nom,info,coul,num){return `<div class="row" data-open="${esc(id)
 const refTxt=o=>[o.nomOriginal,o.pages&&T('ref.page',{p:o.pages})].filter(Boolean).join(' · ');
 
 function vChap(sc,c){nav('h');bar(c.nom,refTxt(c)||TP('n.sous',c.sousDossiers.length),'');
- sc.innerHTML=`<div class="pad">${c.sousDossiers.map(s=>row(s.id,s.nom,[listes(s).length?TP('n.listes',listes(s).length):T('liste.aucune'),s.pages&&T('ref.page',{p:s.pages})].filter(Boolean).join(' · '),col(s,c),s.numero??'')).join('')}${c.sousDossiers.length?'':`<div class="empty-box"><b>${esc(T('dossier.vide'))}</b>${esc(T(P.creation?'dossier.videTxt':'dossier.videTxtOff'))}</div>`}${P.creation?`<button class="btn creer" data-creer="s" data-dans="${esc(c.id)}">+ ${esc(T('crea.nouveauSous'))}</button>`:''}</div>`}
+ sc.innerHTML=`<div class="pad">${c.sousDossiers.map(s=>row(s.id,s.nom,[listes(s).length?TP('n.listes',listes(s).length):T('liste.aucune'),s.pages&&T('ref.page',{p:s.pages})].filter(Boolean).join(' · '),col(s,c),s.numero??'')).join('')}${c.sousDossiers.length?'':`<div class="empty-box"><b>${esc(T('dossier.vide'))}</b>${esc(T(P.creation?'dossier.videTxt':'dossier.videTxtOff'))}</div>`}${P.creation?`<button class="btn creer" data-creer="s" data-dans="${esc(c.id)}">+ ${esc(T('crea.nouveauSous'))}</button><p><button class="btn alt sm del" data-supp="${esc(c.id)}">${esc(T('crea.supprimerDossier'))}</button></p>`:''}</div>`}
 
 function ficheHTML(s){const f=s.fiche||[];if(!P.fiche||!f.length)return'';
  const res=f.slice(0,3).map(x=>x.libelle).join(' · ')+(f.length>3?' …':'');
@@ -320,7 +320,7 @@ function editFiche(sid){const s=idx[sid].o;let f=(s.fiche||[]).map(x=>({...x}));
   if(g.some(x=>!x.libelle))return $('#fm').innerHTML=`<div class="msg ko">${esc(T('fiche.errLibelle'))}</div>`;
   s.fiche=g;if(g.length)ouvertes.add(s.id);const ko=g.flatMap(x=>liens(x.texte)).filter(l=>!l.id);index();store.set();close();
   if(ko.length)info(T('fiche.titre'),`<p>${esc(T('liens.ko',{l:ko.map(l=>'[['+l.ci+']]').join(', ')}))}</p>`)}}
-function outilsCreation(s){if(!P.creation)return'';return `<button class="btn creer" data-fiche-edit="${esc(s.id)}">${esc(T((s.fiche||[]).length?'fiche.modifier':'fiche.ajouter'))}</button><button class="btn creer" data-creer="l" data-dans="${esc(s.id)}">+ ${esc(T('crea.nouvelleListe'))}</button><button class="btn creer" data-modele="${esc(s.id)}">${esc(T('crea.modeleSous'))}</button><div id="mdm"></div>${s.cree?`<p><button class="btn alt sm del" data-supp="${esc(s.id)}">${esc(T('crea.supprimerSous'))}</button></p>`:''}`}
+function outilsCreation(s){if(!P.creation)return'';return `<button class="btn creer" data-fiche-edit="${esc(s.id)}">${esc(T((s.fiche||[]).length?'fiche.modifier':'fiche.ajouter'))}</button><button class="btn creer" data-creer="l" data-dans="${esc(s.id)}">+ ${esc(T('crea.nouvelleListe'))}</button><button class="btn creer" data-modele="${esc(s.id)}">${esc(T('crea.modeleSous'))}</button><div id="mdm"></div><p><button class="btn alt sm del" data-supp="${esc(s.id)}">${esc(T('crea.supprimerSous'))}</button></p>`}
 
 function vTable(sc,n){const t=n.o,s=n.p,c=n.c;nav('h');bar(t.titre,`${c.nom} › ${s.numero??''} · ${s.nom}`,s.id,s.id);
  const multi=t.colonnes.length>1,prev=s.tables[n.i-1],next=s.tables[n.i+1],al=altOn(t),cr=P.creation;
@@ -349,7 +349,7 @@ function close(){$('#ov').innerHTML='';render()}
 const feuille=(titre,corps,pied)=>`<div class="sheet" role="dialog" aria-label="${esc(titre)}"><div class="sh"><b>${esc(titre)}</b><button class="ib" id="x" aria-label="${esc(T('fermer'))}">✕</button></div><div class="sb2">${corps}</div><div class="ft">${pied}</div></div>`;
 
 function editFolder(id){const n=idx[id],o=n.o;let c=o.couleur||col(o,n.p);
- $('#ov').innerHTML=feuille(T('perso.titre'),`<label class="f" for="nm">${esc(T(n.k==='c'?'perso.nomDossier':'perso.nomSous'))}</label><input class="inp" id="nm" value="${esc(o.nom)}">${o.nomOriginal?`<p class="legend">${esc(T('perso.original',{n:o.nomOriginal}))}</p>`:''}<label class="f">${esc(T('perso.couleur'))}</label><div class="sw" id="sw">${SW.map(x=>`<button style="background:${x}" data-c="${x}" aria-label="${x}" aria-pressed="${x.toLowerCase()===String(c).toLowerCase()}"></button>`).join('')}</div><label class="f" for="cc">${esc(T('perso.couleurLibre'))}</label><input type="color" id="cc" value="${esc(c)}" style="width:64px;height:44px;border:0;background:none">${n.k==='s'?`<p class="legend"><button class="btn alt sm" id="inh">${esc(T('perso.heriter'))}</button></p>`:''}${P.creation?`<h3 class="p">${esc(T('perso.deplacer'))}</h3>${n.k==='s'?`<label class="f" for="mvd">${esc(T('perso.dossierDest'))}</label><select class="inp" id="mvd">${D.dossiers.map(x=>`<option value="${esc(x.id)}" ${x===n.p?'selected':''}>${esc((x.numero??'')+' · '+x.nom)}</option>`).join('')}</select>`:''}<label class="f" for="mvp">${esc(T('perso.position'))}</label><select class="inp" id="mvp"></select><p class="legend">${esc(T('perso.deplacerAide'))}</p>`:''}${P.creation&&o.cree?`<p><button class="btn alt sm del" data-supp="${esc(id)}">${esc(T(n.k==='c'?'crea.supprimerDossier':'crea.supprimerSous'))}</button></p>`:''}`,`<button class="btn" id="ok">${esc(T('enregistrer'))}</button><button class="btn alt" id="no">${esc(T('annuler'))}</button>`);
+ $('#ov').innerHTML=feuille(T('perso.titre'),`<label class="f" for="nm">${esc(T(n.k==='c'?'perso.nomDossier':'perso.nomSous'))}</label><input class="inp" id="nm" value="${esc(o.nom)}">${o.nomOriginal?`<p class="legend">${esc(T('perso.original',{n:o.nomOriginal}))}</p>`:''}<label class="f">${esc(T('perso.couleur'))}</label><div class="sw" id="sw">${SW.map(x=>`<button style="background:${x}" data-c="${x}" aria-label="${x}" aria-pressed="${x.toLowerCase()===String(c).toLowerCase()}"></button>`).join('')}</div><label class="f" for="cc">${esc(T('perso.couleurLibre'))}</label><input type="color" id="cc" value="${esc(c)}" style="width:64px;height:44px;border:0;background:none">${n.k==='s'?`<p class="legend"><button class="btn alt sm" id="inh">${esc(T('perso.heriter'))}</button></p>`:''}${P.creation?`<h3 class="p">${esc(T('perso.deplacer'))}</h3>${n.k==='s'?`<label class="f" for="mvd">${esc(T('perso.dossierDest'))}</label><select class="inp" id="mvd">${D.dossiers.map(x=>`<option value="${esc(x.id)}" ${x===n.p?'selected':''}>${esc((x.numero??'')+' · '+x.nom)}</option>`).join('')}</select>`:''}<label class="f" for="mvp">${esc(T('perso.position'))}</label><select class="inp" id="mvp"></select><p class="legend">${esc(T('perso.deplacerAide'))}</p>`:''}${P.creation?`<p><button class="btn alt sm del" data-supp="${esc(id)}">${esc(T(n.k==='c'?'crea.supprimerDossier':'crea.supprimerSous'))}</button></p>`:''}`,`<button class="btn" id="ok">${esc(T('enregistrer'))}</button><button class="btn alt" id="no">${esc(T('annuler'))}</button>`);
  const pick=x=>{c=x;$('#cc').value=x;document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===x))};
  document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>pick(b.dataset.c));$('#cc').oninput=e=>pick(e.target.value);
  if($('#inh'))$('#inh').onclick=()=>{c=null;document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',false))};
@@ -554,10 +554,23 @@ function formCreer(type,cid){if(type==='l')return formListe(cid);const c=cid?idx
   else{id=nouvelId(c.id+'-'+slug(nom));c.sousDossiers.push({id,nom,nomOriginal:null,pages:'',couleur:coul,numero:isNaN(n)?num:n,cree:true,fiche:[],tables:[]});c.sousDossiers.sort((a,b)=>(a.numero??99)-(b.numero??99))}
   index();store.set();$('#ov').innerHTML='';go(id)}}
 function confirmer(titre,texte,action,lib){$('#ov').innerHTML=feuille(titre,`<p>${texte}</p>`,`<button class="btn" id="ok">${esc(lib||T('supprimer'))}</button><button class="btn alt" id="no">${esc(T('annuler'))}</button>`);$('#x').onclick=$('#no').onclick=close;$('#ok').onclick=action}
-function supprimerTable(tid){const n=idx[tid],t=n.o,s=n.p;
- confirmer(T('liste.supprimer'),T('liste.supprimerTxt',{t:esc(t.titre),p:esc(libPlage(t)),n:esc(TP('n.lignes',t.entrees.length)),s:esc(s.nom)}),()=>{s.tables.splice(s.tables.indexOf(t),1);liesA(t.id).forEach(x=>x.liens=x.liens.filter(i=>i!==t.id));delete last[t.id];index();store.set();$('#ov').innerHTML='';go(s.id)})}
-function supprimerDossier(id){const n=idx[id],o=n.o;const k=n.k==='c'?nT(o):o.tables.length;const parties=n.k==='c'?o.sousDossiers.flatMap(x=>x.tables):o.tables;
- confirmer(T(n.k==='c'?'crea.supprimerDossier':'crea.supprimerSous'),T('crea.supprimerTxt',{n:esc(o.nom),l:k?esc(T('crea.etListes',{l:TP('n.listes',k)})):''}),()=>{parties.forEach(t=>liesA(t.id).forEach(x=>x.liens=x.liens.filter(i=>i!==t.id)));if(n.k==='c')D.dossiers.splice(D.dossiers.indexOf(o),1);else n.p.sousDossiers.splice(n.p.sousDossiers.indexOf(o),1);index();store.set();$('#ov').innerHTML='';go(n.k==='c'?'':n.p.id)})}
+/* Suppression (mode Création) : confirmation détaillée, puis possibilité d'annuler juste après
+   (copie des données prise avant la suppression). Tout dossier, sous-dossier ou liste peut être supprimé. */
+function supprimer(titre,html,appliquer,retour){confirmer(titre,html,()=>{const avant=JSON.stringify(D),pileAvant=pile.slice(),ici=cur;
+  const msg=appliquer();index();pile=pile.filter(r=>(!r.h||idx[r.h]||r.h==='parametres'||r.h==='aide')&&(!r.g||idx[r.g]));store.set();$('#ov').innerHTML='';go(retour);
+  setTimeout(()=>{$('#ov').innerHTML=feuille(T('suppr.fait'),`<p>${esc(msg)}</p><p class="legend">${esc(T('suppr.annulerAide'))}</p>`,`<button class="btn" id="ok">OK</button><button class="btn alt" id="annul">↶ ${esc(T('suppr.annuler'))}</button>`);
+   $('#x').onclick=$('#ok').onclick=close;$('#annul').onclick=()=>{D=JSON.parse(avant);pile=pileAvant;index();store.set();$('#ov').innerHTML='';go(ici)}},40)})}
+// Retire des listes : leurs liens dans les autres sous-dossiers et leurs derniers résultats.
+function oublierListes(ts){const ids=new Set(ts.map(t=>t.id));for(const c of D.dossiers)for(const x of c.sousDossiers)if(x.liens){x.liens=x.liens.filter(i=>!ids.has(i));if(!x.liens.length)delete x.liens}ids.forEach(i=>delete last[i])}
+function supprimerTable(tid){const n=idx[tid],t=n.o,s=n.p,ail=liesA(t.id).length;
+ supprimer(T('liste.supprimer'),T('suppr.listeTxt',{t:esc(t.titre),p:esc(libPlage(t)),n:esc(TP('n.lignes',t.entrees.length)),s:esc(s.nom)})+(ail?' '+esc(TP('suppr.lieeAilleurs',ail)):'')+`<br><br>${esc(T('suppr.annulable'))}`,
+  ()=>{s.tables.splice(s.tables.indexOf(t),1);oublierListes([t]);return T('suppr.listeOk',{t:t.titre})},s.id)}
+function supprimerDossier(id){const n=idx[id],o=n.o,dos=n.k==='c',ss=dos?o.sousDossiers:[o],ts=ss.flatMap(x=>x.tables);
+ const liees=ss.reduce((a,x)=>a+(x.liens||[]).length,0),fic=ss.filter(x=>(x.fiche||[]).length).length;
+ const contenu=[dos&&TP('n.sous',ss.length),TP('n.listes',ts.length),fic&&TP('suppr.fiches',fic)].filter(Boolean).join(', ');
+ supprimer(T(dos?'crea.supprimerDossier':'crea.supprimerSous'),T(dos?'suppr.dossierTxt':'suppr.sousTxt',{n:esc(o.nom),c:esc(contenu)})+(liees?'<br>'+esc(TP('suppr.lieesGardees',liees)):'')+`<br><br>${esc(T('suppr.annulable'))}`,
+  ()=>{oublierListes(ts);ss.forEach(x=>ouvertes.delete(x.id));if(dos)D.dossiers.splice(D.dossiers.indexOf(o),1);else n.p.sousDossiers.splice(n.p.sousDossiers.indexOf(o),1);
+   return T(dos?'suppr.dossierOk':'suppr.sousOk',{n:o.nom,c:contenu})},dos?'':n.p.id)}
 
 const DLp=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
 async function saveFile(name,data){const d=await DLp;
