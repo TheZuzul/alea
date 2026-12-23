@@ -8,6 +8,7 @@ Application Android (et page web hors ligne) de **tables aléatoires** pour le j
 
 ## Fonctions
 - Dossiers, sous-dossiers, listes ; recherche ; jet par liste et **jet global** d'un sous-dossier.
+- **Favoris** : jusqu'à 20 tirages gardés (5 par défaut), à rappeler ou supprimer ; affichage désactivable.
 - Jets affichés en **plage « min-max »** (ex. « 2-12 »), calculée à partir des lignes ; poids d'une ligne = nombre de numéros qu'elle couvre.
 - Répartition **uniforme** ou **en cloche** avec de vrais dés (2, 4, 6, 8, 10, 12, 20, 100 faces) ; plages décalées en option ; tirage alternatif ; probabilité affichée par ligne.
 - Listes à plusieurs colonnes (tirage par colonne ou jet global), fiches dépliables, liens `[[…]]` entre listes, mise en forme `**gras**` / `*italique*`.
@@ -19,7 +20,7 @@ Application Android (et page web hors ligne) de **tables aléatoires** pour le j
 ## Confidentialité
 Aléa n'envoie rien sur Internet et ne collecte rien.
 - **Android** : aucune permission Internet (le système interdit toute connexion), navigation limitée aux fichiers locaux, sauvegarde cloud d'Android désactivée, Safe Browsing et statistiques de la WebView désactivés. Aucune bibliothèque de statistiques, de publicité ou de suivi.
-- **Données** : uniquement sur l'appareil (stockage local : `ta-donnees-v1`, `ta-prefs-v1`, `ta-langues-perso-v1`). Elles ne sortent que par un export que vous déclenchez.
+- **Données** : uniquement sur l'appareil (stockage local : `ta-donnees-v1`, `ta-prefs-v1`, `ta-langues-perso-v1`, `ta-favoris-v1`). Elles ne sortent que par un export que vous déclenchez.
 - **Version hors ligne** : police, module Excel, langues, documentation et exemples sont inclus ; le script de construction refuse un fichier qui chargerait une ressource réseau.
 - Seule la version de développement (`app/index.html` ouvert tel quel) charge la police depuis Google Fonts et le module Excel depuis cdnjs.
 

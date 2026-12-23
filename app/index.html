@@ -37,6 +37,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 #screen{flex:1;overflow-y:auto;overscroll-behavior:contain}
 .nav{display:flex;border-top:2px solid var(--line);background:var(--card)}
 .nav button{flex:1;border:0;background:none;padding:8px 0 10px;display:grid;justify-items:center;font-size:calc(13px*var(--fz));font-weight:700;cursor:pointer;min-height:56px}
+.nav button[hidden]{display:none}
 .nav button[aria-current=true]{color:var(--acc2)}
 .retw{position:absolute;left:12px;right:12px;bottom:68px;display:flex;justify-content:center;pointer-events:none;z-index:4}
 .ret{pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:100%;min-height:44px;border:0;border-radius:22px;background:#111;color:#fff;padding:0 6px 0 14px;font-size:calc(14px*var(--fz));cursor:pointer;box-shadow:0 6px 16px #0005}
@@ -55,6 +56,7 @@ a.ref{color:var(--acc2);font-weight:700;text-decoration:underline;text-underline
  <div id="screen"></div>
  <nav class="nav">
   <button id="nHome"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/></svg><span data-t="nav.tables">Tables aléatoires</span></button>
+  <button id="nFav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span><span data-t="nav.fav">Favoris</span> <span id="nFavN"></span></span></button>
   <button id="nParam"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-t="nav.param">Paramètres</span></button>
  </nav>
  <div class="retw"><button id="ret" class="ret" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg><span><span data-t="retour.lib">Retour :</span> <b id="retl"></b></span><span id="retx" class="rx" role="button" data-ta="retour.oublier" aria-label="Oublier les retours">✕</span></button></div>
@@ -170,12 +172,13 @@ h3.p{font-weight:900;font-size:calc(18px*var(--fz));margin:18px 0 4px;border-top
 
 <script>
 {
-const KEY='ta-donnees-v1',PKEY='ta-prefs-v1',LKEY='ta-langues-perso-v1',APP='0.4.0',ITER=4,SCHEMA=2;
+const KEY='ta-donnees-v1',PKEY='ta-prefs-v1',LKEY='ta-langues-perso-v1',APP='0.5.0',ITER=7,SCHEMA=2;
 const SW=['#2E6B5E','#2F6B45','#6E8B3D','#2E8C8A','#3E6FA8','#5A5FA8','#7A5C99','#A23B3B','#B5563E','#C4622D','#C08A2E','#D1A93A','#3F3A4A','#5B6470','#7D6A5A'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let base=null,D=null,idx={},cur='',last={},pile=[],refs=[],noms=new Map();const ouvertes=new Set();
-let P={alt:true,fiche:true,sombre:false,taille:100,creation:false,langue:null,barre:null,decale:false};try{Object.assign(P,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}
+let P={alt:true,fiche:true,sombre:false,taille:100,creation:false,langue:null,barre:null,decale:false,favOn:true,favMax:5};try{Object.assign(P,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}
+if(+P.favMax===0){P.favOn=false;P.favMax=5}  // ancien réglage « 0 = masqués » (itération 6)
 // Couleur du bandeau (Paramètres) : texte noir ou blanc selon la clarté du fond ; barres système Android assorties.
 const clair=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return false;const [r,g,b]=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b>.36};
 const theme=()=>{const d=document.documentElement;d.dataset.theme=P.sombre?'dark':'light';d.style.setProperty('--fz',(P.taille||100)/100);
@@ -275,13 +278,14 @@ function resHTML(res){if(!res)return`<div class="res empty">${esc(T('res.vide'))
 
 function go(id){if(location.hash.slice(1)===id)render();else location.hash=id}
 function bar(title,sub,backTo,subId){$('#title').textContent=title;$('#sub').textContent=sub;const b=$('#back');b.hidden=backTo===undefined;b.onclick=()=>go(backTo);const g=$('#global');const s=subId&&idx[subId].o;g.hidden=!s;g.disabled=!(s&&listes(s).length);g.style.opacity=g.disabled?.5:1;g.onclick=()=>globalRoll(subId)}
-function nav(which){$('#nHome').setAttribute('aria-current',which==='h');$('#nParam').setAttribute('aria-current',which==='p')}
+function nav(which){$('#nHome').setAttribute('aria-current',which==='h');$('#nFav').setAttribute('aria-current',which==='f');$('#nParam').setAttribute('aria-current',which==='p');$('#nFav').hidden=!FAVON();$('#nFavN').textContent=FAV.length?`${FAV.length}/${FMAX()}`:''}
 
 function chip(){const b=$('#ret');const r=pile[pile.length-1];b.hidden=!r;if(r)$('#retl').textContent=r.lab}
 function render(){if(!D)return;
  cur=location.hash.slice(1);$('#ov').innerHTML='';const sc=$('#screen');sc.scrollTop=0;chip();
  if(cur==='parametres')return vParam(sc);
  if(cur==='aide')return vAide(sc);
+ if(cur==='favoris')return FAVON()?vFav(sc):vHome(sc);
  const n=idx[cur];
  if(!n)return vHome(sc);
  if(n.k==='c')return vChap(sc,n.o);
@@ -307,7 +311,7 @@ function ficheHTML(s){const f=s.fiche||[];if(!P.fiche||!f.length)return'';
  return `<details class="fiche" ${ouvertes.has(s.id)?'open':''} data-fiche="${esc(s.id)}"><summary><span><b>${esc(T('fiche.titre'))}</b><small>${esc(res)}</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></summary><dl>${f.map(x=>`<dt>${esc(x.libelle)}</dt><dd>${linkify(x.texte)}</dd>`).join('')}</dl></details>`}
 function vSous(sc,s,c){nav('h');bar(s.nom,[c.nom,s.pages&&T('ref.page',{p:s.pages})].filter(Boolean).join(' · '),c.id,s.id);const ls=listes(s);
  if(!ls.length){sc.innerHTML=`<div class="pad">${ficheHTML(s)}${P.creation?`<div class="empty-box"><b>${esc(T('sous.vide'))}</b>${esc(T('sous.videCrea'))}</div>`:((s.fiche||[]).length?'':`<div class="empty-box"><b>${esc(T('sous.vide'))}</b>${esc(T('sous.videOff'))}</div>`)}${outilsCreation(s)}</div>`;return}
- sc.innerHTML=`<div class="pad">${ficheHTML(s)}${ls.map(t=>{const lie=idx[t.id].p!==s;return `<div class="tc"><div class="hd" data-open="${esc(t.id)}"><b>${esc(t.titre)}${lie?`<small class="lie">${esc(T('liste.liee',{s:idx[t.id].p.nom}))}</small>`:''}</b><span class="die">${esc(libPlage(t))}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></div><div id="r-${esc(t.id)}">${resHTML(last[t.id])}</div><div style="padding:0 12px 12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-roll="${esc(t.id)}">${esc(T('lancer',{p:libPlage(t)}))}</button>${altOn(t)?`<button class="btn sm alt" data-roll="${esc(t.id)}" data-alt="1">${esc(T('alt.court',{p:libPlage(t,true)}))}</button>`:''}${P.creation?(lie?`<button class="btn sm alt" data-delier="${esc(s.id+'|'+t.id)}" style="margin-left:auto">${esc(T('liste.delier'))}</button>`:`<button class="btn sm alt del" data-del="${esc(t.id)}" style="margin-left:auto" aria-label="${esc(T('liste.supprimerAria',{t:t.titre}))}">${esc(T('supprimer'))}</button>`):''}</div></div>`}).join('')}${outilsCreation(s)}</div>`}
+ sc.innerHTML=`<div class="pad">${ficheHTML(s)}${ls.map(t=>{const lie=idx[t.id].p!==s;return `<div class="tc"><div class="hd" data-open="${esc(t.id)}"><b>${esc(t.titre)}${lie?`<small class="lie">${esc(T('liste.liee',{s:idx[t.id].p.nom}))}</small>`:''}</b><span class="die">${esc(libPlage(t))}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></div><div id="r-${esc(t.id)}">${resHTML(last[t.id])}</div><div style="padding:0 12px 12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-roll="${esc(t.id)}">${esc(T('lancer',{p:libPlage(t)}))}</button>${altOn(t)?`<button class="btn sm alt" data-roll="${esc(t.id)}" data-alt="1">${esc(T('alt.court',{p:libPlage(t,true)}))}</button>`:''}${FAVON()?`<button class="btn sm alt" data-fav-t="${esc(t.id)}" aria-label="${esc(T('fav.garderAria',{t:t.titre}))}">☆</button>`:''}${P.creation?(lie?`<button class="btn sm alt" data-delier="${esc(s.id+'|'+t.id)}" style="margin-left:auto">${esc(T('liste.delier'))}</button>`:`<button class="btn sm alt del" data-del="${esc(t.id)}" style="margin-left:auto" aria-label="${esc(T('liste.supprimerAria',{t:t.titre}))}">${esc(T('supprimer'))}</button>`):''}</div></div>`}).join('')}${outilsCreation(s)}</div>`}
 // Fiche du sous-dossier : rubriques (libellé + texte), à ajouter, modifier, réordonner ou supprimer.
 function editFiche(sid){const s=idx[sid].o;let f=(s.fiche||[]).map(x=>({...x}));if(!f.length)f.push({libelle:'',texte:''});
  const lireF=()=>{f=[...document.querySelectorAll('[data-fr]')].map(r=>({libelle:r.querySelector('input').value,texte:r.querySelector('textarea').value}))};
@@ -325,7 +329,7 @@ function outilsCreation(s){if(!P.creation)return'';return `<button class="btn cr
 function vTable(sc,n){const t=n.o,s=n.p,c=n.c;nav('h');bar(t.titre,`${c.nom} › ${s.numero??''} · ${s.nom}`,s.id,s.id);
  const multi=t.colonnes.length>1,prev=s.tables[n.i-1],next=s.tables[n.i+1],al=altOn(t),cr=P.creation;
  sc.innerHTML=`<div class="pad"><div class="big" id="big">${bigHTML(last[t.id])}</div>
- <div class="tools"><button class="btn" data-roll="${esc(t.id)}" data-big="1">${esc(T('lancer',{p:libPlage(t)}))}</button>${al?`<button class="btn alt" data-roll="${esc(t.id)}" data-alt="1" data-big="1">${esc(T('alt.long',{p:libPlage(t,true)}))}</button>`:''}
+ <div class="tools"><button class="btn" data-roll="${esc(t.id)}" data-big="1">${esc(T('lancer',{p:libPlage(t)}))}</button>${al?`<button class="btn alt" data-roll="${esc(t.id)}" data-alt="1" data-big="1">${esc(T('alt.long',{p:libPlage(t,true)}))}</button>`:''}${FAVON()?`<button class="btn alt" data-fav-t="${esc(t.id)}">☆ ${esc(T('fav.garder'))}</button>`:''}
  ${multi?`<div class="seg" role="group" aria-label="${esc(T('mode.aria'))}"><button data-mode="ligne" aria-pressed="${t.mode==='ligne'}">${esc(T('mode.ligne'))}</button><button data-mode="colonnes" aria-pressed="${t.mode==='colonnes'}">${esc(T('mode.colonnes'))}</button></div>`:''}
  ${cr?`<button class="btn alt sm" data-liste="${esc(t.id)}">✎ ${esc(T('liste.modifier'))}</button>`:''}</div>
  ${cr?`<p class="rep">${esc(T('rep.info',{p:libPlage(t),r:repTxt(t)}))}${al?'<br>'+esc(T('rep.infoAlt',{p:libPlage(t,true),r:repTxt(t,true)})):''}</p>`:''}
@@ -341,11 +345,36 @@ function mark(t){document.querySelectorAll('.ent.hit').forEach(e=>e.classList.re
  res.parts.forEach(p=>{const j=t.entrees.findIndex(e=>{const q=plg(e,!!res.alt);return q&&p.r>=q[0]&&p.r<=q[1]});const el=document.getElementById('e'+j);if(el)el.classList.add('hit')})}
 
 function globalRoll(sid,garder){const s=idx[sid].o,ls=listes(s);if(!garder)ls.forEach(t=>last[t.id]=tirer(t));
- const draw=()=>{$('#ov').innerHTML=`<div class="sheet" role="dialog" aria-label="global" data-glob="1" data-sid="${esc(sid)}"><div class="sh"><b>${esc(T('global.titre',{s:s.nom}))}</b><button class="ib" id="x" aria-label="${esc(T('fermer'))}">✕</button></div><div class="sb2">${ls.map(t=>`<div class="gr" data-reroll="${esc(t.id)}"><h4>${esc(t.titre)} <span class="die">${esc(last[t.id].pl)}</span></h4>${resHTML(last[t.id])}</div>`).join('')}<p class="legend">${esc(T('global.aide'))}</p></div><div class="ft"><button class="btn" id="again">${esc(T('global.relancer'))}</button></div></div>`;
+ const draw=()=>{$('#ov').innerHTML=`<div class="sheet" role="dialog" aria-label="global" data-glob="1" data-sid="${esc(sid)}"><div class="sh"><b>${esc(T('global.titre',{s:s.nom}))}</b><button class="ib" id="x" aria-label="${esc(T('fermer'))}">✕</button></div><div class="sb2">${ls.map(t=>`<div class="gr" data-reroll="${esc(t.id)}"><h4>${esc(t.titre)} <span class="die">${esc(last[t.id].pl)}</span></h4>${resHTML(last[t.id])}</div>`).join('')}<p class="legend">${esc(T('global.aide'))}</p></div><div class="ft"><button class="btn" id="again">${esc(T('global.relancer'))}</button>${FAVON()?`<button class="btn alt" data-fav-g="${esc(sid)}">☆ ${esc(T('fav.garderGlobal'))}</button>`:''}</div></div>`;
   $('#x').onclick=close;$('#again').onclick=()=>{ls.forEach(t=>last[t.id]=tirer(t));draw()};
   document.querySelectorAll('[data-reroll]').forEach(g=>g.onclick=ev=>{if(ev.target.closest('[data-ref]'))return;const t=idx[g.dataset.reroll].o;last[t.id]=tirer(t);draw()})};
  draw()}
 function close(){$('#ov').innerHTML='';render()}
+
+/* ===== Favoris : jusqu'à 5 tirages gardés tels quels (texte figé), indépendants des données et de la réinitialisation ===== */
+const FKEY='ta-favoris-v1',FMAX=()=>{const n=Math.round(+P.favMax);return isFinite(n)?Math.min(20,Math.max(1,n)):5},FAVON=()=>P.favOn!==false;let FAV=[];try{FAV=JSON.parse(localStorage.getItem(FKEY)||'[]');if(!Array.isArray(FAV))FAV=[]}catch(e){FAV=[]}
+const saveF=()=>{try{localStorage.setItem(FKEY,JSON.stringify(FAV))}catch(e){}};
+const cliche=t=>({titre:t.titre,pl:last[t.id].pl,alt:!!last[t.id].alt,parts:JSON.parse(JSON.stringify(last[t.id].parts))});
+const dateF=d=>{try{return new Date(d).toLocaleString((L&&L.code)||'fr',{dateStyle:'short',timeStyle:'short'})}catch(e){return d}};
+function favHTML(f){return f.items.map(x=>`<div class="gr" style="cursor:default"><h4>${esc(x.titre)} <span class="die">${esc(x.pl)}</span>${x.alt?` <small class="legend">${esc(T('alt.abr'))}</small>`:''}</h4>${resHTML(x).replace('res flash','res')}</div>`).join('')}
+function garderFavori(kind,src,nom,chemin,items){if(!FAVON())return;if(FAV.length>FMAX())return info(T('fav.titre'),`<p>${esc(T('fav.depasse',{n:FAV.length,max:FMAX()}))}</p><p><button class="btn alt sm" data-go="favoris">${esc(T('fav.voir'))}</button></p>`);if(!items.length)return info(T('fav.titre'),`<p>${esc(T('fav.lancerDabord'))}</p>`);
+ const plein=FAV.length>=FMAX(),vieux=plein?FAV.reduce((a,b)=>a.date<b.date?a:b):null;
+ $('#ov').innerHTML=feuille(T('fav.garderTitre'),`<label class="f" for="fn" style="margin-top:0">${esc(T('fav.nom'))}</label><input class="inp" id="fn" value="${esc(nom)}" maxlength="80">
+  ${plein?`<div class="msg ko">${esc(T('fav.plein',{max:FMAX(),n:vieux.nom}))}</div>`:`<p class="legend">${esc(T('fav.place',{n:FAV.length+1,max:FMAX()}))}</p>`}<div style="margin-top:8px">${favHTML({items})}</div>`,
+  `<button class="btn" id="ok">${esc(T(plein?'fav.remplacer':'fav.garder'))}</button>${plein?`<button class="btn alt" data-go="favoris">${esc(T('fav.voir'))}</button>`:''}<button class="btn alt" id="no">${esc(T('annuler'))}</button>`);
+ const glob=$('#ov .sheet')&&kind==='global';$('#no').onclick=$('#x').onclick=()=>glob?globalRoll(src,true):close();
+ $('#ok').onclick=()=>{if(plein)FAV=FAV.filter(f=>f!==vieux);FAV.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom:$('#fn').value.trim()||nom,date:new Date().toISOString(),kind,src,chemin,items});saveF();
+  $('#ov').innerHTML='';render();info(T('fav.titre'),`<p>${esc(T('fav.garde',{n:FAV.length,max:FMAX()}))}</p><p><button class="btn alt sm" data-go="favoris">${esc(T('fav.voir'))}</button></p>`)}}
+function vFav(sc){nav('f');bar(T('fav.titre'),T('fav.sous',{n:FAV.length,max:FMAX()}));
+ sc.innerHTML=`<div class="pad">${FAV.length>FMAX()?`<div class="msg ko" style="margin:0 0 12px">${esc(T('fav.depasse',{n:FAV.length,max:FMAX()}))}</div>`:''}${FAV.length?FAV.map(f=>`<div class="tc"><div class="hd" data-fav-voir="${esc(f.id)}"><b>${esc(f.nom)}<small class="lie">${esc(dateF(f.date))} · ${esc(f.chemin||'')}</small></b><span class="die">${esc(f.items.length>1?TP('n.listes',f.items.length):f.items[0].pl)}</span></div>
+  <div class="res" style="font-size:calc(14px*var(--fz))">${f.items.slice(0,3).map(x=>`<span class="k">${esc(x.titre)}</span>${x.parts.map(p=>`<span class="n">${p.r}</span>${esc(plain(Array.isArray(p.v)?p.v.join(' · '):p.v)).slice(0,140)}`).join(' ')}`).join('')}${f.items.length>3?`<span class="k">…</span>`:''}</div>
+  <div style="padding:0 12px 12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-fav-voir="${esc(f.id)}">${esc(T('fav.afficher'))}</button>${idx[f.src]?`<button class="btn sm alt" data-open="${esc(f.src)}">${esc(T(f.kind==='global'?'fav.ouvrirSous':'fav.ouvrirListe'))}</button>`:''}<button class="btn sm alt del" data-fav-sup="${esc(f.id)}" style="margin-left:auto">${esc(T('supprimer'))}</button></div></div>`).join('')
+  :`<div class="empty-box"><b>${esc(T('fav.vide'))}</b>${esc(T('fav.videTxt'))}</div>`}<p class="legend">${esc(T('fav.aide',{max:FMAX()}))}</p></div>`}
+function voirFavori(id){const f=FAV.find(x=>x.id===id);if(!f)return;
+ $('#ov').innerHTML=feuille(f.nom,`<p class="legend" style="margin-top:0">${esc(dateF(f.date))} · ${esc(f.chemin||'')}</p>${favHTML(f)}`,`<button class="btn" id="ok">${esc(T('fermer'))}</button>${idx[f.src]?`<button class="btn alt" data-open="${esc(f.src)}">${esc(T(f.kind==='global'?'fav.ouvrirSous':'fav.ouvrirListe'))}</button>`:''}<button class="btn alt del" data-fav-sup="${esc(f.id)}" style="margin-left:auto">${esc(T('supprimer'))}</button>`);
+ $('#x').onclick=$('#ok').onclick=close}
+function supprimerFavori(id){const f=FAV.find(x=>x.id===id);if(!f)return;
+ confirmer(T('fav.supprimer'),T('fav.supprimerTxt',{n:esc(f.nom)}),()=>{FAV=FAV.filter(x=>x!==f);saveF();$('#ov').innerHTML='';render()})}
 const feuille=(titre,corps,pied)=>`<div class="sheet" role="dialog" aria-label="${esc(titre)}"><div class="sh"><b>${esc(titre)}</b><button class="ib" id="x" aria-label="${esc(T('fermer'))}">✕</button></div><div class="sb2">${corps}</div><div class="ft">${pied}</div></div>`;
 
 function editFolder(id){const n=idx[id],o=n.o;let c=o.couleur||col(o,n.p);
@@ -457,6 +486,10 @@ function vParam(sc){nav('p');bar(T('nav.param'),T('param.sous',{v:APP,i:ITER}));
  <div class="opt" style="display:block;border-top:1px solid #8886;padding:14px 0"><b style="display:block">${esc(T('param.taille'))}</b><small class="legend" style="display:block;margin:2px 0 0">${esc(T('param.tailleTxt'))}</small>
   <div class="fz"><button class="ib" id="fzm" aria-label="${esc(T('param.tailleMoins'))}">A−</button><input type="range" id="pTaille" min="80" max="150" step="10" value="${P.taille||100}" aria-label="${esc(T('param.taille'))}"><button class="ib" id="fzp" aria-label="${esc(T('param.taillePlus'))}">A+</button><output id="fzo">${P.taille||100} %</output></div>
   <p class="fzx">${md(T('param.tailleApercu'))}</p><p style="margin:6px 0 0"><button class="btn alt sm" id="fz0">${esc(T('param.tailleNormale'))}</button></p></div>
+ <label class="opt"><span><b>${esc(T('param.favAff'))}</b><small>${esc(FAVON()?T('param.favAffTxt'):FAV.length?TP('param.favOffGarde',FAV.length):T('param.favAffTxt'))}</small></span><input type="checkbox" role="switch" class="sw3" id="pFavOn" ${FAVON()?'checked':''}></label>
+ ${FAVON()?`<div class="opt" style="display:block;border-top:0;padding:0 0 14px"><b style="display:block">${esc(T('param.fav'))}</b><small class="legend" style="display:block;margin:2px 0 0">${esc(T('param.favTxt'))}</small>
+  <div class="fz"><button class="ib" id="fvm" aria-label="${esc(T('param.favMoins'))}">−</button><input type="range" id="pFav" min="1" max="20" step="1" value="${FMAX()}" aria-label="${esc(T('param.fav'))}"><button class="ib" id="fvp" aria-label="${esc(T('param.favPlus'))}">+</button><output id="fvo">${FMAX()}</output></div>
+  <p class="legend" id="fvx" style="margin:6px 0 0"></p></div>`:''}
  <label class="opt"><span><b>${esc(T('param.crea'))}</b><small>${esc(T('param.creaTxt'))}</small></span><input type="checkbox" role="switch" class="sw3" id="pCrea" ${P.creation?'checked':''}></label>
  <button class="btn alt doclien" data-go="aide">📖 ${esc(T('aide.bouton'))}</button>
  ${P.creation?`<h3 class="p">${esc(T('param.crea'))}</h3>
@@ -509,6 +542,10 @@ function vParam(sc){nav('p');bar(T('nav.param'),T('param.sous',{v:APP,i:ITER}));
  const barre=x=>{P.barre=x;saveP();theme();document.querySelectorAll('#pBar button').forEach(b=>b.setAttribute('aria-pressed',!!x&&b.dataset.c.toLowerCase()===x.toLowerCase()));if(x)$('#pBarC').value=x};
  document.querySelectorAll('#pBar button').forEach(b=>b.onclick=()=>barre(b.dataset.c));$('#pBarC').oninput=e=>barre(e.target.value);$('#pBar0').onclick=()=>{barre(null);$('#pBarC').value='#2E6B5E'};
  const fz=v=>{v=Math.min(150,Math.max(80,v));P.taille=v;$('#pTaille').value=v;$('#fzo').textContent=v+' %';saveP();theme()};
+ $('#pFavOn').onchange=e=>{P.favOn=e.target.checked;saveP();const y=sc.scrollTop;vParam(sc);sc.scrollTop=y};
+ if($('#pFav')){const fv=v=>{v=Math.min(20,Math.max(1,Math.round(v)));P.favMax=v;saveP();$('#pFav').value=v;$('#fvo').textContent=v;
+  $('#fvx').textContent=FAV.length>v?T('fav.depasse',{n:FAV.length,max:v}):'';nav('p')};
+  $('#pFav').oninput=e=>fv(+e.target.value);$('#fvm').onclick=()=>fv(FMAX()-1);$('#fvp').onclick=()=>fv(FMAX()+1);fv(FMAX())}
  $('#pTaille').oninput=e=>fz(+e.target.value);$('#fzm').onclick=()=>fz((P.taille||100)-10);$('#fzp').onclick=()=>fz((P.taille||100)+10);$('#fz0').onclick=()=>fz(100);
  $('#pCrea').onchange=e=>{P.creation=e.target.checked;saveP();const y=sc.scrollTop;vParam(sc);sc.scrollTop=y};
  if($('#pDec'))$('#pDec').onchange=e=>{P.decale=e.target.checked;saveP()};
@@ -672,9 +709,14 @@ function fusion(inc,m){let add=0,rep=0,titre=0;const avert=[];
  return{add,rep,titre,avert}}
 
 document.addEventListener('click',e=>{const h=e.target.closest('.aide a[href^="#"]');if(h){e.preventDefault();const c=document.getElementById(decodeURIComponent(h.getAttribute('href').slice(1)));if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}
- const a=e.target.closest('[data-ko],[data-ref],[data-edit],[data-roll],[data-open],[data-mode],[data-entry],[data-go],[data-creer],[data-del],[data-supp],[data-modele],[data-liste],[data-ligne],[data-delier],[data-fiche-edit]');if(!a||!D)return;
+ const a=e.target.closest('[data-ko],[data-ref],[data-edit],[data-roll],[data-open],[data-mode],[data-entry],[data-go],[data-creer],[data-del],[data-supp],[data-modele],[data-liste],[data-ligne],[data-delier],[data-fiche-edit],[data-fav-t],[data-fav-g],[data-fav-voir],[data-fav-sup]');if(!a||!D)return;
  if(a.dataset.ko!==undefined){e.preventDefault();e.stopPropagation();return info(T('lien.introuvable'),`<p>${md(T('lien.introuvableTxt',{l:'[['+a.dataset.ko+']]'}))}</p><p class="legend">${esc(T('lien.introuvableAide'))}</p>`)}
  if(a.dataset.ficheEdit)return editFiche(a.dataset.ficheEdit);
+ if(a.dataset.favT){e.stopPropagation();const t=idx[a.dataset.favT].o;if(!last[t.id])return info(T('fav.titre'),`<p>${esc(T('fav.lancerDabord'))}</p>`);
+  const s=idx[t.id].p;return garderFavori('liste',t.id,t.titre,`${idx[t.id].c.nom} › ${s.nom}`,[cliche(t)])}
+ if(a.dataset.favG){const s=idx[a.dataset.favG].o,c=idx[s.id].p;return garderFavori('global',s.id,T('global.titre',{s:s.nom}),`${c.nom} › ${s.nom}`,listes(s).filter(t=>last[t.id]).map(cliche))}
+ if(a.dataset.favVoir)return voirFavori(a.dataset.favVoir);
+ if(a.dataset.favSup)return supprimerFavori(a.dataset.favSup);
  if(a.dataset.delier){e.stopPropagation();const [sid,tid]=a.dataset.delier.split('|'),x=idx[sid].o;x.liens=(x.liens||[]).filter(i=>i!==tid);index();store.set();render();return}
  if(a.dataset.creer)return formCreer(a.dataset.creer,a.dataset.dans);
  if(a.dataset.del){e.stopPropagation();return supprimerTable(a.dataset.del)}
@@ -692,7 +734,7 @@ document.addEventListener('click',e=>{const h=e.target.closest('.aide a[href^="#
  if(a.dataset.open)go(a.dataset.open)});
 $('#ret').onclick=()=>{const r=pile.pop();if(!r)return;go(r.h);if(r.g)setTimeout(()=>globalRoll(r.g,true),30)};
 $('#retx').onclick=e=>{e.stopPropagation();pile=[];chip()};
-$('#nHome').onclick=()=>go('');$('#nParam').onclick=()=>go('parametres');
+$('#nHome').onclick=()=>go('');$('#nFav').onclick=()=>go('favoris');$('#nParam').onclick=()=>go('parametres');
 addEventListener('hashchange',render);
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.fiche){d.open?ouvertes.add(d.dataset.fiche):ouvertes.delete(d.dataset.fiche)}},true);
 

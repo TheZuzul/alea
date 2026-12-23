@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 0.5.0 — itération 5 — 2026-12-23
+- **Favoris** : tirages gardés (5 par défaut) (bouton « ☆ Garder » sur une liste, sous une liste dans son sous-dossier, et dans le jet global d'un sous-dossier), avec un nom modifiable. Nouvel onglet « Favoris » (compteur n/5) : afficher en grand, ouvrir la liste ou le sous-dossier d'origine, supprimer. Au-delà de 5 : proposition de remplacer le plus ancien.
+- Les favoris sont figés (indépendants des modifications et suppressions ultérieures), stockés sur l'appareil (`ta-favoris-v1`), hors exports et hors réinitialisation.
+- **Paramètres** : interrupteur « Afficher les favoris » (désactivé : onglet Favoris et boutons ☆ masqués, favoris existants conservés) ; s'il est activé, « Nombre maximum de favoris » de 1 à 20 (5 par défaut). Baisser la limite n'efface rien (message si elle est dépassée).
+- Documentation FR/EN : rubrique « Favoris ».
+
 ## 0.4.0 — itération 4 — 2026-12-23
 - **Suppression** en mode Création de toute liste, tout sous-dossier ou tout dossier, y compris les exemples et les données importées (auparavant seuls les dossiers et sous-dossiers créés dans l'appli pouvaient l'être). Bouton « Supprimer ce dossier » ajouté en bas d'un dossier.
 - Confirmation détaillée (sous-dossiers, listes, fiches, liens concernés), puis **annulation possible** juste après (« ↶ Annuler la suppression »).
